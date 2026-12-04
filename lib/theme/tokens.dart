@@ -1,18 +1,24 @@
 import 'package:flutter/material.dart';
 
-/// Brand and layout tokens for قوالب.
-/// Ink, coral, ivory, lilac, and clay come from the product plan.
+/// Warm, low-glare palette. Coral is an accent, not a fill for large surfaces.
 abstract final class QawalibColors {
-  static const ink = Color(0xFF29263F);
-  static const inkSoft = Color(0xFF4E4968);
-  static const coral = Color(0xFFFFAE95);
-  static const coralDeep = Color(0xFFE08B74);
-  static const ivory = Color(0xFFFAF8F6);
-  static const lilac = Color(0xFFEBE8F3);
+  static const ink = Color(0xFF2A2738);
+  static const inkSoft = Color(0xFF5C576C);
+  static const coral = Color(0xFFE7A894);
+  static const coralDeep = Color(0xFFC4846E);
+  static const ivory = Color(0xFFF3EFE8);
+  static const ivoryRaised = Color(0xFFF8F5F0);
+  static const lilac = Color(0xFFE7E2F0);
   static const clay = Color(0xFF9A472E);
-  static const white = Color(0xFFFFFFFF);
-  static const line = Color(0xFFD9D3C8);
+  static const line = Color(0xFFE2DBD1);
   static const success = Color(0xFF3E6B5A);
+
+  static const darkBg = Color(0xFF1C1A22);
+  static const darkRaised = Color(0xFF26232E);
+  static const darkInk = Color(0xFFF3EEE6);
+  static const darkMuted = Color(0xFFB7B1C2);
+  static const darkLine = Color(0xFF3C3846);
+  static const darkCoral = Color(0xFFE7B2A0);
 }
 
 abstract final class QawalibSpace {
@@ -29,36 +35,25 @@ abstract final class QawalibRadius {
   static const sm = 12.0;
   static const md = 18.0;
   static const lg = 24.0;
-  static const xl = 32.0;
+  static const xl = 28.0;
   static const pill = 999.0;
 }
 
 abstract final class QawalibType {
-  static const display = 'Kufi';
-  static const body = 'Sans';
+  static const display = 'Readex';
+  static const body = 'Plex';
+  static const kufi = 'Kufi';
   static const naskh = 'Naskh';
 }
 
-abstract final class QawalibElevation {
-  static const card = [
-    BoxShadow(
-      color: Color(0x1429263F),
-      blurRadius: 24,
-      offset: Offset(0, 10),
-    ),
-  ];
-  static const sheet = [
-    BoxShadow(
-      color: Color(0x3329263F),
-      blurRadius: 28,
-      offset: Offset(0, -6),
-    ),
-  ];
-  static const paper = [
-    BoxShadow(
-      color: Color(0x1F29263F),
-      blurRadius: 16,
-      offset: Offset(0, 6),
-    ),
-  ];
+abstract final class QawalibMotion {
+  static const fast = Duration(milliseconds: 180);
+  static const medium = Duration(milliseconds: 320);
+  static const entrance = Duration(milliseconds: 640);
+  static const splash = Duration(milliseconds: 900);
+
+  static bool reduce(BuildContext context) => MediaQuery.disableAnimationsOf(context);
+
+  static Duration of(BuildContext context, Duration duration) =>
+      reduce(context) ? Duration.zero : duration;
 }

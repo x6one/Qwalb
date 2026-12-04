@@ -54,8 +54,14 @@ class TemplateView extends StatelessWidget {
         final scale = width / (template.width * mmToPt);
         return Center(
           child: DecoratedBox(
-            decoration: const BoxDecoration(
-              boxShadow: QawalibElevation.paper,
+            decoration: BoxDecoration(
+              boxShadow: [
+                BoxShadow(
+                  color: QawalibColors.ink.withValues(alpha: 0.08),
+                  blurRadius: 16,
+                  offset: const Offset(0, 6),
+                ),
+              ],
             ),
             child: ClipRect(
               child: SizedBox(

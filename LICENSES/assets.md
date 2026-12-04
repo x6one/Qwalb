@@ -8,8 +8,13 @@
 | `assets/fonts/NotoKufiArabic-Bold.ttf` | SIL Open Font License 1.1 | Noto Kufi Arabic، Google / notofonts |
 | `assets/fonts/NotoNaskhArabic-Regular.ttf` | SIL Open Font License 1.1 | Noto Naskh Arabic، Google / notofonts |
 | `assets/fonts/NotoNaskhArabic-Bold.ttf` | SIL Open Font License 1.1 | Noto Naskh Arabic، Google / notofonts |
-| `assets/fonts/NotoSansArabic-Regular.ttf` | SIL Open Font License 1.1 | Noto Sans Arabic، Google / notofonts |
-| `assets/fonts/NotoSansArabic-Bold.ttf` | SIL Open Font License 1.1 | Noto Sans Arabic، Google / notofonts |
+| `assets/fonts/IBMPlexSansArabic-Regular.ttf` | SIL Open Font License 1.1 | IBM Plex Sans Arabic، IBM |
+| `assets/fonts/IBMPlexSansArabic-Medium.ttf` | SIL Open Font License 1.1 | IBM Plex Sans Arabic، IBM |
+| `assets/fonts/IBMPlexSansArabic-SemiBold.ttf` | SIL Open Font License 1.1 | IBM Plex Sans Arabic، IBM |
+| `assets/fonts/IBMPlexSansArabic-Bold.ttf` | SIL Open Font License 1.1 | IBM Plex Sans Arabic، IBM |
+| `assets/fonts/ReadexPro-Regular.ttf` | SIL Open Font License 1.1 | Readex Pro، Thomas Jockin / Google Fonts |
+| `assets/fonts/ReadexPro-Medium.ttf` | SIL Open Font License 1.1 | Readex Pro، Thomas Jockin / Google Fonts |
+| `assets/fonts/ReadexPro-SemiBold.ttf` | SIL Open Font License 1.1 | Readex Pro، Thomas Jockin / Google Fonts |
 | `assets/fonts/LICENSE.txt` | نص رخصة OFL 1.1 | يرافق ملفات نوتو |
 | زخارف `lib/render/ornaments.dart` | CC0-1.0 | رسم أصلي لمشروع قوالب: حدود، أركان، نجوم، أهلة، فوانيس، أزهار، ومواضيع مدرسة وأطفال |
 | قوالب `assets/templates/catalog.json` | CC0-1.0 | تأليف أصلي. حقل `license` في كل قالب يكرر CC0-1.0 |

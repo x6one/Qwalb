@@ -78,9 +78,9 @@ Future<void> _loadFonts() async {
     'assets/fonts/NotoNaskhArabic-Regular.ttf',
     'assets/fonts/NotoNaskhArabic-Bold.ttf',
   ]);
-  await family('Sans', [
-    'assets/fonts/NotoSansArabic-Regular.ttf',
-    'assets/fonts/NotoSansArabic-Bold.ttf',
+  await family('Plex', [
+    'assets/fonts/IBMPlexSansArabic-Regular.ttf',
+    'assets/fonts/IBMPlexSansArabic-Bold.ttf',
   ]);
 }
 
@@ -93,7 +93,7 @@ Future<void> _capture(WidgetTester tester, String path, Widget child, Size size)
         textDirection: TextDirection.rtl,
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: buildQawalibTheme(),
+          theme: buildQawalibTheme(Brightness.light),
           home: Scaffold(
             backgroundColor: QawalibColors.ivory,
             body: RepaintBoundary(child: child),

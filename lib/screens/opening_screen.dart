@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../storage/store.dart';
 import '../theme/tokens.dart';
-import 'library_screen.dart';
+import 'home_shell.dart';
 import 'onboarding_screen.dart';
 
 class OpeningScreen extends StatefulWidget {
@@ -12,11 +12,10 @@ class OpeningScreen extends StatefulWidget {
   State<OpeningScreen> createState() => _OpeningScreenState();
 }
 
-class _OpeningScreenState extends State<OpeningScreen>
-    with SingleTickerProviderStateMixin {
+class _OpeningScreenState extends State<OpeningScreen> with SingleTickerProviderStateMixin {
   late final AnimationController animation = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1000),
+    duration: QawalibMotion.splash,
   );
 
   @override
@@ -33,14 +32,13 @@ class _OpeningScreenState extends State<OpeningScreen>
 
   @override
   Widget build(BuildContext context) {
-    final reduce = MediaQuery.disableAnimationsOf(context);
+    final reduce = QawalibMotion.reduce(context);
     return AnimatedBuilder(
       animation: animation,
       builder: (context, child) {
-        final t = animation.value;
-        final showVeil = !reduce && t < 1;
-        final reveal = ((t - 0.25) / 0.4).clamp(0.0, 1.0);
-        final fade = 1 - ((t - 0.65) / 0.35).clamp(0.0, 1.0);
+        final t = reduce ? 1.0 : animation.value;
+        final showVeil = t < 1;
+        final fade = 1 - ((t - 0.62) / 0.38).clamp(0.0, 1.0);
         return Stack(
           children: [
             child!,
@@ -51,23 +49,14 @@ class _OpeningScreenState extends State<OpeningScreen>
                   child: ColoredBox(
                     color: QawalibColors.ink,
                     child: Center(
-                      child: Transform.scale(
-                        scale: 1 - (t > 0.65 ? (t - 0.65) / 0.35 * 0.08 : 0),
-                        child: ClipRect(
-                          child: Align(
-                            alignment: Alignment.centerRight,
-                            widthFactor: t < 0.25 ? 1 : reveal,
-                            child: Text(
-                              t < 0.25 ? 'ق' : 'قوالب',
-                              style: const TextStyle(
-                                fontFamily: QawalibType.display,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 72,
-                                color: QawalibColors.coral,
-                                height: 1,
-                              ),
-                            ),
-                          ),
+                      child: Text(
+                        t < 0.28 ? 'ق' : 'قوالب',
+                        style: const TextStyle(
+                          fontFamily: QawalibType.display,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 64,
+                          height: 1.1,
+                          color: QawalibColors.coral,
                         ),
                       ),
                     ),
@@ -105,10 +94,7 @@ class _GateState extends State<_Gate> {
   @override
   Widget build(BuildContext context) {
     if (seen == null) {
-      return const ColoredBox(
-        color: QawalibColors.ink,
-        child: SizedBox.expand(),
-      );
+      return const ColoredBox(color: QawalibColors.ink, child: SizedBox.expand());
     }
     if (seen == false) {
       return OnboardingScreen(
@@ -118,6 +104,6 @@ class _GateState extends State<_Gate> {
         },
       );
     }
-    return const LibraryScreen();
+    return const HomeShell();
   }
 }

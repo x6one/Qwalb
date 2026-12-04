@@ -1,222 +1,188 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'tokens.dart';
 
-ThemeData buildQawalibTheme() {
-  const scheme = ColorScheme(
-    brightness: Brightness.light,
-    primary: QawalibColors.ink,
-    onPrimary: QawalibColors.white,
-    secondary: QawalibColors.coral,
+ThemeData buildQawalibTheme(Brightness brightness) {
+  final dark = brightness == Brightness.dark;
+  final scheme = ColorScheme(
+    brightness: brightness,
+    primary: dark ? QawalibColors.darkInk : QawalibColors.ink,
+    onPrimary: dark ? QawalibColors.darkBg : QawalibColors.ivoryRaised,
+    secondary: dark ? QawalibColors.darkCoral : QawalibColors.coral,
     onSecondary: QawalibColors.ink,
-    tertiary: QawalibColors.clay,
-    onTertiary: QawalibColors.white,
-    error: QawalibColors.clay,
-    onError: QawalibColors.white,
-    surface: QawalibColors.ivory,
-    onSurface: QawalibColors.ink,
-    surfaceContainerHighest: QawalibColors.lilac,
-    onSurfaceVariant: QawalibColors.inkSoft,
-    outline: QawalibColors.line,
+    tertiary: dark ? QawalibColors.darkCoral : QawalibColors.clay,
+    onTertiary: dark ? QawalibColors.darkBg : QawalibColors.ivoryRaised,
+    error: dark ? const Color(0xFFE7B0A0) : QawalibColors.clay,
+    onError: dark ? QawalibColors.darkBg : QawalibColors.ivoryRaised,
+    surface: dark ? QawalibColors.darkBg : QawalibColors.ivory,
+    onSurface: dark ? QawalibColors.darkInk : QawalibColors.ink,
+    onSurfaceVariant: dark ? QawalibColors.darkMuted : QawalibColors.inkSoft,
+    surfaceContainerLowest: dark ? const Color(0xFF16141C) : const Color(0xFFEBE6DE),
+    surfaceContainerLow: dark ? const Color(0xFF221F29) : QawalibColors.ivoryRaised,
+    surfaceContainer: dark ? QawalibColors.darkRaised : const Color(0xFFF7F4EF),
+    surfaceContainerHigh: dark ? const Color(0xFF2E2A38) : const Color(0xFFFFFCF8),
+    surfaceContainerHighest: dark ? const Color(0xFF3A3544) : QawalibColors.lilac,
+    outline: dark ? QawalibColors.darkLine : QawalibColors.line,
+    outlineVariant: dark ? const Color(0xFF4A4556) : const Color(0xFFE8E1D8),
+    shadow: const Color(0xFF2A2738),
   );
   final base = ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    scaffoldBackgroundColor: QawalibColors.ivory,
+    scaffoldBackgroundColor: scheme.surface,
     fontFamily: QawalibType.body,
+    splashFactory: InkSparkle.splashFactory,
+  );
+  final ink = scheme.onSurface;
+  TextStyle display(double size, FontWeight weight, double height) => TextStyle(
+    fontFamily: QawalibType.display,
+    fontWeight: weight,
+    fontSize: size,
+    height: height,
+    color: ink,
+    fontFeatures: const [FontFeature.tabularFigures()],
+  );
+  TextStyle body(double size, FontWeight weight, double height, [Color? color]) => TextStyle(
+    fontFamily: QawalibType.body,
+    fontWeight: weight,
+    fontSize: size,
+    height: height,
+    color: color ?? ink,
   );
   return base.copyWith(
-    textTheme: base.textTheme
-        .apply(
-          fontFamily: QawalibType.body,
-          bodyColor: QawalibColors.ink,
-          displayColor: QawalibColors.ink,
-        )
-        .copyWith(
-          headlineLarge: const TextStyle(
-            fontFamily: QawalibType.display,
-            fontWeight: FontWeight.w700,
-            fontSize: 34,
-            height: 1.35,
-            color: QawalibColors.ink,
-          ),
-          headlineMedium: const TextStyle(
-            fontFamily: QawalibType.display,
-            fontWeight: FontWeight.w700,
-            fontSize: 26,
-            height: 1.4,
-            color: QawalibColors.ink,
-          ),
-          titleLarge: const TextStyle(
-            fontFamily: QawalibType.display,
-            fontWeight: FontWeight.w700,
-            fontSize: 22,
-            height: 1.4,
-          ),
-          titleMedium: const TextStyle(
-            fontFamily: QawalibType.display,
-            fontWeight: FontWeight.w700,
-            fontSize: 18,
-            height: 1.4,
-          ),
-        ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: QawalibColors.ivory,
-      foregroundColor: QawalibColors.ink,
+    textTheme: TextTheme(
+      displaySmall: display(34, FontWeight.w600, 1.28),
+      headlineLarge: display(32, FontWeight.w600, 1.3),
+      headlineMedium: display(26, FontWeight.w600, 1.32),
+      titleLarge: display(22, FontWeight.w600, 1.35),
+      titleMedium: display(18, FontWeight.w500, 1.4),
+      titleSmall: body(15, FontWeight.w600, 1.4),
+      bodyLarge: body(17, FontWeight.w400, 1.55),
+      bodyMedium: body(15, FontWeight.w400, 1.55),
+      bodySmall: body(13, FontWeight.w400, 1.45, scheme.onSurfaceVariant),
+      labelLarge: body(15, FontWeight.w600, 1.3),
+      labelMedium: body(13, FontWeight.w500, 1.35),
+    ),
+    appBarTheme: AppBarTheme(
+      backgroundColor: scheme.surface,
+      foregroundColor: ink,
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
-      systemOverlayStyle: SystemUiOverlayStyle.dark,
-      titleTextStyle: TextStyle(
-        fontFamily: QawalibType.display,
-        fontWeight: FontWeight.w700,
-        fontSize: 28,
-        color: QawalibColors.ink,
-      ),
+      systemOverlayStyle: dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      titleTextStyle: display(20, FontWeight.w600, 1.3),
     ),
     cardTheme: CardThemeData(
-      color: QawalibColors.white,
+      color: scheme.surfaceContainerHigh,
       elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(QawalibRadius.lg),
-      ),
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(QawalibRadius.lg)),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: QawalibColors.ink,
-        foregroundColor: QawalibColors.white,
-        minimumSize: const Size(48, 54),
+        backgroundColor: scheme.primary,
+        foregroundColor: scheme.onPrimary,
+        minimumSize: const Size(48, 52),
         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
-        textStyle: const TextStyle(
-          fontFamily: QawalibType.display,
-          fontWeight: FontWeight.w700,
-          fontSize: 16,
-        ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(QawalibRadius.md),
-        ),
+        textStyle: body(16, FontWeight.w600, 1.2),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(QawalibRadius.md)),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: QawalibColors.ink,
+        foregroundColor: ink,
         minimumSize: const Size(48, 48),
-        side: const BorderSide(color: QawalibColors.line),
-        textStyle: const TextStyle(
-          fontFamily: QawalibType.body,
-          fontWeight: FontWeight.w600,
-          fontSize: 15,
-        ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(QawalibRadius.md),
-        ),
+        side: BorderSide(color: scheme.outline),
+        textStyle: body(15, FontWeight.w500, 1.2),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(QawalibRadius.md)),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: QawalibColors.ink,
-        minimumSize: const Size(48, 48),
-        textStyle: const TextStyle(
-          fontFamily: QawalibType.body,
-          fontWeight: FontWeight.w600,
-        ),
+        foregroundColor: ink,
+        minimumSize: const Size(48, 44),
+        textStyle: body(15, FontWeight.w600, 1.2),
       ),
     ),
     iconButtonTheme: IconButtonThemeData(
-      style: IconButton.styleFrom(
-        minimumSize: const Size(48, 48),
-        foregroundColor: QawalibColors.ink,
-      ),
+      style: IconButton.styleFrom(minimumSize: const Size(48, 48), foregroundColor: ink),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: QawalibColors.white,
+      fillColor: scheme.surfaceContainerHigh,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      labelStyle: const TextStyle(
-        fontFamily: QawalibType.body,
-        color: QawalibColors.inkSoft,
-      ),
-      hintStyle: const TextStyle(color: QawalibColors.inkSoft),
+      labelStyle: body(14, FontWeight.w500, 1.3, scheme.onSurfaceVariant),
+      hintStyle: body(15, FontWeight.w400, 1.4, scheme.onSurfaceVariant),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(QawalibRadius.md),
-        borderSide: const BorderSide(color: QawalibColors.line),
+        borderSide: BorderSide(color: scheme.outline),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(QawalibRadius.md),
-        borderSide: const BorderSide(color: QawalibColors.line),
+        borderSide: BorderSide(color: scheme.outline),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(QawalibRadius.md),
-        borderSide: const BorderSide(color: QawalibColors.ink, width: 1.6),
+        borderSide: BorderSide(color: scheme.primary, width: 1.4),
       ),
     ),
     chipTheme: base.chipTheme.copyWith(
-      backgroundColor: QawalibColors.white,
-      selectedColor: QawalibColors.ink,
-      labelStyle: const TextStyle(
-        fontFamily: QawalibType.body,
-        color: QawalibColors.ink,
-      ),
-      secondaryLabelStyle: const TextStyle(
-        fontFamily: QawalibType.body,
-        color: QawalibColors.white,
-      ),
-      side: const BorderSide(color: QawalibColors.line),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(QawalibRadius.pill),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      backgroundColor: scheme.surfaceContainerHigh,
+      selectedColor: scheme.primary,
+      labelStyle: body(13, FontWeight.w500, 1.2),
+      secondaryLabelStyle: body(13, FontWeight.w600, 1.2, scheme.onPrimary),
+      side: BorderSide(color: scheme.outline),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(QawalibRadius.pill)),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: QawalibColors.ivory,
-      indicatorColor: QawalibColors.coral,
-      height: 72,
+      backgroundColor: scheme.surface,
+      indicatorColor: scheme.secondary.withValues(alpha: dark ? 0.28 : 0.85),
+      height: 68,
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
-        return TextStyle(
-          fontFamily: QawalibType.body,
-          fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-          fontSize: 13,
-          color: QawalibColors.ink,
-        );
+        return body(12, selected ? FontWeight.w600 : FontWeight.w500, 1.2);
       }),
     ),
-    bottomSheetTheme: const BottomSheetThemeData(
-      backgroundColor: QawalibColors.ivory,
-      modalBackgroundColor: QawalibColors.ivory,
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: scheme.surface,
+      modalBackgroundColor: scheme.surface,
       showDragHandle: true,
-      dragHandleColor: QawalibColors.coral,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(QawalibRadius.xl),
-        ),
+      dragHandleColor: scheme.secondary,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(QawalibRadius.xl)),
       ),
     ),
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: QawalibColors.ink,
-      contentTextStyle: const TextStyle(
-        fontFamily: QawalibType.body,
-        color: QawalibColors.white,
-      ),
+      backgroundColor: dark ? QawalibColors.darkRaised : QawalibColors.ink,
+      contentTextStyle: body(14, FontWeight.w500, 1.4, QawalibColors.ivoryRaised),
       behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(QawalibRadius.md),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(QawalibRadius.md)),
     ),
-    dividerTheme: const DividerThemeData(color: QawalibColors.line),
-    progressIndicatorTheme: const ProgressIndicatorThemeData(
-      color: QawalibColors.ink,
-    ),
+    dividerTheme: DividerThemeData(color: scheme.outline),
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: scheme.primary),
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: {
-        TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
-        TargetPlatform.iOS: FadeForwardsPageTransitionsBuilder(),
-        TargetPlatform.macOS: FadeForwardsPageTransitionsBuilder(),
-        TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
-        TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
-        TargetPlatform.fuchsia: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.linux: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.windows: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.fuchsia: CupertinoPageTransitionsBuilder(),
       },
     ),
   );
+}
+
+List<BoxShadow> qawalibShadow(BuildContext context) {
+  final dark = Theme.of(context).brightness == Brightness.dark;
+  return [
+    BoxShadow(
+      color: QawalibColors.ink.withValues(alpha: dark ? 0.28 : 0.06),
+      blurRadius: 24,
+      offset: const Offset(0, 10),
+    ),
+  ];
 }

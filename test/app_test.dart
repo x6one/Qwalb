@@ -32,8 +32,8 @@ void main() {
       });
       await tester.pump(const Duration(milliseconds: 50));
     }
-    expect(find.text('ابدأ'), findsOneWidget);
-    await tester.tap(find.text('ابدأ'));
+    expect(find.text('تخطّي'), findsOneWidget);
+    await tester.tap(find.text('تخطّي'));
     await tester.pump();
     await tester.runAsync(() async {
       await Future<void>.delayed(const Duration(milliseconds: 400));
@@ -46,7 +46,7 @@ void main() {
       });
       await tester.pump(const Duration(milliseconds: 50));
     }
-    expect(find.text('وش ودّك تطبع اليوم؟'), findsOneWidget);
+    expect(find.text('المكتبة'), findsWidgets);
     expect(find.text('بطاقة المكتب'), findsWidgets);
     await tester.tap(find.text('بطاقة المكتب').first);
     await tester.pumpAndSettle();

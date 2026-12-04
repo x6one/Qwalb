@@ -25,9 +25,15 @@ class SheetPreview extends StatelessWidget {
         return SizedBox(
           height: height,
           child: DecoratedBox(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: Colors.white,
-              boxShadow: QawalibElevation.paper,
+              boxShadow: [
+                BoxShadow(
+                  color: QawalibColors.ink.withValues(alpha: 0.08),
+                  blurRadius: 16,
+                  offset: const Offset(0, 6),
+                ),
+              ],
             ),
             child: Stack(
               children: [

@@ -291,7 +291,7 @@ bool textOverflows({
 String fontFamilyName(String font) {
   switch (font) {
     case 'Kufi':
-      return QawalibType.display;
+      return QawalibType.kufi;
     case 'Sans':
       return QawalibType.body;
     default:

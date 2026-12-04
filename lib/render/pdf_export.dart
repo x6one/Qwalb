@@ -265,8 +265,8 @@ class _PdfFonts {
       kufiBold: await read('assets/fonts/NotoKufiArabic-Bold.ttf'),
       naskh: await read('assets/fonts/NotoNaskhArabic-Regular.ttf'),
       naskhBold: await read('assets/fonts/NotoNaskhArabic-Bold.ttf'),
-      sans: await read('assets/fonts/NotoSansArabic-Regular.ttf'),
-      sansBold: await read('assets/fonts/NotoSansArabic-Bold.ttf'),
+      sans: await read('assets/fonts/IBMPlexSansArabic-Regular.ttf'),
+      sansBold: await read('assets/fonts/IBMPlexSansArabic-Bold.ttf'),
     );
   }
 }

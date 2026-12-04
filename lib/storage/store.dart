@@ -127,6 +127,38 @@ class ProjectStore {
     return result;
   }
 
+  Future<Project> duplicate(Project source) async {
+    await hydrate(source);
+    final copy = Project(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      template: source.template,
+      heading: source.heading.trim().isEmpty ? 'نسخة' : '${source.heading} — نسخة',
+      fixedText: source.fixedText,
+      message: source.message,
+      outline: source.outline,
+      blankNames: source.blankNames,
+      cropMarks: source.cropMarks,
+      copies: source.copies,
+      nameScale: source.nameScale,
+      entries: [
+        for (final entry in source.entries)
+          Entry(
+            name: entry.name,
+            detail: entry.detail,
+            photoBytes: entry.photoBytes,
+            photoDirty: entry.photoBytes != null,
+            zoom: entry.zoom,
+            dx: entry.dx,
+            dy: entry.dy,
+          ),
+      ],
+      backgroundBytes: source.backgroundBytes,
+      backgroundDirty: source.backgroundBytes != null,
+    );
+    await save(copy);
+    return copy;
+  }
+
   Future<void> remove(String id) async {
     await _queue.catchError((_) {});
     final dir = await directory;
