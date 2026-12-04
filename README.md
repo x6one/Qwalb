@@ -1,6 +1,8 @@
 # قوالب · Qawalib
 
-Arabic offline template and batch-print studio, built with Flutter for iOS and iPadOS.
+Arabic offline template and batch-print studio, built with Flutter for iPhone and iPad. Android is not part of this app.
+
+The home-screen name is «قوالب» and the bundle id is `app.qawalib.ios`. Release builds are unsigned on purpose: sign the IPA with a gBox certificate, then install it. GitHub Actions uploads `qawalib-unsigned.ipa` and refreshes the rolling prerelease tagged `ios-preview`.
 
 ## Current development state
 
