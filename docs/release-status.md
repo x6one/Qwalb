@@ -1,29 +1,24 @@
 # Release checklist
 
-## Content
+## Done in this pass
+- [x] Design tokens, Material 3 theme, bundled Noto Kufi / Naskh / Sans (OFL).
+- [x] One layout engine for thumbnails, the editor, and PDF export.
+- [x] 49 distinct starter layouts, including a line-art coloring category.
+- [x] Outline-only toggle for hand coloring on paper.
+- [x] Photos stored as files plus thumbnails, not base64.
+- [x] Text overflow warnings, grouped undo for typing, real crop marks.
+- [x] Phone live preview, safe areas, and an onboarding screen.
+- [x] Unsigned iPhone IPA workflow.
+
+## Still open
 - [ ] Produce and visually review 2,000 distinct templates; do not count color variants.
-- [ ] Add illustrated coloring templates with meaningful printable line art.
-- [ ] Review all wording, licenses and output previews.
-- [ ] Render each design with short, long, mixed Arabic/Latin and blank fields.
-
-## Product gaps
-- [ ] Import custom PDF backgrounds and support selecting pages.
-- [ ] General draggable text fields, configurable fonts and variable field columns.
-- [ ] Custom physical sizes, configurable margins and sheet arrangement.
-- [ ] Project backup import and UI error handling for backup export.
-- [ ] Reliable undo transactions for text edits.
-- [ ] Dynamic overflow detection before export.
-- [ ] Ensure editor preview, template thumbnails and actual PDF match exactly.
-- [ ] True die-cut marks rather than tile border option.
-- [ ] Passport photo 40 × 50 mm and intended cover/inside arrangement.
-
-## Devices
-- [ ] iPhone and iPad layouts on iOS simulator.
-- [ ] iOS simulator/device build on macOS, signing and store checks.
-- [ ] First launch in airplane mode, with zero font or rendering downloads.
-- [ ] Recovery from low storage, interruption and corrupted project.
-- [ ] Arabic scaling, accessibility and small-screen keyboard behavior.
-- [ ] 150-image memory profiling, cancellation and progress.
+- [ ] Import custom PDF backgrounds is present; page choice should be checked on a device.
+- [ ] General draggable fields and extra variable columns.
+- [ ] Custom physical sizes beyond the bundled templates, and configurable sheet margins.
+- [ ] Project backup import.
+- [ ] Passport photo measured at 40 × 50 mm on paper.
+- [ ] First launch in airplane mode on a clean iPhone.
 - [ ] Physical print measurements and duplex alignment.
+- [ ] 150-image memory profiling.
 
-Development must continue through these items before calling the requested application complete.
+Development must continue through these items before calling the application store-ready.

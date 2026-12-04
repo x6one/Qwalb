@@ -1,0 +1,142 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'template.dart';
+
+class Entry {
+  final String id;
+  String name;
+  String detail;
+  String? photoPath;
+  String? thumbPath;
+  Uint8List? photoBytes;
+  bool photoDirty;
+  double zoom;
+  double dx;
+  double dy;
+
+  Entry({
+    String? id,
+    this.name = '',
+    this.detail = '',
+    this.photoPath,
+    this.thumbPath,
+    this.photoBytes,
+    this.photoDirty = false,
+    this.zoom = 1,
+    this.dx = 0,
+    this.dy = 0,
+  }) : id = id ?? DateTime.now().microsecondsSinceEpoch.toString();
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'detail': detail,
+    'photo': photoPath,
+    'thumb': thumbPath,
+    'zoom': zoom,
+    'dx': dx,
+    'dy': dy,
+  };
+
+  factory Entry.fromJson(Map<String, dynamic> json) => Entry(
+    id: json['id'] as String? ?? DateTime.now().microsecondsSinceEpoch.toString(),
+    name: json['name'] as String? ?? '',
+    detail: json['detail'] as String? ?? '',
+    photoPath: json['photo'] as String?,
+    thumbPath: json['thumb'] as String?,
+    zoom: (json['zoom'] as num?)?.toDouble() ?? 1,
+    dx: (json['dx'] as num?)?.toDouble() ?? 0,
+    dy: (json['dy'] as num?)?.toDouble() ?? 0,
+  );
+}
+
+class Project {
+  final String id;
+  final Template template;
+  String heading;
+  String fixedText;
+  String message;
+  bool outline;
+  bool blankNames;
+  bool cropMarks;
+  int copies;
+  double nameScale;
+  List<Entry> entries;
+  String? backgroundPath;
+  Uint8List? backgroundBytes;
+  bool backgroundDirty;
+
+  Project({
+    required this.id,
+    required this.template,
+    required this.heading,
+    this.fixedText = '',
+    this.message = '',
+    this.outline = false,
+    this.blankNames = false,
+    this.cropMarks = true,
+    this.copies = 1,
+    this.nameScale = 1,
+    List<Entry>? entries,
+    this.backgroundPath,
+    this.backgroundBytes,
+    this.backgroundDirty = false,
+  }) : entries = entries ?? [Entry()];
+
+  factory Project.create(Template template) => Project(
+    id: DateTime.now().microsecondsSinceEpoch.toString(),
+    template: template,
+    heading: template.title,
+    message: template.category == 'الشهادات'
+        ? 'تقديرًا للجهود المميزة والعطاء المستمر'
+        : '',
+    outline: template.lineArt,
+  );
+
+  bool get printsOutline => outline || template.lineArt;
+
+  Map<String, dynamic> toJson() => {
+    'schema': 2,
+    'id': id,
+    'template': template.toJson(),
+    'heading': heading,
+    'fixedText': fixedText,
+    'message': message,
+    'outline': outline,
+    'blankNames': blankNames,
+    'cropMarks': cropMarks,
+    'copies': copies,
+    'nameScale': nameScale,
+    'entries': entries.map((e) => e.toJson()).toList(),
+    'background': backgroundPath,
+  };
+
+  factory Project.fromJson(Map<String, dynamic> json) => Project(
+    id: json['id'] as String,
+    template: Template.fromJson(json['template'] as Map<String, dynamic>),
+    heading: json['heading'] as String? ?? '',
+    fixedText: json['fixedText'] as String? ?? '',
+    message: json['message'] as String? ?? '',
+    outline: json['outline'] as bool? ?? false,
+    blankNames: json['blankNames'] as bool? ?? false,
+    cropMarks: json['cropMarks'] as bool? ?? true,
+    copies: json['copies'] as int? ?? 1,
+    nameScale: (json['nameScale'] as num?)?.toDouble() ?? 1,
+    entries: (json['entries'] as List)
+        .map((e) => Entry.fromJson(e as Map<String, dynamic>))
+        .toList(),
+    backgroundPath: json['background'] as String?,
+  );
+
+  Project clone() {
+    final copy = Project.fromJson(jsonDecode(jsonEncode(toJson())) as Map<String, dynamic>);
+    for (var i = 0; i < entries.length && i < copy.entries.length; i++) {
+      copy.entries[i].photoBytes = entries[i].photoBytes;
+      copy.entries[i].photoDirty = entries[i].photoDirty;
+    }
+    copy.backgroundBytes = backgroundBytes;
+    copy.backgroundDirty = backgroundDirty;
+    return copy;
+  }
+}

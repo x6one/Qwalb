@@ -6,17 +6,16 @@ The home-screen name is «قوالب» and the bundle id is `app.qawalib.ios`. R
 
 ## Current development state
 
-This repository is an initial implementation, **not a store-ready release**. It contains 40 starter template definitions across eight categories. The planned 2,000 individually reviewed templates have not been produced. Five base decoration layouts currently underpin the starter catalog. Neither the catalog size nor passing PDF generation alone establishes design or print quality.
+This is a working iPhone studio, **not a store-ready release**. The starter library has 49 original layouts across the eight print categories plus line-art coloring sheets. The planned 2,000 reviewed templates are not produced yet. Color changes are not counted as new templates.
 
-Implemented flows:
-- Local category/search catalog, favorites and project files.
-- Cold-start wordmark transition with reduced-motion handling.
-- Template title, shared text, variable names, images and per-image adjustments.
-- Local original-image storage and debounced atomic project writes.
-- Name-list paste, multi-photo import, individual review, duplicate-copy controls.
-- Color and outline coloring modes for built-in decoration. Imported backgrounds and photos retain original colors.
-- Arabic PDF font embedding, local PDF preview, print/share/save and multiple tiles per A4 sheet.
-- App-generated two-sided designs and confirmation before exporting missing names.
+What you can do offline:
+- Browse, search, and favorite templates. Thumbnails use the same layout engine as the PDF.
+- Edit the title, the fixed line, names, and photos, with live preview on the phone.
+- Turn a design into outline-only so it can be printed and colored by hand.
+- See when text overflows, undo a run of typing, and export an A4 PDF with crop marks.
+- Photos are saved as files with thumbnails. Nothing is uploaded.
+
+Preview images: [docs/previews](docs/previews). Asset licenses: [LICENSES/assets.md](LICENSES/assets.md).
 
 ## Run
 

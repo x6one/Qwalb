@@ -1,482 +1,6328 @@
-[
-  {
-    "id": "0001",
-    "title": "بطاقة مكتب",
-    "category": "بطاقات الأسماء",
-    "occasion": "عام",
-    "width": 85,
-    "height": 55,
-    "style": 0,
-    "color": 4287390792,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0002",
-    "title": "بطاقة زائر",
-    "category": "بطاقات الأسماء",
-    "occasion": "عام",
-    "width": 85,
-    "height": 55,
-    "style": 1,
-    "color": 4283000924,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0003",
-    "title": "بطاقة طالبة",
-    "category": "بطاقات الأسماء",
-    "occasion": "عام",
-    "width": 85,
-    "height": 55,
-    "style": 2,
-    "color": 4287324017,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0004",
-    "title": "تعريف فريق",
-    "category": "بطاقات الأسماء",
-    "occasion": "عام",
-    "width": 85,
-    "height": 55,
-    "style": 3,
-    "color": 4283653004,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0005",
-    "title": "بطاقة معرض",
-    "category": "بطاقات الأسماء",
-    "occasion": "عام",
-    "width": 85,
-    "height": 55,
-    "style": 4,
-    "color": 4288367424,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0006",
-    "title": "شهادة تقدير",
-    "category": "الشهادات",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 0,
-    "color": 4287390792,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0007",
-    "title": "شهادة تفوّق",
-    "category": "الشهادات",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 1,
-    "color": 4283000924,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0008",
-    "title": "شهادة مشاركة",
-    "category": "الشهادات",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 2,
-    "color": 4287324017,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0009",
-    "title": "شهادة إتمام",
-    "category": "الشهادات",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 3,
-    "color": 4283653004,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0010",
-    "title": "شكر وتقدير",
-    "category": "الشهادات",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 4,
-    "color": 4288367424,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0011",
-    "title": "ملصق دفتر",
-    "category": "الملصقات",
-    "occasion": "عام",
-    "width": 60,
-    "height": 40,
-    "style": 0,
-    "color": 4287390792,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0012",
-    "title": "ملصق أدوات",
-    "category": "الملصقات",
-    "occasion": "عام",
-    "width": 60,
-    "height": 40,
-    "style": 1,
-    "color": 4283000924,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0013",
-    "title": "ملصق علبة",
-    "category": "الملصقات",
-    "occasion": "عام",
-    "width": 60,
-    "height": 40,
-    "style": 2,
-    "color": 4287324017,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0014",
-    "title": "تصنيف مكتبة",
-    "category": "الملصقات",
-    "occasion": "عام",
-    "width": 60,
-    "height": 40,
-    "style": 3,
-    "color": 4283653004,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0015",
-    "title": "ملصق هدية",
-    "category": "الملصقات",
-    "occasion": "عام",
-    "width": 60,
-    "height": 40,
-    "style": 4,
-    "color": 4288367424,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0016",
-    "title": "توزيعة العيد",
-    "category": "التوزيعات",
-    "occasion": "العيد",
-    "width": 70,
-    "height": 100,
-    "style": 0,
-    "color": 4287390792,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0017",
-    "title": "توزيعة تخرّج",
-    "category": "التوزيعات",
-    "occasion": "عام",
-    "width": 70,
-    "height": 100,
-    "style": 1,
-    "color": 4283000924,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0018",
-    "title": "توزيعة مولود",
-    "category": "التوزيعات",
-    "occasion": "عام",
-    "width": 70,
-    "height": 100,
-    "style": 2,
-    "color": 4287324017,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0019",
-    "title": "شكر ضيف",
-    "category": "التوزيعات",
-    "occasion": "عام",
-    "width": 70,
-    "height": 100,
-    "style": 3,
-    "color": 4283653004,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0020",
-    "title": "توزيعة رمضان",
-    "category": "التوزيعات",
-    "occasion": "عام",
-    "width": 70,
-    "height": 100,
-    "style": 4,
-    "color": 4288367424,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0021",
-    "title": "دعوة حفل",
-    "category": "الدعوات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 0,
-    "color": 4287390792,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0022",
-    "title": "دعوة معرض",
-    "category": "الدعوات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 1,
-    "color": 4283000924,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0023",
-    "title": "دعوة افتتاح",
-    "category": "الدعوات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 2,
-    "color": 4287324017,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0024",
-    "title": "دعوة تخرّج",
-    "category": "الدعوات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 3,
-    "color": 4283653004,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0025",
-    "title": "دعوة لقاء",
-    "category": "الدعوات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 4,
-    "color": 4288367424,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0026",
-    "title": "جواز القراءة",
-    "category": "جوازات الأنشطة",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 0,
-    "color": 4287390792,
-    "photo": true,
-    "duplex": true
-  },
-  {
-    "id": "0027",
-    "title": "جواز الرحلة",
-    "category": "جوازات الأنشطة",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 1,
-    "color": 4283000924,
-    "photo": true,
-    "duplex": true
-  },
-  {
-    "id": "0028",
-    "title": "جواز المحطات",
-    "category": "جوازات الأنشطة",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 2,
-    "color": 4287324017,
-    "photo": true,
-    "duplex": true
-  },
-  {
-    "id": "0029",
-    "title": "جواز الإنجاز",
-    "category": "جوازات الأنشطة",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 3,
-    "color": 4283653004,
-    "photo": true,
-    "duplex": true
-  },
-  {
-    "id": "0030",
-    "title": "جواز المعرفة",
-    "category": "جوازات الأنشطة",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 4,
-    "color": 4288367424,
-    "photo": true,
-    "duplex": true
-  },
-  {
-    "id": "0031",
-    "title": "بطاقات الكلمات",
-    "category": "أوراق الأنشطة",
-    "occasion": "المدرسة",
-    "width": 210,
-    "height": 297,
-    "style": 0,
-    "color": 4287390792,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0032",
-    "title": "لوحة الإنجاز",
-    "category": "أوراق الأنشطة",
-    "occasion": "المدرسة",
-    "width": 210,
-    "height": 297,
-    "style": 1,
-    "color": 4283000924,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0033",
-    "title": "مطابقة الصور",
-    "category": "أوراق الأنشطة",
-    "occasion": "المدرسة",
-    "width": 210,
-    "height": 297,
-    "style": 2,
-    "color": 4287324017,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0034",
-    "title": "خطوات النشاط",
-    "category": "أوراق الأنشطة",
-    "occasion": "المدرسة",
-    "width": 210,
-    "height": 297,
-    "style": 3,
-    "color": 4283653004,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0035",
-    "title": "بطاقة التعلّم",
-    "category": "أوراق الأنشطة",
-    "occasion": "المدرسة",
-    "width": 210,
-    "height": 297,
-    "style": 4,
-    "color": 4288367424,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0036",
-    "title": "مبارك التخرّج",
-    "category": "بطاقات المناسبات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 0,
-    "color": 4287390792,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0037",
-    "title": "عيدكم مبارك",
-    "category": "بطاقات المناسبات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 1,
-    "color": 4283000924,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0038",
-    "title": "أهلًا بكم",
-    "category": "بطاقات المناسبات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 2,
-    "color": 4287324017,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0039",
-    "title": "شكرًا لك",
-    "category": "بطاقات المناسبات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 3,
-    "color": 4283653004,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0040",
-    "title": "مبروك المولود",
-    "category": "بطاقات المناسبات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 4,
-    "color": 4288367424,
-    "photo": false,
-    "duplex": false
-  }
-]
+{
+  "schema": 2,
+  "templates": [
+    {
+      "id": "name-desk",
+      "title": "بطاقة المكتب",
+      "category": "بطاقات الأسماء",
+      "occasion": "المدرسة",
+      "tags": [
+        "بطاقة",
+        "مكتب",
+        "اسم",
+        "معلم"
+      ],
+      "license": "CC0-1.0",
+      "width": 90,
+      "height": 55,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 90,
+              "h": 55,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FAF8F6",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 4,
+              "y": 4,
+              "w": 82,
+              "h": 47,
+              "strokeWidth": 0.5,
+              "radius": 2,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "photo",
+              "x": 8,
+              "y": 12,
+              "w": 22,
+              "h": 28
+            },
+            {
+              "type": "rect",
+              "x": 8,
+              "y": 42,
+              "w": 22,
+              "h": 3,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFAE95"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 34,
+              "y": 10,
+              "w": 48,
+              "h": 8,
+              "size": 9,
+              "font": "Kufi",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "مكتب الاستقبال"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 34,
+              "y": 20,
+              "w": 48,
+              "h": 10,
+              "size": 13,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 34,
+              "y": 32,
+              "w": 48,
+              "h": 7,
+              "size": 8,
+              "font": "Sans",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "ornament",
+              "ornament": "dots",
+              "x": 72,
+              "y": 40,
+              "w": 10,
+              "h": 6,
+              "strokeWidth": 0.45,
+              "fill": "#FFAE95"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "name-visitor",
+      "title": "بطاقة الزائر",
+      "category": "بطاقات الأسماء",
+      "occasion": "عام",
+      "tags": [
+        "زائر",
+        "تعريف",
+        "بطاقة"
+      ],
+      "license": "CC0-1.0",
+      "width": 70,
+      "height": 110,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 70,
+              "h": 110,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 70,
+              "h": 28,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 6,
+              "y": 8,
+              "w": 58,
+              "h": 12,
+              "size": 13,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#FFFFFF",
+              "maxLines": 1,
+              "text": "زائر"
+            },
+            {
+              "type": "ellipse",
+              "x": 20,
+              "y": 34,
+              "w": 30,
+              "h": 30,
+              "strokeWidth": 0.45,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "photo",
+              "x": 23,
+              "y": 37,
+              "w": 24,
+              "h": 24
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 6,
+              "y": 70,
+              "w": 58,
+              "h": 12,
+              "size": 14,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "line",
+              "x": 18,
+              "y": 84,
+              "x2": 52,
+              "y2": 84,
+              "stroke": "#FFAE95",
+              "strokeWidth": 0.8
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 6,
+              "y": 88,
+              "w": 58,
+              "h": 10,
+              "size": 9,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "name-student",
+      "title": "بطاقة الطالبة",
+      "category": "بطاقات الأسماء",
+      "occasion": "المدرسة",
+      "tags": [
+        "طالبة",
+        "مدرسة",
+        "بطاقة"
+      ],
+      "license": "CC0-1.0",
+      "width": 95,
+      "height": 60,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 95,
+              "h": 60,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 8,
+              "h": 60,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "book",
+              "x": 14,
+              "y": 8,
+              "w": 16,
+              "h": 16,
+              "strokeWidth": 0.35,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 34,
+              "y": 8,
+              "w": 54,
+              "h": 8,
+              "size": 10,
+              "font": "Kufi",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "بطاقة طالبة"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 34,
+              "y": 20,
+              "w": 54,
+              "h": 12,
+              "size": 14,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 34,
+              "y": 34,
+              "w": 54,
+              "h": 8,
+              "size": 9,
+              "font": "Sans",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "الصف الرابع"
+            },
+            {
+              "type": "photo",
+              "x": 14,
+              "y": 28,
+              "w": 16,
+              "h": 22
+            },
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 54,
+              "w": 95,
+              "h": 6,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFAE95"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "name-team",
+      "title": "تعريف الفريق",
+      "category": "بطاقات الأسماء",
+      "occasion": "المدرسة",
+      "tags": [
+        "فريق",
+        "تعريف",
+        "اسم"
+      ],
+      "license": "CC0-1.0",
+      "width": 85,
+      "height": 54,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 85,
+              "h": 54,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#EBE8F3",
+              "role": "paper"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 4,
+              "y": 4,
+              "w": 14,
+              "h": 14,
+              "strokeWidth": 0.45,
+              "fill": "#FFAE95"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 67,
+              "y": 36,
+              "w": 14,
+              "h": 14,
+              "strokeWidth": 0.45,
+              "fill": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 20,
+              "y": 14,
+              "w": 60,
+              "h": 14,
+              "size": 16,
+              "font": "Kufi",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 20,
+              "y": 30,
+              "w": 44,
+              "h": 8,
+              "size": 9,
+              "font": "Sans",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "line",
+              "x": 20,
+              "y": 40,
+              "x2": 58,
+              "y2": 40,
+              "stroke": "#9A472E",
+              "strokeWidth": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "name-exhibit",
+      "title": "بطاقة المعرض",
+      "category": "بطاقات الأسماء",
+      "occasion": "المدرسة",
+      "tags": [
+        "معرض",
+        "تعريف",
+        "صورة"
+      ],
+      "license": "CC0-1.0",
+      "width": 80,
+      "height": 120,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 80,
+              "h": 120,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "ornament",
+              "ornament": "arch",
+              "x": 10,
+              "y": 6,
+              "w": 60,
+              "h": 36,
+              "strokeWidth": 0.4,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 12,
+              "y": 14,
+              "w": 56,
+              "h": 10,
+              "size": 11,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "معرض الصف"
+            },
+            {
+              "type": "photo",
+              "x": 22,
+              "y": 46,
+              "w": 36,
+              "h": 36
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 8,
+              "y": 86,
+              "w": 64,
+              "h": 12,
+              "size": 13,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "fixed",
+              "x": 8,
+              "y": 100,
+              "w": 64,
+              "h": 8,
+              "size": 8,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "name-teacher",
+      "title": "بطاقة المعلمة",
+      "category": "بطاقات الأسماء",
+      "occasion": "المدرسة",
+      "tags": [
+        "معلمة",
+        "مكتب",
+        "اسم"
+      ],
+      "license": "CC0-1.0",
+      "width": 100,
+      "height": 62,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 100,
+              "h": 62,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FAF8F6",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 5,
+              "y": 5,
+              "w": 90,
+              "h": 52,
+              "strokeWidth": 0.7,
+              "radius": 1,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 8,
+              "y": 8,
+              "w": 84,
+              "h": 46,
+              "strokeWidth": 0.45,
+              "radius": 0,
+              "stroke": "#FFAE95"
+            },
+            {
+              "type": "ornament",
+              "ornament": "sprig",
+              "x": 10,
+              "y": 12,
+              "w": 14,
+              "h": 18,
+              "strokeWidth": 0.35,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 26,
+              "y": 12,
+              "w": 66,
+              "h": 8,
+              "size": 9,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#9A472E",
+              "maxLines": 1,
+              "text": "المعلمة"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 18,
+              "y": 24,
+              "w": 64,
+              "h": 12,
+              "size": 15,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 18,
+              "y": 40,
+              "w": 64,
+              "h": 8,
+              "size": 9,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cert-thanks",
+      "title": "شهادة تقدير",
+      "category": "الشهادات",
+      "occasion": "المدرسة",
+      "tags": [
+        "شهادة",
+        "تقدير",
+        "شكر"
+      ],
+      "license": "CC0-1.0",
+      "width": 297,
+      "height": 210,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 297,
+              "h": 210,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FAF8F6",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 8,
+              "y": 8,
+              "w": 281,
+              "h": 194,
+              "strokeWidth": 0.7,
+              "radius": 0,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 12,
+              "y": 12,
+              "w": 273,
+              "h": 186,
+              "strokeWidth": 0.45,
+              "radius": 0,
+              "stroke": "#FFAE95"
+            },
+            {
+              "type": "ornament",
+              "ornament": "corner",
+              "x": 14,
+              "y": 14,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "fill": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "corner",
+              "x": 261,
+              "y": 14,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "fill": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "corner",
+              "x": 14,
+              "y": 174,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "fill": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "corner",
+              "x": 261,
+              "y": 174,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "fill": "#9A472E"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 40,
+              "y": 28,
+              "w": 217,
+              "h": 18,
+              "size": 26,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "line",
+              "x": 90,
+              "y": 52,
+              "x2": 207,
+              "y2": 52,
+              "stroke": "#FFAE95",
+              "strokeWidth": 0.6
+            },
+            {
+              "type": "text",
+              "role": "message",
+              "x": 40,
+              "y": 60,
+              "w": 217,
+              "h": 16,
+              "size": 12,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 40,
+              "y": 86,
+              "w": 217,
+              "h": 20,
+              "size": 22,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "line",
+              "x": 110,
+              "y": 112,
+              "x2": 187,
+              "y2": 112,
+              "stroke": "#29263F",
+              "strokeWidth": 0.35
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 40,
+              "y": 120,
+              "w": 217,
+              "h": 12,
+              "size": 12,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "ornament",
+              "ornament": "seal",
+              "x": 128,
+              "y": 140,
+              "w": 40,
+              "h": 40,
+              "strokeWidth": 0.35,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "fixed",
+              "x": 40,
+              "y": 184,
+              "w": 217,
+              "h": 10,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cert-excellence",
+      "title": "شهادة تفوّق",
+      "category": "الشهادات",
+      "occasion": "المدرسة",
+      "tags": [
+        "تفوق",
+        "شهادة",
+        "تميّز"
+      ],
+      "license": "CC0-1.0",
+      "width": 297,
+      "height": 210,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 297,
+              "h": 210,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 70,
+              "h": 210,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 8,
+              "y": 24,
+              "w": 54,
+              "h": 70,
+              "size": 18,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#FFFFFF",
+              "maxLines": 3,
+              "text": "شهادة\nتفوّق"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 18,
+              "y": 120,
+              "w": 34,
+              "h": 34,
+              "strokeWidth": 0.45,
+              "fill": "#FFAE95"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 86,
+              "y": 40,
+              "w": 190,
+              "h": 22,
+              "size": 24,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "message",
+              "x": 86,
+              "y": 72,
+              "w": 190,
+              "h": 28,
+              "size": 13,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 3,
+              "text": ""
+            },
+            {
+              "type": "line",
+              "x": 86,
+              "y": 112,
+              "x2": 250,
+              "y2": 112,
+              "stroke": "#9A472E",
+              "strokeWidth": 0.5
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 86,
+              "y": 122,
+              "w": 190,
+              "h": 14,
+              "size": 12,
+              "font": "Sans",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "fixed",
+              "x": 86,
+              "y": 160,
+              "w": 190,
+              "h": 12,
+              "size": 12,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cert-join",
+      "title": "شهادة مشاركة",
+      "category": "الشهادات",
+      "occasion": "المدرسة",
+      "tags": [
+        "مشاركة",
+        "شهادة",
+        "نشاط"
+      ],
+      "license": "CC0-1.0",
+      "width": 297,
+      "height": 210,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 297,
+              "h": 210,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FAF8F6",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 297,
+              "h": 28,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFAE95"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 20,
+              "y": 6,
+              "w": 257,
+              "h": 16,
+              "size": 18,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "ornament",
+              "ornament": "ribbon",
+              "x": 70,
+              "y": 40,
+              "w": 157,
+              "h": 22,
+              "strokeWidth": 0.3,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 80,
+              "y": 44,
+              "w": 137,
+              "h": 14,
+              "size": 16,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "message",
+              "x": 30,
+              "y": 78,
+              "w": 237,
+              "h": 24,
+              "size": 13,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "ornament",
+              "ornament": "flower",
+              "x": 24,
+              "y": 120,
+              "w": 36,
+              "h": 36,
+              "strokeWidth": 0.3,
+              "fill": "#FFAE95",
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "flower",
+              "x": 237,
+              "y": 120,
+              "w": 36,
+              "h": 36,
+              "strokeWidth": 0.3,
+              "fill": "#FFAE95",
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 70,
+              "y": 130,
+              "w": 157,
+              "h": 14,
+              "size": 12,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "fixed",
+              "x": 40,
+              "y": 170,
+              "w": 217,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cert-course",
+      "title": "شهادة إتمام",
+      "category": "الشهادات",
+      "occasion": "المدرسة",
+      "tags": [
+        "دورة",
+        "إتمام",
+        "شهادة"
+      ],
+      "license": "CC0-1.0",
+      "width": 297,
+      "height": 210,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 297,
+              "h": 210,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "ornament",
+              "ornament": "tile",
+              "x": 10,
+              "y": 10,
+              "w": 28,
+              "h": 28,
+              "strokeWidth": 0.35,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "tile",
+              "x": 259,
+              "y": 10,
+              "w": 28,
+              "h": 28,
+              "strokeWidth": 0.35,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "tile",
+              "x": 10,
+              "y": 172,
+              "w": 28,
+              "h": 28,
+              "strokeWidth": 0.35,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "tile",
+              "x": 259,
+              "y": 172,
+              "w": 28,
+              "h": 28,
+              "strokeWidth": 0.35,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 50,
+              "y": 24,
+              "w": 197,
+              "h": 16,
+              "size": 22,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "شهادة إتمام"
+            },
+            {
+              "type": "text",
+              "role": "message",
+              "x": 50,
+              "y": 48,
+              "w": 197,
+              "h": 14,
+              "size": 12,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "أتمّت الدورة بنجاح"
+            },
+            {
+              "type": "rect",
+              "x": 70,
+              "y": 72,
+              "w": 157,
+              "h": 28,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FAF8F6",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 76,
+              "y": 78,
+              "w": 145,
+              "h": 16,
+              "size": 18,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 50,
+              "y": 112,
+              "w": 197,
+              "h": 12,
+              "size": 12,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "line",
+              "x": 40,
+              "y": 140,
+              "x2": 257,
+              "y2": 140,
+              "stroke": "#FFAE95",
+              "strokeWidth": 1.2
+            },
+            {
+              "type": "text",
+              "role": "fixed",
+              "x": 50,
+              "y": 156,
+              "w": 197,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cert-sport",
+      "title": "شهادة رياضية",
+      "category": "الشهادات",
+      "occasion": "المدرسة",
+      "tags": [
+        "رياضة",
+        "مشاركة",
+        "شهادة"
+      ],
+      "license": "CC0-1.0",
+      "width": 297,
+      "height": 210,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 297,
+              "h": 210,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "ellipse",
+              "x": 118,
+              "y": 16,
+              "w": 60,
+              "h": 60,
+              "strokeWidth": 0.8,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star6",
+              "x": 132,
+              "y": 28,
+              "w": 32,
+              "h": 32,
+              "strokeWidth": 0.45,
+              "fill": "#FFAE95"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 40,
+              "y": 82,
+              "w": 217,
+              "h": 14,
+              "size": 18,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "شهادة مشاركة رياضية"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 40,
+              "y": 104,
+              "w": 217,
+              "h": 18,
+              "size": 20,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "ornament",
+              "ornament": "sprig",
+              "x": 36,
+              "y": 130,
+              "w": 40,
+              "h": 48,
+              "strokeWidth": 0.4,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "sprig",
+              "x": 220,
+              "y": 130,
+              "w": 40,
+              "h": 48,
+              "strokeWidth": 0.4,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 80,
+              "y": 140,
+              "w": 137,
+              "h": 12,
+              "size": 12,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "fixed",
+              "x": 80,
+              "y": 160,
+              "w": 137,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sticker-notebook",
+      "title": "ملصق الدفتر",
+      "category": "الملصقات",
+      "occasion": "المدرسة",
+      "tags": [
+        "دفتر",
+        "ملصق",
+        "اسم"
+      ],
+      "license": "CC0-1.0",
+      "width": 70,
+      "height": 32,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 70,
+              "h": 32,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 1,
+              "y": 1,
+              "w": 68,
+              "h": 30,
+              "strokeWidth": 0.4,
+              "radius": 4,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "pencil",
+              "x": 4,
+              "y": 6,
+              "w": 12,
+              "h": 18,
+              "strokeWidth": 0.35,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 18,
+              "y": 6,
+              "w": 48,
+              "h": 12,
+              "size": 11,
+              "font": "Kufi",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 18,
+              "y": 18,
+              "w": 48,
+              "h": 8,
+              "size": 8,
+              "font": "Sans",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sticker-jar",
+      "title": "ملصق العلبة",
+      "category": "الملصقات",
+      "occasion": "البيت",
+      "tags": [
+        "علبة",
+        "دائري",
+        "ملصق"
+      ],
+      "license": "CC0-1.0",
+      "width": 60,
+      "height": 60,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 60,
+              "h": 60,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "ellipse",
+              "x": 2,
+              "y": 2,
+              "w": 56,
+              "h": 56,
+              "strokeWidth": 0.6,
+              "fill": "#FAF8F6",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ellipse",
+              "x": 8,
+              "y": 8,
+              "w": 44,
+              "h": 44,
+              "strokeWidth": 0.4,
+              "stroke": "#FFAE95"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 12,
+              "y": 16,
+              "w": 36,
+              "h": 10,
+              "size": 8,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "علبة"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 12,
+              "y": 28,
+              "w": 36,
+              "h": 12,
+              "size": 9,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sticker-tools",
+      "title": "تصنيف الأدوات",
+      "category": "الملصقات",
+      "occasion": "المدرسة",
+      "tags": [
+        "أدوات",
+        "تصنيف",
+        "ملصق"
+      ],
+      "license": "CC0-1.0",
+      "width": 55,
+      "height": 55,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 55,
+              "h": 55,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#EBE8F3",
+              "role": "paper"
+            },
+            {
+              "type": "ornament",
+              "ornament": "diamond",
+              "x": 6,
+              "y": 6,
+              "w": 43,
+              "h": 43,
+              "strokeWidth": 0.45,
+              "fill": "#FFFFFF",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 12,
+              "y": 22,
+              "w": 31,
+              "h": 12,
+              "size": 9,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sticker-spine",
+      "title": "كعب المكتبة",
+      "category": "الملصقات",
+      "occasion": "المدرسة",
+      "tags": [
+        "مكتبة",
+        "كعب",
+        "تصنيف"
+      ],
+      "license": "CC0-1.0",
+      "width": 28,
+      "height": 90,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 28,
+              "h": 90,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 28,
+              "h": 90,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 3,
+              "y": 3,
+              "w": 22,
+              "h": 84,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "stroke": "#FFAE95"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 4,
+              "y": 10,
+              "w": 20,
+              "h": 50,
+              "size": 11,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#FFFFFF",
+              "maxLines": 4,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 4,
+              "y": 66,
+              "w": 20,
+              "h": 16,
+              "size": 8,
+              "font": "Sans",
+              "align": "center",
+              "color": "#FFAE95",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sticker-gift",
+      "title": "ملصق الهدية",
+      "category": "الملصقات",
+      "occasion": "عام",
+      "tags": [
+        "هدية",
+        "ملصق",
+        "اسم"
+      ],
+      "license": "CC0-1.0",
+      "width": 50,
+      "height": 70,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 50,
+              "h": 70,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "ornament",
+              "ornament": "gift",
+              "x": 10,
+              "y": 6,
+              "w": 30,
+              "h": 28,
+              "strokeWidth": 0.35,
+              "fill": "#FFAE95",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 4,
+              "y": 38,
+              "w": 42,
+              "h": 12,
+              "size": 10,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "message",
+              "x": 4,
+              "y": 52,
+              "w": 42,
+              "h": 12,
+              "size": 8,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "مع المحبة"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "favor-eid",
+      "title": "توزيعة العيد",
+      "category": "بطاقات التوزيعات",
+      "occasion": "العيد",
+      "tags": [
+        "عيد",
+        "توزيعة",
+        "حلويات"
+      ],
+      "license": "CC0-1.0",
+      "width": 70,
+      "height": 100,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 70,
+              "h": 100,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FAF8F6",
+              "role": "paper"
+            },
+            {
+              "type": "ornament",
+              "ornament": "crescent",
+              "x": 12,
+              "y": 8,
+              "w": 46,
+              "h": 40,
+              "strokeWidth": 0.45,
+              "fill": "#FFAE95"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 48,
+              "y": 10,
+              "w": 12,
+              "h": 12,
+              "strokeWidth": 0.45,
+              "fill": "#9A472E"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 8,
+              "y": 52,
+              "w": 54,
+              "h": 12,
+              "size": 12,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "عيدكم مبارك"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 8,
+              "y": 68,
+              "w": 54,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "fixed",
+              "x": 8,
+              "y": 82,
+              "w": 54,
+              "h": 10,
+              "size": 8,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "favor-grad",
+      "title": "فاصل التخرّج",
+      "category": "بطاقات التوزيعات",
+      "occasion": "التخرج",
+      "tags": [
+        "تخرج",
+        "فاصل",
+        "توزيعة"
+      ],
+      "license": "CC0-1.0",
+      "width": 45,
+      "height": 140,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 45,
+              "h": 140,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 45,
+              "h": 18,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 3,
+              "y": 3,
+              "w": 39,
+              "h": 12,
+              "size": 8,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#FFFFFF",
+              "maxLines": 1,
+              "text": "تخرّج"
+            },
+            {
+              "type": "ornament",
+              "ornament": "ribbon",
+              "x": 4,
+              "y": 28,
+              "w": 37,
+              "h": 12,
+              "strokeWidth": 0.45,
+              "fill": "#FFAE95"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 4,
+              "y": 48,
+              "w": 37,
+              "h": 28,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 3,
+              "text": ""
+            },
+            {
+              "type": "line",
+              "x": 10,
+              "y": 84,
+              "x2": 35,
+              "y2": 84,
+              "stroke": "#9A472E",
+              "strokeWidth": 0.5
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 12,
+              "y": 96,
+              "w": 21,
+              "h": 21,
+              "strokeWidth": 0.3,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "fixed",
+              "x": 4,
+              "y": 120,
+              "w": 37,
+              "h": 12,
+              "size": 8,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "favor-baby",
+      "title": "توزيعة المولود",
+      "category": "بطاقات التوزيعات",
+      "occasion": "المولود",
+      "tags": [
+        "مولود",
+        "توزيعة",
+        "مواليد"
+      ],
+      "license": "CC0-1.0",
+      "width": 80,
+      "height": 80,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 80,
+              "h": 80,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#EBE8F3",
+              "role": "paper"
+            },
+            {
+              "type": "ellipse",
+              "x": 8,
+              "y": 8,
+              "w": 64,
+              "h": 64,
+              "strokeWidth": 0.4,
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "ornament",
+              "ornament": "cloud",
+              "x": 20,
+              "y": 16,
+              "w": 40,
+              "h": 24,
+              "strokeWidth": 0.3,
+              "fill": "#FAF8F6",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 14,
+              "y": 40,
+              "w": 52,
+              "h": 10,
+              "size": 10,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "مولود جديد"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 14,
+              "y": 52,
+              "w": 52,
+              "h": 12,
+              "size": 12,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "favor-guest",
+      "title": "شكر الضيف",
+      "category": "بطاقات التوزيعات",
+      "occasion": "عام",
+      "tags": [
+        "ضيف",
+        "شكر",
+        "توزيعة"
+      ],
+      "license": "CC0-1.0",
+      "width": 75,
+      "height": 75,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 75,
+              "h": 75,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "ornament",
+              "ornament": "seal",
+              "x": 10,
+              "y": 8,
+              "w": 55,
+              "h": 55,
+              "strokeWidth": 0.45,
+              "fill": "#FAF8F6",
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 20,
+              "y": 24,
+              "w": 35,
+              "h": 10,
+              "size": 8,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#9A472E",
+              "maxLines": 1,
+              "text": "شكرًا"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 18,
+              "y": 36,
+              "w": 39,
+              "h": 12,
+              "size": 9,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "favor-ramadan",
+      "title": "توزيعة رمضان",
+      "category": "بطاقات التوزيعات",
+      "occasion": "رمضان",
+      "tags": [
+        "رمضان",
+        "فانوس",
+        "توزيعة"
+      ],
+      "license": "CC0-1.0",
+      "width": 68,
+      "height": 120,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 68,
+              "h": 120,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#29263F",
+              "role": "paper"
+            },
+            {
+              "type": "ornament",
+              "ornament": "lantern",
+              "x": 16,
+              "y": 10,
+              "w": 36,
+              "h": 48,
+              "strokeWidth": 0.35,
+              "fill": "#FFAE95",
+              "stroke": "#FAF8F6"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 6,
+              "y": 64,
+              "w": 56,
+              "h": 14,
+              "size": 13,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#FAF8F6",
+              "maxLines": 1,
+              "text": "رمضان كريم"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 6,
+              "y": 82,
+              "w": 56,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#FFAE95",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "message",
+              "x": 6,
+              "y": 98,
+              "w": 56,
+              "h": 12,
+              "size": 8,
+              "font": "Sans",
+              "align": "center",
+              "color": "#FFFFFF",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invite-party",
+      "title": "دعوة حفل الصف",
+      "category": "الدعوات",
+      "occasion": "المدرسة",
+      "tags": [
+        "حفلة",
+        "صف",
+        "دعوة"
+      ],
+      "license": "CC0-1.0",
+      "width": 105,
+      "height": 148,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 105,
+              "h": 148,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FAF8F6",
+              "role": "paper"
+            },
+            {
+              "type": "ornament",
+              "ornament": "balloon",
+              "x": 10,
+              "y": 8,
+              "w": 22,
+              "h": 30,
+              "strokeWidth": 0.3,
+              "fill": "#FFAE95",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "balloon",
+              "x": 73,
+              "y": 12,
+              "w": 20,
+              "h": 28,
+              "strokeWidth": 0.3,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "bunting",
+              "x": 8,
+              "y": 40,
+              "w": 89,
+              "h": 16,
+              "strokeWidth": 0.4,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 12,
+              "y": 60,
+              "w": 81,
+              "h": 14,
+              "size": 14,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "دعوة حفل"
+            },
+            {
+              "type": "text",
+              "role": "message",
+              "x": 12,
+              "y": 78,
+              "w": 81,
+              "h": 18,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "يسعدنا حضوركم"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 12,
+              "y": 100,
+              "w": 81,
+              "h": 12,
+              "size": 12,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 12,
+              "y": 116,
+              "w": 81,
+              "h": 16,
+              "size": 10,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invite-exhibit",
+      "title": "دعوة المعرض",
+      "category": "الدعوات",
+      "occasion": "المدرسة",
+      "tags": [
+        "معرض",
+        "دعوة"
+      ],
+      "license": "CC0-1.0",
+      "width": 148,
+      "height": 105,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 148,
+              "h": 105,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 148,
+              "h": 22,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 10,
+              "y": 4,
+              "w": 128,
+              "h": 14,
+              "size": 14,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#FFFFFF",
+              "maxLines": 1,
+              "text": "دعوة لحضور المعرض"
+            },
+            {
+              "type": "ornament",
+              "ornament": "arch",
+              "x": 8,
+              "y": 30,
+              "w": 40,
+              "h": 48,
+              "strokeWidth": 0.35,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "message",
+              "x": 54,
+              "y": 32,
+              "w": 84,
+              "h": 24,
+              "size": 12,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 3,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 54,
+              "y": 62,
+              "w": 84,
+              "h": 16,
+              "size": 11,
+              "font": "Sans",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "fixed",
+              "x": 10,
+              "y": 86,
+              "w": 128,
+              "h": 10,
+              "size": 10,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invite-opening",
+      "title": "دعوة افتتاح",
+      "category": "الدعوات",
+      "occasion": "عام",
+      "tags": [
+        "افتتاح",
+        "دعوة"
+      ],
+      "license": "CC0-1.0",
+      "width": 105,
+      "height": 148,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 105,
+              "h": 148,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 8,
+              "y": 8,
+              "w": 89,
+              "h": 132,
+              "strokeWidth": 0.8,
+              "radius": 0,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 12,
+              "y": 12,
+              "w": 81,
+              "h": 124,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "stroke": "#FFAE95"
+            },
+            {
+              "type": "ornament",
+              "ornament": "diamond",
+              "x": 42,
+              "y": 20,
+              "w": 21,
+              "h": 21,
+              "strokeWidth": 0.45,
+              "fill": "#9A472E"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 16,
+              "y": 46,
+              "w": 73,
+              "h": 16,
+              "size": 14,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "دعوة افتتاح"
+            },
+            {
+              "type": "line",
+              "x": 30,
+              "y": 66,
+              "x2": 75,
+              "y2": 66,
+              "stroke": "#29263F",
+              "strokeWidth": 0.3
+            },
+            {
+              "type": "text",
+              "role": "message",
+              "x": 16,
+              "y": 72,
+              "w": 73,
+              "h": 24,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 3,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 16,
+              "y": 104,
+              "w": 73,
+              "h": 16,
+              "size": 10,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invite-grad",
+      "title": "دعوة التخرّج",
+      "category": "الدعوات",
+      "occasion": "التخرج",
+      "tags": [
+        "تخرج",
+        "دعوة",
+        "حفل"
+      ],
+      "license": "CC0-1.0",
+      "width": 120,
+      "height": 170,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 120,
+              "h": 170,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FAF8F6",
+              "role": "paper"
+            },
+            {
+              "type": "ornament",
+              "ornament": "ribbon",
+              "x": 15,
+              "y": 16,
+              "w": 90,
+              "h": 18,
+              "strokeWidth": 0.45,
+              "fill": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 25,
+              "y": 18,
+              "w": 70,
+              "h": 12,
+              "size": 12,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#FFFFFF",
+              "maxLines": 1,
+              "text": "حفل التخرّج"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 16,
+              "y": 48,
+              "w": 88,
+              "h": 16,
+              "size": 16,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "message",
+              "x": 16,
+              "y": 72,
+              "w": 88,
+              "h": 28,
+              "size": 12,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 3,
+              "text": "يدعوكم لحضور حفل التخرّج"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 46,
+              "y": 108,
+              "w": 28,
+              "h": 28,
+              "strokeWidth": 0.45,
+              "fill": "#FFAE95"
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 16,
+              "y": 142,
+              "w": 88,
+              "h": 16,
+              "size": 11,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invite-meeting",
+      "title": "دعوة اللقاء",
+      "category": "الدعوات",
+      "occasion": "المدرسة",
+      "tags": [
+        "لقاء",
+        "اجتماع",
+        "دعوة"
+      ],
+      "license": "CC0-1.0",
+      "width": 105,
+      "height": 148,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 105,
+              "h": 148,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 105,
+              "h": 36,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#EBE8F3"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 10,
+              "y": 8,
+              "w": 85,
+              "h": 18,
+              "size": 16,
+              "font": "Kufi",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "دعوة لقاء"
+            },
+            {
+              "type": "rect",
+              "x": 12,
+              "y": 48,
+              "w": 36,
+              "h": 28,
+              "strokeWidth": 0.4,
+              "radius": 2,
+              "fill": "#FAF8F6",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "static",
+              "x": 14,
+              "y": 52,
+              "w": 32,
+              "h": 8,
+              "size": 8,
+              "font": "Sans",
+              "align": "center",
+              "color": "#9A472E",
+              "maxLines": 1,
+              "text": "اليوم"
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 14,
+              "y": 60,
+              "w": 32,
+              "h": 12,
+              "size": 9,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "message",
+              "x": 54,
+              "y": 48,
+              "w": 42,
+              "h": 36,
+              "size": 11,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 3,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 12,
+              "y": 96,
+              "w": 81,
+              "h": 12,
+              "size": 13,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "fixed",
+              "x": 12,
+              "y": 116,
+              "w": 81,
+              "h": 12,
+              "size": 10,
+              "font": "Sans",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "line",
+              "x": 12,
+              "y": 134,
+              "x2": 93,
+              "y2": 134,
+              "stroke": "#FFAE95",
+              "strokeWidth": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pass-reading",
+      "title": "جواز القراءة",
+      "category": "جوازات الأنشطة",
+      "occasion": "المدرسة",
+      "tags": [
+        "قراءة",
+        "جواز",
+        "كتاب"
+      ],
+      "license": "CC0-1.0",
+      "width": 297,
+      "height": 210,
+      "photo": false,
+      "duplex": true,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 297,
+              "h": 210,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#29263F",
+              "role": "paper"
+            },
+            {
+              "type": "ornament",
+              "ornament": "book",
+              "x": 30,
+              "y": 40,
+              "w": 70,
+              "h": 70,
+              "strokeWidth": 0.4,
+              "fill": "#FFAE95",
+              "stroke": "#FAF8F6"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 120,
+              "y": 50,
+              "w": 150,
+              "h": 24,
+              "size": 26,
+              "font": "Kufi",
+              "align": "right",
+              "color": "#FAF8F6",
+              "maxLines": 2,
+              "text": "جواز القراءة"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 120,
+              "y": 86,
+              "w": 150,
+              "h": 18,
+              "size": 18,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#FFFFFF",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "fixed",
+              "x": 120,
+              "y": 120,
+              "w": 150,
+              "h": 14,
+              "size": 12,
+              "font": "Sans",
+              "align": "right",
+              "color": "#FFAE95",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 186,
+              "w": 297,
+              "h": 24,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFAE95"
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 20,
+              "y": 190,
+              "w": 257,
+              "h": 14,
+              "size": 12,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        },
+        {
+          "name": "الخلف",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 297,
+              "h": 210,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FAF8F6",
+              "role": "paper"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 16,
+              "y": 12,
+              "w": 265,
+              "h": 14,
+              "size": 16,
+              "font": "Kufi",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "سجل القراءة"
+            },
+            {
+              "type": "rect",
+              "x": 16,
+              "y": 36,
+              "w": 265,
+              "h": 22,
+              "strokeWidth": 0.35,
+              "radius": 0,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 16,
+              "y": 62,
+              "w": 265,
+              "h": 22,
+              "strokeWidth": 0.35,
+              "radius": 0,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 16,
+              "y": 88,
+              "w": 265,
+              "h": 22,
+              "strokeWidth": 0.35,
+              "radius": 0,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 16,
+              "y": 114,
+              "w": 265,
+              "h": 22,
+              "strokeWidth": 0.35,
+              "radius": 0,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 16,
+              "y": 140,
+              "w": 265,
+              "h": 22,
+              "strokeWidth": 0.35,
+              "radius": 0,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "handwritten",
+              "x": 24,
+              "y": 40,
+              "w": 80,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "اسم الكتاب"
+            },
+            {
+              "type": "text",
+              "role": "handwritten",
+              "x": 24,
+              "y": 66,
+              "w": 80,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "اسم الكتاب"
+            },
+            {
+              "type": "text",
+              "role": "handwritten",
+              "x": 24,
+              "y": 92,
+              "w": 80,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "اسم الكتاب"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 180,
+              "y": 176,
+              "w": 100,
+              "h": 14,
+              "size": 12,
+              "font": "Naskh",
+              "align": "left",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pass-trip",
+      "title": "جواز الرحلة",
+      "category": "جوازات الأنشطة",
+      "occasion": "المدرسة",
+      "tags": [
+        "رحلة",
+        "جواز",
+        "صف"
+      ],
+      "license": "CC0-1.0",
+      "width": 297,
+      "height": 210,
+      "photo": false,
+      "duplex": true,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 297,
+              "h": 210,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FAF8F6",
+              "role": "paper"
+            },
+            {
+              "type": "ornament",
+              "ornament": "sun",
+              "x": 18,
+              "y": 16,
+              "w": 48,
+              "h": 48,
+              "strokeWidth": 0.35,
+              "fill": "#FFAE95",
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "palm",
+              "x": 210,
+              "y": 24,
+              "w": 64,
+              "h": 80,
+              "strokeWidth": 0.35,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 70,
+              "y": 36,
+              "w": 140,
+              "h": 20,
+              "size": 22,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "جواز الرحلة"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 70,
+              "y": 70,
+              "w": 140,
+              "h": 16,
+              "size": 16,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 150,
+              "w": 297,
+              "h": 60,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 20,
+              "y": 168,
+              "w": 257,
+              "h": 16,
+              "size": 14,
+              "font": "Sans",
+              "align": "center",
+              "color": "#FFFFFF",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        },
+        {
+          "name": "الخلف",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 297,
+              "h": 210,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 16,
+              "y": 12,
+              "w": 200,
+              "h": 14,
+              "size": 14,
+              "font": "Kufi",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "محطات الرحلة"
+            },
+            {
+              "type": "ellipse",
+              "x": 24,
+              "y": 40,
+              "w": 28,
+              "h": 28,
+              "strokeWidth": 0.6,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ellipse",
+              "x": 24,
+              "y": 80,
+              "w": 28,
+              "h": 28,
+              "strokeWidth": 0.6,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ellipse",
+              "x": 24,
+              "y": 120,
+              "w": 28,
+              "h": 28,
+              "strokeWidth": 0.6,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ellipse",
+              "x": 24,
+              "y": 160,
+              "w": 28,
+              "h": 28,
+              "strokeWidth": 0.6,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "text",
+              "role": "static",
+              "x": 30,
+              "y": 48,
+              "w": 16,
+              "h": 12,
+              "size": 12,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "١"
+            },
+            {
+              "type": "text",
+              "role": "static",
+              "x": 30,
+              "y": 88,
+              "w": 16,
+              "h": 12,
+              "size": 12,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "٢"
+            },
+            {
+              "type": "text",
+              "role": "static",
+              "x": 30,
+              "y": 128,
+              "w": 16,
+              "h": 12,
+              "size": 12,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "٣"
+            },
+            {
+              "type": "text",
+              "role": "static",
+              "x": 30,
+              "y": 168,
+              "w": 16,
+              "h": 12,
+              "size": 12,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "٤"
+            },
+            {
+              "type": "line",
+              "x": 60,
+              "y": 54,
+              "x2": 260,
+              "y2": 54,
+              "stroke": "#29263F",
+              "strokeWidth": 0.3
+            },
+            {
+              "type": "line",
+              "x": 60,
+              "y": 94,
+              "x2": 260,
+              "y2": 94,
+              "stroke": "#29263F",
+              "strokeWidth": 0.3
+            },
+            {
+              "type": "line",
+              "x": 60,
+              "y": 134,
+              "x2": 260,
+              "y2": 134,
+              "stroke": "#29263F",
+              "strokeWidth": 0.3
+            },
+            {
+              "type": "line",
+              "x": 60,
+              "y": 174,
+              "x2": 260,
+              "y2": 174,
+              "stroke": "#29263F",
+              "strokeWidth": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pass-stations",
+      "title": "جواز المحطات",
+      "category": "جوازات الأنشطة",
+      "occasion": "المدرسة",
+      "tags": [
+        "محطات",
+        "تعلم",
+        "جواز"
+      ],
+      "license": "CC0-1.0",
+      "width": 297,
+      "height": 210,
+      "photo": false,
+      "duplex": true,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 297,
+              "h": 210,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 12,
+              "y": 12,
+              "w": 273,
+              "h": 186,
+              "strokeWidth": 1,
+              "radius": 0,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 30,
+              "y": 28,
+              "w": 237,
+              "h": 20,
+              "size": 24,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "جواز المحطات"
+            },
+            {
+              "type": "ornament",
+              "ornament": "diamond",
+              "x": 30,
+              "y": 70,
+              "w": 28,
+              "h": 28,
+              "strokeWidth": 0.45,
+              "fill": "#FFAE95"
+            },
+            {
+              "type": "ornament",
+              "ornament": "diamond",
+              "x": 134,
+              "y": 70,
+              "w": 28,
+              "h": 28,
+              "strokeWidth": 0.4,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "diamond",
+              "x": 238,
+              "y": 70,
+              "w": 28,
+              "h": 28,
+              "strokeWidth": 0.45,
+              "fill": "#9A472E"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 40,
+              "y": 120,
+              "w": 217,
+              "h": 18,
+              "size": 18,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "fixed",
+              "x": 40,
+              "y": 150,
+              "w": 217,
+              "h": 14,
+              "size": 12,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        },
+        {
+          "name": "الخلف",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 297,
+              "h": 210,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#EBE8F3",
+              "role": "paper"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 16,
+              "y": 12,
+              "w": 265,
+              "h": 14,
+              "size": 14,
+              "font": "Kufi",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "أنجزتُ"
+            },
+            {
+              "type": "rect",
+              "x": 16,
+              "y": 36,
+              "w": 80,
+              "h": 70,
+              "strokeWidth": 0.4,
+              "radius": 4,
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "rect",
+              "x": 108,
+              "y": 36,
+              "w": 80,
+              "h": 70,
+              "strokeWidth": 0.4,
+              "radius": 4,
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "rect",
+              "x": 200,
+              "y": 36,
+              "w": 80,
+              "h": 70,
+              "strokeWidth": 0.4,
+              "radius": 4,
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "rect",
+              "x": 16,
+              "y": 116,
+              "w": 80,
+              "h": 70,
+              "strokeWidth": 0.4,
+              "radius": 4,
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "rect",
+              "x": 108,
+              "y": 116,
+              "w": 80,
+              "h": 70,
+              "strokeWidth": 0.4,
+              "radius": 4,
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "rect",
+              "x": 200,
+              "y": 116,
+              "w": 80,
+              "h": 70,
+              "strokeWidth": 0.4,
+              "radius": 4,
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "text",
+              "role": "handwritten",
+              "x": 20,
+              "y": 90,
+              "w": 72,
+              "h": 10,
+              "size": 9,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "المحطة"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pass-achieve",
+      "title": "جواز الإنجاز",
+      "category": "جوازات الأنشطة",
+      "occasion": "المدرسة",
+      "tags": [
+        "إنجاز",
+        "نجوم",
+        "جواز"
+      ],
+      "license": "CC0-1.0",
+      "width": 297,
+      "height": 210,
+      "photo": false,
+      "duplex": true,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 297,
+              "h": 210,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FAF8F6",
+              "role": "paper"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 20,
+              "y": 20,
+              "w": 36,
+              "h": 36,
+              "strokeWidth": 0.45,
+              "fill": "#FFAE95"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 241,
+              "y": 20,
+              "w": 36,
+              "h": 36,
+              "strokeWidth": 0.45,
+              "fill": "#FFAE95"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star6",
+              "x": 20,
+              "y": 150,
+              "w": 30,
+              "h": 30,
+              "strokeWidth": 0.45,
+              "fill": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star6",
+              "x": 247,
+              "y": 150,
+              "w": 30,
+              "h": 30,
+              "strokeWidth": 0.45,
+              "fill": "#9A472E"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 60,
+              "y": 40,
+              "w": 177,
+              "h": 22,
+              "size": 24,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "جواز الإنجاز"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 60,
+              "y": 78,
+              "w": 177,
+              "h": 18,
+              "size": 18,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "rect",
+              "x": 80,
+              "y": 112,
+              "w": 137,
+              "h": 36,
+              "strokeWidth": 0.5,
+              "radius": 2,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 86,
+              "y": 120,
+              "w": 125,
+              "h": 18,
+              "size": 12,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        },
+        {
+          "name": "الخلف",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 297,
+              "h": 210,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 16,
+              "y": 12,
+              "w": 200,
+              "h": 12,
+              "size": 14,
+              "font": "Kufi",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "نجوم الأسبوع"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 20,
+              "y": 36,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 54,
+              "y": 36,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 88,
+              "y": 36,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 122,
+              "y": 36,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 156,
+              "y": 36,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 190,
+              "y": 36,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 224,
+              "y": 36,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 258,
+              "y": 36,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 20,
+              "y": 76,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 54,
+              "y": 76,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 88,
+              "y": 76,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 122,
+              "y": 76,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 156,
+              "y": 76,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 190,
+              "y": 76,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 224,
+              "y": 76,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 258,
+              "y": 76,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.45,
+              "stroke": "#29263F"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pass-knowledge",
+      "title": "جواز المعرفة",
+      "category": "جوازات الأنشطة",
+      "occasion": "المدرسة",
+      "tags": [
+        "معرفة",
+        "جواز",
+        "قوس"
+      ],
+      "license": "CC0-1.0",
+      "width": 297,
+      "height": 210,
+      "photo": true,
+      "duplex": true,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 297,
+              "h": 210,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "ornament",
+              "ornament": "arch",
+              "x": 90,
+              "y": 16,
+              "w": 117,
+              "h": 90,
+              "strokeWidth": 0.45,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 110,
+              "y": 48,
+              "w": 77,
+              "h": 16,
+              "size": 14,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "المعرفة"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 40,
+              "y": 120,
+              "w": 217,
+              "h": 18,
+              "size": 18,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "fixed",
+              "x": 40,
+              "y": 150,
+              "w": 217,
+              "h": 14,
+              "size": 12,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "line",
+              "x": 40,
+              "y": 176,
+              "x2": 257,
+              "y2": 176,
+              "stroke": "#FFAE95",
+              "strokeWidth": 1.4
+            }
+          ]
+        },
+        {
+          "name": "الخلف",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 297,
+              "h": 210,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FAF8F6",
+              "role": "paper"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 16,
+              "y": 14,
+              "w": 180,
+              "h": 12,
+              "size": 14,
+              "font": "Kufi",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "ماذا تعلمت؟"
+            },
+            {
+              "type": "line",
+              "x": 16,
+              "y": 40,
+              "x2": 270,
+              "y2": 40,
+              "stroke": "#29263F",
+              "strokeWidth": 0.3
+            },
+            {
+              "type": "line",
+              "x": 16,
+              "y": 58,
+              "x2": 270,
+              "y2": 58,
+              "stroke": "#29263F",
+              "strokeWidth": 0.3
+            },
+            {
+              "type": "line",
+              "x": 16,
+              "y": 76,
+              "x2": 270,
+              "y2": 76,
+              "stroke": "#29263F",
+              "strokeWidth": 0.3
+            },
+            {
+              "type": "line",
+              "x": 16,
+              "y": 94,
+              "x2": 270,
+              "y2": 94,
+              "stroke": "#29263F",
+              "strokeWidth": 0.3
+            },
+            {
+              "type": "line",
+              "x": 16,
+              "y": 112,
+              "x2": 270,
+              "y2": 112,
+              "stroke": "#29263F",
+              "strokeWidth": 0.3
+            },
+            {
+              "type": "line",
+              "x": 16,
+              "y": 130,
+              "x2": 270,
+              "y2": 130,
+              "stroke": "#29263F",
+              "strokeWidth": 0.3
+            },
+            {
+              "type": "photo",
+              "x": 220,
+              "y": 146,
+              "w": 50,
+              "h": 48
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 16,
+              "y": 170,
+              "w": 180,
+              "h": 14,
+              "size": 12,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-words",
+      "title": "بطاقات الكلمات",
+      "category": "أوراق الأنشطة",
+      "occasion": "المدرسة",
+      "tags": [
+        "كلمات",
+        "بطاقات",
+        "نشاط"
+      ],
+      "license": "CC0-1.0",
+      "width": 210,
+      "height": 297,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 12,
+              "y": 10,
+              "w": 186,
+              "h": 14,
+              "size": 16,
+              "font": "Kufi",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "بطاقات الكلمات"
+            },
+            {
+              "type": "rect",
+              "x": 12,
+              "y": 32,
+              "w": 90,
+              "h": 42,
+              "strokeWidth": 0.4,
+              "radius": 2,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 108,
+              "y": 32,
+              "w": 90,
+              "h": 42,
+              "strokeWidth": 0.4,
+              "radius": 2,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 12,
+              "y": 80,
+              "w": 90,
+              "h": 42,
+              "strokeWidth": 0.4,
+              "radius": 2,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 108,
+              "y": 80,
+              "w": 90,
+              "h": 42,
+              "strokeWidth": 0.4,
+              "radius": 2,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 12,
+              "y": 128,
+              "w": 90,
+              "h": 42,
+              "strokeWidth": 0.4,
+              "radius": 2,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 108,
+              "y": 128,
+              "w": 90,
+              "h": 42,
+              "strokeWidth": 0.4,
+              "radius": 2,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 12,
+              "y": 176,
+              "w": 90,
+              "h": 42,
+              "strokeWidth": 0.4,
+              "radius": 2,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 108,
+              "y": 176,
+              "w": 90,
+              "h": 42,
+              "strokeWidth": 0.4,
+              "radius": 2,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 12,
+              "y": 224,
+              "w": 90,
+              "h": 42,
+              "strokeWidth": 0.4,
+              "radius": 2,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "rect",
+              "x": 108,
+              "y": 224,
+              "w": 90,
+              "h": 42,
+              "strokeWidth": 0.4,
+              "radius": 2,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "handwritten",
+              "x": 18,
+              "y": 46,
+              "w": 76,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "الكلمة"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 12,
+              "y": 274,
+              "w": 186,
+              "h": 12,
+              "size": 11,
+              "font": "Sans",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-board",
+      "title": "لوحة الإنجاز",
+      "category": "أوراق الأنشطة",
+      "occasion": "المدرسة",
+      "tags": [
+        "إنجاز",
+        "نجوم",
+        "لوحة"
+      ],
+      "license": "CC0-1.0",
+      "width": 210,
+      "height": 297,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FAF8F6",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 36,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 12,
+              "y": 8,
+              "w": 186,
+              "h": 18,
+              "size": 16,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#FFFFFF",
+              "maxLines": 1,
+              "text": "لوحة الإنجاز"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 12,
+              "y": 44,
+              "w": 186,
+              "h": 12,
+              "size": 13,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 18,
+              "y": 70,
+              "w": 32,
+              "h": 32,
+              "strokeWidth": 0.45,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 66,
+              "y": 70,
+              "w": 32,
+              "h": 32,
+              "strokeWidth": 0.45,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 114,
+              "y": 70,
+              "w": 32,
+              "h": 32,
+              "strokeWidth": 0.45,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 162,
+              "y": 70,
+              "w": 32,
+              "h": 32,
+              "strokeWidth": 0.45,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 18,
+              "y": 118,
+              "w": 32,
+              "h": 32,
+              "strokeWidth": 0.45,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 66,
+              "y": 118,
+              "w": 32,
+              "h": 32,
+              "strokeWidth": 0.45,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 114,
+              "y": 118,
+              "w": 32,
+              "h": 32,
+              "strokeWidth": 0.45,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 162,
+              "y": 118,
+              "w": 32,
+              "h": 32,
+              "strokeWidth": 0.45,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 18,
+              "y": 166,
+              "w": 32,
+              "h": 32,
+              "strokeWidth": 0.45,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 66,
+              "y": 166,
+              "w": 32,
+              "h": 32,
+              "strokeWidth": 0.45,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 114,
+              "y": 166,
+              "w": 32,
+              "h": 32,
+              "strokeWidth": 0.45,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 162,
+              "y": 166,
+              "w": 32,
+              "h": 32,
+              "strokeWidth": 0.45,
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "text",
+              "role": "fixed",
+              "x": 12,
+              "y": 270,
+              "w": 186,
+              "h": 12,
+              "size": 11,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-match",
+      "title": "مطابقة الصور",
+      "category": "أوراق الأنشطة",
+      "occasion": "المدرسة",
+      "tags": [
+        "مطابقة",
+        "صور",
+        "نشاط"
+      ],
+      "license": "CC0-1.0",
+      "width": 210,
+      "height": 297,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 12,
+              "y": 10,
+              "w": 186,
+              "h": 14,
+              "size": 16,
+              "font": "Kufi",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "طابق الصورة"
+            },
+            {
+              "type": "photo",
+              "x": 16,
+              "y": 36,
+              "w": 50,
+              "h": 60
+            },
+            {
+              "type": "photo",
+              "x": 80,
+              "y": 36,
+              "w": 50,
+              "h": 60
+            },
+            {
+              "type": "photo",
+              "x": 144,
+              "y": 36,
+              "w": 50,
+              "h": 60
+            },
+            {
+              "type": "line",
+              "x": 16,
+              "y": 110,
+              "x2": 66,
+              "y2": 110,
+              "stroke": "#29263F",
+              "strokeWidth": 0.35
+            },
+            {
+              "type": "line",
+              "x": 80,
+              "y": 110,
+              "x2": 130,
+              "y2": 110,
+              "stroke": "#29263F",
+              "strokeWidth": 0.35
+            },
+            {
+              "type": "line",
+              "x": 144,
+              "y": 110,
+              "x2": 194,
+              "y2": 110,
+              "stroke": "#29263F",
+              "strokeWidth": 0.35
+            },
+            {
+              "type": "photo",
+              "x": 16,
+              "y": 130,
+              "w": 50,
+              "h": 60
+            },
+            {
+              "type": "photo",
+              "x": 80,
+              "y": 130,
+              "w": 50,
+              "h": 60
+            },
+            {
+              "type": "photo",
+              "x": 144,
+              "y": 130,
+              "w": 50,
+              "h": 60
+            },
+            {
+              "type": "line",
+              "x": 16,
+              "y": 204,
+              "x2": 66,
+              "y2": 204,
+              "stroke": "#29263F",
+              "strokeWidth": 0.35
+            },
+            {
+              "type": "line",
+              "x": 80,
+              "y": 204,
+              "x2": 130,
+              "y2": 204,
+              "stroke": "#29263F",
+              "strokeWidth": 0.35
+            },
+            {
+              "type": "line",
+              "x": 144,
+              "y": 204,
+              "x2": 194,
+              "y2": 204,
+              "stroke": "#29263F",
+              "strokeWidth": 0.35
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 12,
+              "y": 250,
+              "w": 186,
+              "h": 14,
+              "size": 12,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "detail",
+              "x": 12,
+              "y": 268,
+              "w": 186,
+              "h": 12,
+              "size": 11,
+              "font": "Sans",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-steps",
+      "title": "خطوات النشاط",
+      "category": "أوراق الأنشطة",
+      "occasion": "المدرسة",
+      "tags": [
+        "خطوات",
+        "نشاط",
+        "ترتيب"
+      ],
+      "license": "CC0-1.0",
+      "width": 210,
+      "height": 297,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 12,
+              "y": 12,
+              "w": 186,
+              "h": 16,
+              "size": 16,
+              "font": "Kufi",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "خطوات النشاط"
+            },
+            {
+              "type": "ellipse",
+              "x": 16,
+              "y": 40,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.4,
+              "fill": "#FFAE95",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ellipse",
+              "x": 16,
+              "y": 86,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.4,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ellipse",
+              "x": 16,
+              "y": 132,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.4,
+              "fill": "#FFAE95",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ellipse",
+              "x": 16,
+              "y": 178,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.4,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "ellipse",
+              "x": 16,
+              "y": 224,
+              "w": 22,
+              "h": 22,
+              "strokeWidth": 0.4,
+              "fill": "#FFAE95",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "static",
+              "x": 18,
+              "y": 44,
+              "w": 18,
+              "h": 14,
+              "size": 12,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "1"
+            },
+            {
+              "type": "text",
+              "role": "static",
+              "x": 18,
+              "y": 90,
+              "w": 18,
+              "h": 14,
+              "size": 12,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "2"
+            },
+            {
+              "type": "text",
+              "role": "static",
+              "x": 18,
+              "y": 136,
+              "w": 18,
+              "h": 14,
+              "size": 12,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "3"
+            },
+            {
+              "type": "text",
+              "role": "static",
+              "x": 18,
+              "y": 182,
+              "w": 18,
+              "h": 14,
+              "size": 12,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "4"
+            },
+            {
+              "type": "text",
+              "role": "static",
+              "x": 18,
+              "y": 228,
+              "w": 18,
+              "h": 14,
+              "size": 12,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "5"
+            },
+            {
+              "type": "line",
+              "x": 46,
+              "y": 50,
+              "x2": 186,
+              "y2": 50,
+              "stroke": "#29263F",
+              "strokeWidth": 0.35
+            },
+            {
+              "type": "line",
+              "x": 46,
+              "y": 96,
+              "x2": 186,
+              "y2": 96,
+              "stroke": "#29263F",
+              "strokeWidth": 0.35
+            },
+            {
+              "type": "line",
+              "x": 46,
+              "y": 142,
+              "x2": 186,
+              "y2": 142,
+              "stroke": "#29263F",
+              "strokeWidth": 0.35
+            },
+            {
+              "type": "line",
+              "x": 46,
+              "y": 188,
+              "x2": 186,
+              "y2": 188,
+              "stroke": "#29263F",
+              "strokeWidth": 0.35
+            },
+            {
+              "type": "line",
+              "x": 46,
+              "y": 234,
+              "x2": 186,
+              "y2": 234,
+              "stroke": "#29263F",
+              "strokeWidth": 0.35
+            },
+            {
+              "type": "line",
+              "x": 46,
+              "y": 62,
+              "x2": 160,
+              "y2": 62,
+              "stroke": "#9A472E",
+              "strokeWidth": 0.25
+            },
+            {
+              "type": "line",
+              "x": 46,
+              "y": 108,
+              "x2": 160,
+              "y2": 108,
+              "stroke": "#9A472E",
+              "strokeWidth": 0.25
+            },
+            {
+              "type": "line",
+              "x": 46,
+              "y": 154,
+              "x2": 160,
+              "y2": 154,
+              "stroke": "#9A472E",
+              "strokeWidth": 0.25
+            },
+            {
+              "type": "line",
+              "x": 46,
+              "y": 200,
+              "x2": 160,
+              "y2": 200,
+              "stroke": "#9A472E",
+              "strokeWidth": 0.25
+            },
+            {
+              "type": "line",
+              "x": 46,
+              "y": 246,
+              "x2": 160,
+              "y2": 246,
+              "stroke": "#9A472E",
+              "strokeWidth": 0.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act-learn",
+      "title": "بطاقة التعلّم",
+      "category": "أوراق الأنشطة",
+      "occasion": "المدرسة",
+      "tags": [
+        "تعلم",
+        "ملاحظة",
+        "صورة"
+      ],
+      "license": "CC0-1.0",
+      "width": 210,
+      "height": 297,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FAF8F6",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 12,
+              "y": 12,
+              "w": 186,
+              "h": 273,
+              "strokeWidth": 0.6,
+              "radius": 4,
+              "stroke": "#29263F"
+            },
+            {
+              "type": "photo",
+              "x": 28,
+              "y": 28,
+              "w": 154,
+              "h": 90
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 24,
+              "y": 128,
+              "w": 162,
+              "h": 16,
+              "size": 16,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "line",
+              "x": 40,
+              "y": 150,
+              "x2": 170,
+              "y2": 150,
+              "stroke": "#FFAE95",
+              "strokeWidth": 0.8
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 24,
+              "y": 158,
+              "w": 162,
+              "h": 14,
+              "size": 14,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "line",
+              "x": 28,
+              "y": 186,
+              "x2": 182,
+              "y2": 186,
+              "stroke": "#29263F",
+              "strokeWidth": 0.3
+            },
+            {
+              "type": "line",
+              "x": 28,
+              "y": 202,
+              "x2": 182,
+              "y2": 202,
+              "stroke": "#29263F",
+              "strokeWidth": 0.3
+            },
+            {
+              "type": "line",
+              "x": 28,
+              "y": 218,
+              "x2": 182,
+              "y2": 218,
+              "stroke": "#29263F",
+              "strokeWidth": 0.3
+            },
+            {
+              "type": "line",
+              "x": 28,
+              "y": 234,
+              "x2": 182,
+              "y2": 234,
+              "stroke": "#29263F",
+              "strokeWidth": 0.3
+            },
+            {
+              "type": "text",
+              "role": "handwritten",
+              "x": 28,
+              "y": 248,
+              "w": 80,
+              "h": 10,
+              "size": 10,
+              "font": "Sans",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "ملاحظتي"
+            },
+            {
+              "type": "text",
+              "role": "fixed",
+              "x": 24,
+              "y": 264,
+              "w": 162,
+              "h": 12,
+              "size": 10,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "occ-grad",
+      "title": "مبارك التخرّج",
+      "category": "بطاقات المناسبات",
+      "occasion": "التخرج",
+      "tags": [
+        "تخرج",
+        "تهنئة",
+        "مبارك"
+      ],
+      "license": "CC0-1.0",
+      "width": 105,
+      "height": 148,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 105,
+              "h": 148,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 105,
+              "h": 42,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "ribbon",
+              "x": 12,
+              "y": 28,
+              "w": 81,
+              "h": 16,
+              "strokeWidth": 0.45,
+              "fill": "#FFAE95"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 12,
+              "y": 8,
+              "w": 81,
+              "h": 16,
+              "size": 13,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#FFFFFF",
+              "maxLines": 1,
+              "text": "مبارك التخرّج"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 12,
+              "y": 58,
+              "w": 81,
+              "h": 16,
+              "size": 16,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "message",
+              "x": 12,
+              "y": 82,
+              "w": 81,
+              "h": 28,
+              "size": 12,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 3,
+              "text": "إلى قمة جديدة"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 38,
+              "y": 116,
+              "w": 28,
+              "h": 22,
+              "strokeWidth": 0.3,
+              "fill": "#EBE8F3",
+              "stroke": "#29263F"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "occ-eid",
+      "title": "عيدكم مبارك",
+      "category": "بطاقات المناسبات",
+      "occasion": "العيد",
+      "tags": [
+        "عيد",
+        "تهنئة",
+        "هلال"
+      ],
+      "license": "CC0-1.0",
+      "width": 148,
+      "height": 105,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 148,
+              "h": 105,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FAF8F6",
+              "role": "paper"
+            },
+            {
+              "type": "ornament",
+              "ornament": "crescent",
+              "x": 8,
+              "y": 18,
+              "w": 48,
+              "h": 48,
+              "strokeWidth": 0.45,
+              "fill": "#29263F"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 44,
+              "y": 14,
+              "w": 14,
+              "h": 14,
+              "strokeWidth": 0.45,
+              "fill": "#FFAE95"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star4",
+              "x": 18,
+              "y": 8,
+              "w": 10,
+              "h": 10,
+              "strokeWidth": 0.45,
+              "fill": "#9A472E"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 62,
+              "y": 22,
+              "w": 76,
+              "h": 22,
+              "size": 18,
+              "font": "Kufi",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "عيدكم مبارك"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 62,
+              "y": 52,
+              "w": 76,
+              "h": 14,
+              "size": 13,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "message",
+              "x": 62,
+              "y": 70,
+              "w": 76,
+              "h": 18,
+              "size": 10,
+              "font": "Sans",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "occ-welcome",
+      "title": "أهلًا بكم",
+      "category": "بطاقات المناسبات",
+      "occasion": "عام",
+      "tags": [
+        "ترحيب",
+        "اهلا",
+        "بطاقة"
+      ],
+      "license": "CC0-1.0",
+      "width": 148,
+      "height": 105,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 148,
+              "h": 105,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#EBE8F3",
+              "role": "paper"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 12,
+              "y": 18,
+              "w": 124,
+              "h": 28,
+              "size": 28,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "أهلًا بكم"
+            },
+            {
+              "type": "line",
+              "x": 40,
+              "y": 52,
+              "x2": 108,
+              "y2": 52,
+              "stroke": "#9A472E",
+              "strokeWidth": 0.8
+            },
+            {
+              "type": "text",
+              "role": "message",
+              "x": 16,
+              "y": 60,
+              "w": 116,
+              "h": 16,
+              "size": 12,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "fixed",
+              "x": 16,
+              "y": 80,
+              "w": 116,
+              "h": 12,
+              "size": 11,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "occ-thanks",
+      "title": "شكرًا لك",
+      "category": "بطاقات المناسبات",
+      "occasion": "عام",
+      "tags": [
+        "شكر",
+        "امتنان",
+        "بطاقة"
+      ],
+      "license": "CC0-1.0",
+      "width": 105,
+      "height": 148,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 105,
+              "h": 148,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "ornament",
+              "ornament": "flower",
+              "x": 28,
+              "y": 16,
+              "w": 48,
+              "h": 48,
+              "strokeWidth": 0.35,
+              "fill": "#FFAE95",
+              "stroke": "#9A472E"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 12,
+              "y": 70,
+              "w": 81,
+              "h": 18,
+              "size": 18,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#9A472E",
+              "maxLines": 1,
+              "text": "شكرًا لك"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 12,
+              "y": 94,
+              "w": 81,
+              "h": 14,
+              "size": 13,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "message",
+              "x": 14,
+              "y": 114,
+              "w": 77,
+              "h": 18,
+              "size": 11,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "occ-newborn",
+      "title": "مبروك المولود",
+      "category": "بطاقات المناسبات",
+      "occasion": "المولود",
+      "tags": [
+        "مولود",
+        "تهنئة",
+        "مبروك"
+      ],
+      "license": "CC0-1.0",
+      "width": 148,
+      "height": 100,
+      "photo": false,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 148,
+              "h": 100,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 70,
+              "w": 148,
+              "h": 30,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#EBE8F3"
+            },
+            {
+              "type": "ornament",
+              "ornament": "cloud",
+              "x": 16,
+              "y": 12,
+              "w": 46,
+              "h": 28,
+              "strokeWidth": 0.3,
+              "fill": "#FAF8F6",
+              "stroke": "#29263F"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 70,
+              "y": 16,
+              "w": 68,
+              "h": 20,
+              "size": 14,
+              "font": "Kufi",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": "مبروك المولود"
+            },
+            {
+              "type": "text",
+              "role": "name",
+              "x": 70,
+              "y": 42,
+              "w": 68,
+              "h": 14,
+              "size": 13,
+              "font": "Naskh",
+              "align": "right",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            },
+            {
+              "type": "text",
+              "role": "message",
+              "x": 12,
+              "y": 78,
+              "w": 124,
+              "h": 14,
+              "size": 11,
+              "font": "Sans",
+              "align": "center",
+              "color": "#29263F",
+              "maxLines": 2,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-cat",
+      "title": "لوّن القطة",
+      "category": "أوراق التلوين",
+      "occasion": "عام",
+      "tags": [
+        "تلوين",
+        "قطة",
+        "حيوان"
+      ],
+      "license": "CC0-1.0",
+      "width": 210,
+      "height": 297,
+      "photo": false,
+      "duplex": false,
+      "lineArt": true,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 8,
+              "y": 8,
+              "w": 194,
+              "h": 281,
+              "strokeWidth": 0.6,
+              "radius": 2,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 16,
+              "y": 16,
+              "w": 178,
+              "h": 16,
+              "size": 16,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "القطة"
+            },
+            {
+              "type": "ornament",
+              "ornament": "cat",
+              "x": 30,
+              "y": 48,
+              "w": 150,
+              "h": 190,
+              "strokeWidth": 1.05,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "text",
+              "role": "handwritten",
+              "x": 24,
+              "y": 262,
+              "w": 162,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "اسمي: ............"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-bird",
+      "title": "لوّن العصفور",
+      "category": "أوراق التلوين",
+      "occasion": "عام",
+      "tags": [
+        "تلوين",
+        "عصفور",
+        "حيوان"
+      ],
+      "license": "CC0-1.0",
+      "width": 210,
+      "height": 297,
+      "photo": false,
+      "duplex": false,
+      "lineArt": true,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 8,
+              "y": 8,
+              "w": 194,
+              "h": 281,
+              "strokeWidth": 0.6,
+              "radius": 2,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 16,
+              "y": 16,
+              "w": 178,
+              "h": 16,
+              "size": 16,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "العصفور"
+            },
+            {
+              "type": "ornament",
+              "ornament": "bird",
+              "x": 24,
+              "y": 70,
+              "w": 162,
+              "h": 140,
+              "strokeWidth": 1.05,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "text",
+              "role": "handwritten",
+              "x": 24,
+              "y": 262,
+              "w": 162,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "اسمي: ............"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-fish",
+      "title": "لوّن السمكة",
+      "category": "أوراق التلوين",
+      "occasion": "عام",
+      "tags": [
+        "تلوين",
+        "سمكة",
+        "حيوان"
+      ],
+      "license": "CC0-1.0",
+      "width": 210,
+      "height": 297,
+      "photo": false,
+      "duplex": false,
+      "lineArt": true,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 8,
+              "y": 8,
+              "w": 194,
+              "h": 281,
+              "strokeWidth": 0.6,
+              "radius": 2,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 16,
+              "y": 16,
+              "w": 178,
+              "h": 16,
+              "size": 16,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "السمكة"
+            },
+            {
+              "type": "ornament",
+              "ornament": "fish",
+              "x": 16,
+              "y": 80,
+              "w": 178,
+              "h": 120,
+              "strokeWidth": 1.05,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "text",
+              "role": "handwritten",
+              "x": 24,
+              "y": 262,
+              "w": 162,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "اسمي: ............"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-butterfly",
+      "title": "لوّن الفراشة",
+      "category": "أوراق التلوين",
+      "occasion": "عام",
+      "tags": [
+        "تلوين",
+        "فراشة"
+      ],
+      "license": "CC0-1.0",
+      "width": 210,
+      "height": 297,
+      "photo": false,
+      "duplex": false,
+      "lineArt": true,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 8,
+              "y": 8,
+              "w": 194,
+              "h": 281,
+              "strokeWidth": 0.6,
+              "radius": 2,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 16,
+              "y": 16,
+              "w": 178,
+              "h": 16,
+              "size": 16,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "الفراشة"
+            },
+            {
+              "type": "ornament",
+              "ornament": "butterfly",
+              "x": 28,
+              "y": 50,
+              "w": 154,
+              "h": 180,
+              "strokeWidth": 1.05,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "text",
+              "role": "handwritten",
+              "x": 24,
+              "y": 262,
+              "w": 162,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "اسمي: ............"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-mosque",
+      "title": "لوّن المسجد",
+      "category": "أوراق التلوين",
+      "occasion": "العيد",
+      "tags": [
+        "تلوين",
+        "مسجد",
+        "عيد"
+      ],
+      "license": "CC0-1.0",
+      "width": 210,
+      "height": 297,
+      "photo": false,
+      "duplex": false,
+      "lineArt": true,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 8,
+              "y": 8,
+              "w": 194,
+              "h": 281,
+              "strokeWidth": 0.6,
+              "radius": 2,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 16,
+              "y": 16,
+              "w": 178,
+              "h": 16,
+              "size": 16,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "المسجد"
+            },
+            {
+              "type": "ornament",
+              "ornament": "mosque",
+              "x": 30,
+              "y": 60,
+              "w": 150,
+              "h": 170,
+              "strokeWidth": 1.05,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "text",
+              "role": "handwritten",
+              "x": 24,
+              "y": 262,
+              "w": 162,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "اسمي: ............"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-lantern",
+      "title": "فانوس رمضان",
+      "category": "أوراق التلوين",
+      "occasion": "رمضان",
+      "tags": [
+        "تلوين",
+        "فانوس",
+        "رمضان",
+        "هلال"
+      ],
+      "license": "CC0-1.0",
+      "width": 210,
+      "height": 297,
+      "photo": false,
+      "duplex": false,
+      "lineArt": true,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 8,
+              "y": 8,
+              "w": 194,
+              "h": 281,
+              "strokeWidth": 0.6,
+              "radius": 0,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 16,
+              "y": 16,
+              "w": 178,
+              "h": 16,
+              "size": 16,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "رمضان"
+            },
+            {
+              "type": "ornament",
+              "ornament": "lantern",
+              "x": 55,
+              "y": 48,
+              "w": 100,
+              "h": 150,
+              "strokeWidth": 1.1,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "ornament",
+              "ornament": "crescent",
+              "x": 16,
+              "y": 70,
+              "w": 36,
+              "h": 36,
+              "strokeWidth": 0.9,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "ornament",
+              "ornament": "star8",
+              "x": 156,
+              "y": 64,
+              "w": 32,
+              "h": 32,
+              "strokeWidth": 0.8,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "text",
+              "role": "handwritten",
+              "x": 24,
+              "y": 262,
+              "w": 162,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "اسمي: ............"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-alef",
+      "title": "حرف الألف",
+      "category": "أوراق التلوين",
+      "occasion": "المدرسة",
+      "tags": [
+        "تلوين",
+        "حرف",
+        "ألف",
+        "مدرسة"
+      ],
+      "license": "CC0-1.0",
+      "width": 210,
+      "height": 297,
+      "photo": false,
+      "duplex": false,
+      "lineArt": true,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 8,
+              "y": 8,
+              "w": 194,
+              "h": 281,
+              "strokeWidth": 0.6,
+              "radius": 0,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 16,
+              "y": 16,
+              "w": 178,
+              "h": 14,
+              "size": 14,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "حرف الألف"
+            },
+            {
+              "type": "rect",
+              "x": 96,
+              "y": 48,
+              "w": 18,
+              "h": 150,
+              "strokeWidth": 1.3,
+              "radius": 4,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "ornament",
+              "ornament": "diamond",
+              "x": 90,
+              "y": 36,
+              "w": 30,
+              "h": 22,
+              "strokeWidth": 0.9,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "ornament",
+              "ornament": "apple",
+              "x": 28,
+              "y": 150,
+              "w": 52,
+              "h": 60,
+              "strokeWidth": 0.9,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "text",
+              "role": "static",
+              "x": 140,
+              "y": 100,
+              "w": 40,
+              "h": 40,
+              "size": 36,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "أ"
+            },
+            {
+              "type": "text",
+              "role": "handwritten",
+              "x": 24,
+              "y": 250,
+              "w": 162,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "أكتب الحرف"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-school",
+      "title": "مدرستي",
+      "category": "أوراق التلوين",
+      "occasion": "المدرسة",
+      "tags": [
+        "تلوين",
+        "مدرسة",
+        "بيت"
+      ],
+      "license": "CC0-1.0",
+      "width": 210,
+      "height": 297,
+      "photo": false,
+      "duplex": false,
+      "lineArt": true,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "strokeWidth": 0.4,
+              "radius": 0,
+              "fill": "#FFFFFF",
+              "role": "paper"
+            },
+            {
+              "type": "rect",
+              "x": 8,
+              "y": 8,
+              "w": 194,
+              "h": 281,
+              "strokeWidth": 0.6,
+              "radius": 0,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "text",
+              "role": "heading",
+              "x": 16,
+              "y": 16,
+              "w": 178,
+              "h": 14,
+              "size": 14,
+              "font": "Kufi",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "مدرستي"
+            },
+            {
+              "type": "ornament",
+              "ornament": "school",
+              "x": 30,
+              "y": 48,
+              "w": 150,
+              "h": 120,
+              "strokeWidth": 1.0,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "ornament",
+              "ornament": "sun",
+              "x": 150,
+              "y": 40,
+              "w": 40,
+              "h": 40,
+              "strokeWidth": 0.8,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "ornament",
+              "ornament": "apple",
+              "x": 36,
+              "y": 180,
+              "w": 40,
+              "h": 46,
+              "strokeWidth": 0.85,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "ornament",
+              "ornament": "book",
+              "x": 130,
+              "y": 186,
+              "w": 46,
+              "h": 40,
+              "strokeWidth": 0.85,
+              "stroke": "#1A1A1A"
+            },
+            {
+              "type": "text",
+              "role": "handwritten",
+              "x": 24,
+              "y": 250,
+              "w": 162,
+              "h": 12,
+              "size": 11,
+              "font": "Naskh",
+              "align": "center",
+              "color": "#1A1A1A",
+              "maxLines": 1,
+              "text": "اسمي: ............"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
