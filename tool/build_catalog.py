@@ -31,7 +31,7 @@ items.append(item('official-frame','إطار الصورة الرسمي','إطا�
 manifest=dict(origin='Original AI-generated drawings for Qawalib; no copied third-party artwork.',
  sources=['assets/characters/source/line-sheet.png','assets/characters/source/color-sheet.png'],
  method='Color regions registered to the original line sheet; face flood-fill mask and bounds per asset.',
- assets=index)
+ assets=index,testFixtures=[dict(path='test/fixtures/generated-child.png',origin='Original AI-generated fictional testing portrait')])
 (ROOT/'licenses/manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
 print('Built',len(items),'templates')
 if __name__=='__main__':pass

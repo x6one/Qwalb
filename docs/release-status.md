@@ -1,4 +1,4 @@
-# 0.5.0 development checkpoint
+# 0.5.1 development checkpoint
 Scope: twelve generated girl illustrations (Qatari dress, graduation, Eid × four hair/scarf variants), a school passport and a formal frame. The previous catalog and preview assets were removed.
 
 Paired color and line overlays share transparent face masks and normalized bounds. Rebuild with tool/prepare_characters.py (Pillow, NumPy, SciPy) and tool/build_catalog.py. Original generated source images and licenses/manifest.json are included.

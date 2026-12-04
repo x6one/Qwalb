@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:qawalib/model/project.dart';
 import 'package:qawalib/data/character_assets.dart';
 import 'package:qawalib/model/template.dart';
@@ -22,13 +23,13 @@ void main() {
     if (update) {
       await _loadFonts();
       await tester.pump();
-      final raw = jsonDecode(
-        File('assets/templates/catalog.json').readAsStringSync(),
-      ) as Map<String, dynamic>;
+      final raw =
+          jsonDecode(File('assets/templates/catalog.json').readAsStringSync())
+              as Map<String, dynamic>;
       final templates = (raw['templates'] as List)
           .map((item) => Template.fromJson(item as Map<String, dynamic>))
           .toList();
-      await tester.runAsync(()=>loadCharacterAssets(templates));
+      await tester.runAsync(() => loadCharacterAssets(templates));
       dir.createSync(recursive: true);
       final featured = templates.map((t) => t.id).toList();
       for (final id in featured) {
@@ -40,9 +41,18 @@ void main() {
           const Size(900, 760),
         );
         if (id.startsWith('character-')) {
-          if(id=='character-qatari-braids') {
-            for(final lines in [false,true]){
-              await _capture(tester,'docs/previews/$id-photo-${lines?'line':'color'}.png',_SinglePreview(template:template,outline:lines,withPhoto:true),const Size(900,760));
+          if (id == 'character-qatari-braids') {
+            for (final lines in [false, true]) {
+              await _capture(
+                tester,
+                'docs/previews/$id-photo-${lines ? 'line' : 'color'}.png',
+                _SinglePreview(
+                  template: template,
+                  outline: lines,
+                  withPhoto: true,
+                ),
+                const Size(900, 760),
+              );
             }
           }
           await _capture(
@@ -128,7 +138,9 @@ Future<void> _capture(
     ),
   );
   await tester.pump();
-  await tester.runAsync(()=>Future<void>.delayed(const Duration(milliseconds:100)));
+  await tester.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 100)),
+  );
   await tester.pump();
   final boundary = tester.renderObject<RenderRepaintBoundary>(
     find.byType(RepaintBoundary).first,
@@ -212,7 +224,11 @@ class _SinglePreview extends StatelessWidget {
   final Template template;
   final bool outline;
   final bool withPhoto;
-  const _SinglePreview({required this.template, this.outline = false,this.withPhoto=false});
+  const _SinglePreview({
+    required this.template,
+    this.outline = false,
+    this.withPhoto = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -239,7 +255,13 @@ class _SinglePreview extends StatelessWidget {
                 child: TemplateView(
                   template: template,
                   sample: true,
-                  entry:withPhoto?Entry(name:"صورة تجريبية مولّدة",photoBytes:File("test/fixtures/generated-child.png").readAsBytesSync(),faceOutline:outline):null,
+                  entry: withPhoto
+                      ? Entry(
+                          name: "صورة تجريبية مولّدة",
+                          photoBytes: preparedFixture(),
+                          faceOutline: outline,
+                        )
+                      : null,
                   project: outline
                       ? (Project.create(template)..outline = true)
                       : null,
@@ -251,4 +273,13 @@ class _SinglePreview extends StatelessWidget {
       ),
     );
   }
+}
+
+Uint8List preparedFixture() {
+  final image = img.decodePng(
+    File('test/fixtures/generated-child.png').readAsBytesSync(),
+  )!;
+  return Uint8List.fromList(
+    img.encodePng(img.copyCrop(image, x: 340, y: 330, width: 640, height: 640)),
+  );
 }

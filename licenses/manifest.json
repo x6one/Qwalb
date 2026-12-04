@@ -246,5 +246,11 @@
       "color": "assets/characters/eid-scarf/color.png",
       "mask": "assets/characters/eid-scarf/mask.png"
     }
+  ],
+  "testFixtures": [
+    {
+      "path": "test/fixtures/generated-child.png",
+      "origin": "Original AI-generated fictional testing portrait"
+    }
   ]
 }

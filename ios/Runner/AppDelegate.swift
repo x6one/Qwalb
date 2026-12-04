@@ -32,22 +32,12 @@ import CoreImage
           guard let image = upright.cgImage else { throw FaceError.image }
           let request = VNDetectFaceRectanglesRequest()
           try VNImageRequestHandler(cgImage: image).perform([request])
-          let face = request.results?.max { $0.boundingBox.width * $0.boundingBox.height < $1.boundingBox.width * $1.boundingBox.height }
-          let width = CGFloat(image.width), height = CGFloat(image.height)
-          var crop: CGRect
-          if let box = face?.boundingBox {
-            crop = CGRect(x: box.minX * width, y: (1-box.maxY)*height,
-                          width: box.width*width, height: box.height*height)
-            crop = crop.insetBy(dx: -crop.width*0.30, dy: -crop.height*0.35)
-          } else {
-            let side = min(width,height)
-            crop = CGRect(x:(width-side)/2,y:(height-side)/2,width:side,height:side)
-          }
-          crop = crop.intersection(CGRect(x:0,y:0,width:width,height:height)).integral
+          let preparation = qawalibFaceCrop((request.results ?? []).map { $0.boundingBox }, width: CGFloat(image.width), height: CGFloat(image.height))
+          let crop = preparation.rect
           guard let clipped = image.cropping(to: crop),
                 let output = Self.paperPhoto(clipped) else { throw FaceError.image }
           DispatchQueue.main.async {
-            result(["bytes":FlutterStandardTypedData(bytes:output),"detected":face != nil])
+            result(["bytes":FlutterStandardTypedData(bytes:output),"detected":preparation.detected])
           }
         } catch {
           DispatchQueue.main.async { result(FlutterError(code:"face_processing",message:"Could not prepare this photo",details:nil)) }

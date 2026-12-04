@@ -1,4 +1,4 @@
-# قوالب — iOS 0.5.0
+# قوالب — iOS 0.5.1
 Offline Arabic child-photo character and school printing studio.
 
 The approved catalog contains 12 original generated characters with color/line art, a school passport and formal frame. It replaces the geometric catalog.
