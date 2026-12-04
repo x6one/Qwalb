@@ -49,7 +49,11 @@ void main() {
       dir.createSync(recursive: true);
       for (final brightness in [Brightness.light, Brightness.dark]) {
         final prefix = brightness.name;
-        Future<void> shot(String name, Widget home, {bool settle = true}) async {
+        Future<void> shot(
+          String name,
+          Widget home, {
+          bool settle = true,
+        }) async {
           await _show(tester, home, brightness);
           if (settle) await tester.pump(const Duration(milliseconds: 700));
           await _capture(tester, '${dir.path}/$prefix-$name.png');
@@ -83,21 +87,48 @@ void main() {
             onFavorite: (_) {},
           ),
         );
-        await shot('projects', ProjectsPage(projects: const [], loading: false, onRefresh: () async {}, onBrowse: () {}));
-        await shot('projects-filled', ProjectsPage(projects: [project], loading: false, onRefresh: () async {}, onBrowse: () {}));
+        await shot(
+          'projects',
+          ProjectsPage(
+            projects: const [],
+            loading: false,
+            onRefresh: () async {},
+            onBrowse: () {},
+          ),
+        );
+        await shot(
+          'projects-filled',
+          ProjectsPage(
+            projects: [project],
+            loading: false,
+            onRefresh: () async {},
+            onBrowse: () {},
+          ),
+        );
         await shot('settings', const SettingsScreen());
         await shot(
           'detail',
-          TemplateDetailScreen(template: sample, heroTag: 'shot-detail-$prefix', favorite: true, onFavorite: () {}),
+          TemplateDetailScreen(
+            template: sample,
+            heroTag: 'shot-detail-$prefix',
+            favorite: true,
+            onFavorite: () {},
+          ),
         );
-        await shot('editor', EditorScreen(project: project, heroTag: 'shot-editor-$prefix'));
+        await shot(
+          'editor',
+          EditorScreen(project: project, heroTag: 'shot-editor-$prefix'),
+        );
         await tester.tap(find.text('الأسماء'));
         await tester.pump(const Duration(milliseconds: 300));
         await _capture(tester, '${dir.path}/$prefix-editor-names.png');
         await tester.tap(find.text('المراجعة'));
         await tester.pump(const Duration(milliseconds: 300));
         await _capture(tester, '${dir.path}/$prefix-editor-review.png');
-        await shot('export-success', ExportSuccess(onSave: () {}, onShare: () {}));
+        await shot(
+          'export-success',
+          ExportSuccess(onSave: () {}, onShare: () {}),
+        );
       }
       folder.deleteSync(recursive: true);
     }
@@ -111,7 +142,11 @@ void main() {
   }, timeout: const Timeout(Duration(minutes: 3)));
 }
 
-Future<void> _show(WidgetTester tester, Widget home, Brightness brightness) async {
+Future<void> _show(
+  WidgetTester tester,
+  Widget home,
+  Brightness brightness,
+) async {
   tester.view.physicalSize = const Size(390, 844);
   tester.view.devicePixelRatio = 1;
   await tester.pumpWidget(
@@ -120,7 +155,9 @@ Future<void> _show(WidgetTester tester, Widget home, Brightness brightness) asyn
       locale: const Locale('ar'),
       theme: buildQawalibTheme(Brightness.light),
       darkTheme: buildQawalibTheme(Brightness.dark),
-      themeMode: brightness == Brightness.dark ? ThemeMode.dark : ThemeMode.light,
+      themeMode: brightness == Brightness.dark
+          ? ThemeMode.dark
+          : ThemeMode.light,
       home: Scaffold(body: home),
     ),
   );
@@ -128,9 +165,13 @@ Future<void> _show(WidgetTester tester, Widget home, Brightness brightness) asyn
 }
 
 Future<void> _capture(WidgetTester tester, String path) async {
-  final boundary = tester.renderObject<RenderRepaintBoundary>(find.byType(RepaintBoundary).first);
+  final boundary = tester.renderObject<RenderRepaintBoundary>(
+    find.byType(RepaintBoundary).first,
+  );
   final image = await tester.runAsync(() => boundary.toImage(pixelRatio: 2));
-  final bytes = await tester.runAsync(() => image!.toByteData(format: ui.ImageByteFormat.png));
+  final bytes = await tester.runAsync(
+    () => image!.toByteData(format: ui.ImageByteFormat.png),
+  );
   File(path).writeAsBytesSync(bytes!.buffer.asUint8List());
 }
 
@@ -162,4 +203,26 @@ Future<void> _loadFonts() async {
     'assets/fonts/NotoNaskhArabic-Regular.ttf',
     'assets/fonts/NotoNaskhArabic-Bold.ttf',
   ]);
+  final icons = _materialIconsFile();
+  final loader = FontLoader('MaterialIcons');
+  loader.addFont(
+    Future<ByteData>.value(ByteData.sublistView(icons.readAsBytesSync())),
+  );
+  await loader.load();
+}
+
+File _materialIconsFile() {
+  final roots = [
+    Platform.environment['FLUTTER_ROOT'],
+    '${Platform.environment['HOME']}/sdk/flutter',
+  ].whereType<String>();
+  for (final root in roots) {
+    final file = File(
+      '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    );
+    if (file.existsSync()) return file;
+  }
+  throw StateError(
+    'MaterialIcons-Regular.otf was not found. uses-material-design needs this font for captures.',
+  );
 }

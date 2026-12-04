@@ -49,82 +49,102 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final scheme = Theme.of(context).colorScheme;
     final last = page == pages.length - 1;
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
-          child: Column(
-            children: [
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton(onPressed: finish, child: const Text('تخطّي')),
-              ),
-              Expanded(
-                child: PageView.builder(
-                  controller: controller,
-                  itemCount: pages.length,
-                  onPageChanged: (value) => setState(() => page = value),
-                  itemBuilder: (context, index) {
-                    final item = pages[index];
-                    return ListView(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      children: [
-                        Container(
-                          width: 96,
-                          height: 96,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: scheme.secondary.withValues(alpha: 0.45),
-                            shape: BoxShape.circle,
+      backgroundColor: scheme.surface,
+      body: DefaultTextStyle.merge(
+        style: TextStyle(color: scheme.onSurface, fontFamily: QawalibType.body),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
+            child: Column(
+              children: [
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton(
+                    onPressed: finish,
+                    child: const Text('تخطّي'),
+                  ),
+                ),
+                Expanded(
+                  child: PageView.builder(
+                    controller: controller,
+                    itemCount: pages.length,
+                    onPageChanged: (value) => setState(() => page = value),
+                    itemBuilder: (context, index) {
+                      final item = pages[index];
+                      return ListView(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        children: [
+                          Container(
+                            width: 96,
+                            height: 96,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: scheme.secondary.withValues(alpha: 0.45),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              item.icon,
+                              size: 40,
+                              color: scheme.onSurface,
+                            ),
                           ),
-                          child: Icon(item.icon, size: 40, color: scheme.onSurface),
-                        ),
-                        const SizedBox(height: 28),
-                        Text(item.title, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineMedium),
-                        const SizedBox(height: 12),
-                        Text(
-                          item.body,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  for (var i = 0; i < pages.length; i++)
-                    AnimatedContainer(
-                      duration: QawalibMotion.of(context, QawalibMotion.fast),
-                      width: i == page ? 22 : 8,
-                      height: 8,
-                      margin: const EdgeInsets.symmetric(horizontal: 4),
-                      decoration: BoxDecoration(
-                        color: i == page ? scheme.primary : scheme.outline,
-                        borderRadius: BorderRadius.circular(99),
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 20),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: () {
-                    if (last) {
-                      finish();
-                    } else {
-                      controller.nextPage(
-                        duration: QawalibMotion.of(context, QawalibMotion.medium),
-                        curve: Curves.easeOutCubic,
+                          const SizedBox(height: 28),
+                          Text(
+                            item.title,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.headlineMedium
+                                ?.copyWith(color: scheme.onSurface),
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            item.body,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.bodyLarge
+                                ?.copyWith(color: scheme.onSurfaceVariant),
+                          ),
+                        ],
                       );
-                    }
-                  },
-                  child: Text(last ? 'ابدأ' : 'التالي'),
+                    },
+                  ),
                 ),
-              ),
-            ],
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    for (var i = 0; i < pages.length; i++)
+                      AnimatedContainer(
+                        duration: QawalibMotion.of(context, QawalibMotion.fast),
+                        width: i == page ? 22 : 8,
+                        height: 8,
+                        margin: const EdgeInsets.symmetric(horizontal: 4),
+                        decoration: BoxDecoration(
+                          color: i == page ? scheme.primary : scheme.outline,
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: () {
+                      if (last) {
+                        finish();
+                      } else {
+                        controller.nextPage(
+                          duration: QawalibMotion.of(
+                            context,
+                            QawalibMotion.medium,
+                          ),
+                          curve: Curves.easeOutCubic,
+                        );
+                      }
+                    },
+                    child: Text(last ? 'ابدأ' : 'التالي'),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

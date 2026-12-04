@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../settings/preferences.dart';
+import '../build_info.dart';
 import '../theme/tokens.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -19,9 +20,17 @@ class SettingsScreen extends StatelessWidget {
               pinned: true,
               expandedHeight: 112,
               backgroundColor: scheme.surface,
-              flexibleSpace: const FlexibleSpaceBar(
-                titlePadding: EdgeInsetsDirectional.only(start: 20, bottom: 12),
-                title: Text('الإعدادات'),
+              flexibleSpace: FlexibleSpaceBar(
+                titlePadding: const EdgeInsetsDirectional.only(
+                  start: 20,
+                  bottom: 12,
+                ),
+                title: Text(
+                  'الإعدادات',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(color: scheme.onSurface),
+                ),
                 expandedTitleScale: 1.35,
               ),
             ),
@@ -29,7 +38,10 @@ class SettingsScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
               sliver: SliverList.list(
                 children: [
-                  Text('المظهر', style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    'المظهر',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 8),
                   Text(
                     'يتبع النظام، أو يبقى فاتحًا أو داكنًا. الداكن دافئ وليس عكسًا للفاتح.',
@@ -38,12 +50,19 @@ class SettingsScreen extends StatelessWidget {
                   const SizedBox(height: 12),
                   SegmentedButton<ThemeMode>(
                     segments: const [
-                      ButtonSegment(value: ThemeMode.system, label: Text('النظام')),
-                      ButtonSegment(value: ThemeMode.light, label: Text('فاتح')),
+                      ButtonSegment(
+                        value: ThemeMode.system,
+                        label: Text('النظام'),
+                      ),
+                      ButtonSegment(
+                        value: ThemeMode.light,
+                        label: Text('فاتح'),
+                      ),
                       ButtonSegment(value: ThemeMode.dark, label: Text('داكن')),
                     ],
                     selected: {mode},
-                    onSelectionChanged: (value) => preferences.setThemeMode(value.first),
+                    onSelectionChanged: (value) =>
+                        preferences.setThemeMode(value.first),
                   ),
                   const SizedBox(height: 28),
                   Text('اللغة', style: Theme.of(context).textTheme.titleMedium),
@@ -52,12 +71,17 @@ class SettingsScreen extends StatelessWidget {
                     child: ListTile(
                       contentPadding: EdgeInsets.symmetric(horizontal: 16),
                       title: Text('العربية'),
-                      subtitle: Text('واجهة التطبيق عربية من اليمين إلى اليسار.'),
+                      subtitle: Text(
+                        'واجهة التطبيق عربية من اليمين إلى اليسار.',
+                      ),
                       trailing: Icon(Icons.check),
                     ),
                   ),
                   const SizedBox(height: 28),
-                  Text('الخصوصية', style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    'الخصوصية',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 8),
                   const _Card(
                     child: Padding(
@@ -68,13 +92,21 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 28),
-                  Text('عن قوالب', style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    'عن قوالب',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 8),
-                  const _Card(
+                  _Card(
                     child: ListTile(
-                      contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                      title: Text('قوالب'),
-                      subtitle: Text('الإصدار 0.3.0\nاستوديو طباعة عربي يعمل بدون شبكة.'),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 6,
+                      ),
+                      title: const Text('قوالب'),
+                      subtitle: Text(
+                        'الإصدار $kAppVersionLabel\nاستوديو طباعة عربي يعمل بدون شبكة.',
+                      ),
                       isThreeLine: true,
                     ),
                   ),

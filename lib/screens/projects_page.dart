@@ -27,7 +27,8 @@ class ProjectsPage extends StatelessWidget {
     if (!context.mounted) return;
     await Navigator.of(context).push(
       CupertinoPageRoute<void>(
-        builder: (_) => EditorScreen(project: project, heroTag: 'project-${project.id}'),
+        builder: (_) =>
+            EditorScreen(project: project, heroTag: 'project-${project.id}'),
       ),
     );
     await onRefresh();
@@ -39,10 +40,27 @@ class ProjectsPage extends StatelessWidget {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('اسم المشروع'),
-        content: TextField(controller: controller, autofocus: true, decoration: const InputDecoration(labelText: 'العنوان')),
+        content: SingleChildScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: TextField(
+            controller: controller,
+            autofocus: true,
+            scrollPadding: const EdgeInsets.only(bottom: 96),
+            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+            decoration: const InputDecoration(labelText: 'العنوان'),
+          ),
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('إلغاء')),
-          FilledButton(onPressed: () => Navigator.pop(dialogContext, controller.text.trim()), child: const Text('حفظ')),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('إلغاء'),
+          ),
+          FilledButton(
+            onPressed: () =>
+                Navigator.pop(dialogContext, controller.text.trim()),
+            child: const Text('حفظ'),
+          ),
         ],
       ),
     );
@@ -59,8 +77,14 @@ class ProjectsPage extends StatelessWidget {
         title: const Text('حذف المشروع؟'),
         content: const Text('يُحذف من الجهاز مع صوره. لا يمكن التراجع.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('إلغاء')),
-          FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('حذف')),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('إلغاء'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('حذف'),
+          ),
         ],
       ),
     );
@@ -74,84 +98,111 @@ class ProjectsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
-        slivers: [
-          CupertinoSliverRefreshControl(onRefresh: onRefresh),
-          SliverAppBar(
-            pinned: true,
-            expandedHeight: 112,
-            backgroundColor: scheme.surface,
-            flexibleSpace: const FlexibleSpaceBar(
-              titlePadding: EdgeInsetsDirectional.only(start: 20, bottom: 12),
-              title: Text('مشاريعي'),
-              expandedTitleScale: 1.35,
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      physics: const AlwaysScrollableScrollPhysics(
+        parent: BouncingScrollPhysics(),
+      ),
+      slivers: [
+        CupertinoSliverRefreshControl(onRefresh: onRefresh),
+        SliverAppBar(
+          pinned: true,
+          expandedHeight: 112,
+          backgroundColor: scheme.surface,
+          flexibleSpace: FlexibleSpaceBar(
+            titlePadding: const EdgeInsetsDirectional.only(
+              start: 20,
+              bottom: 12,
             ),
+            title: Text(
+              'مشاريعي',
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(color: scheme.onSurface),
+            ),
+            expandedTitleScale: 1.35,
           ),
-          if (loading)
-            const SliverFillRemaining(hasScrollBody: false, child: SkeletonGrid())
-          else if (projects.isEmpty)
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: EmptyPane(
-                icon: Icons.folder_open_outlined,
-                title: 'لا مشاريع بعد',
-                body: 'حين تستخدم قالبًا يُحفظ هنا تلقائيًا.',
-                action: 'تصفح المكتبة',
-                onAction: onBrowse,
-              ),
-            )
-          else
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-              sliver: SliverList.separated(
-                itemCount: projects.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 10),
-                itemBuilder: (context, index) {
-                  final project = projects[index];
-                  return Material(
-                    color: scheme.surfaceContainerHigh,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(QawalibRadius.lg),
-                      side: BorderSide(color: scheme.outlineVariant),
+        ),
+        if (loading)
+          const SliverFillRemaining(hasScrollBody: false, child: SkeletonGrid())
+        else if (projects.isEmpty)
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: EmptyPane(
+              icon: Icons.folder_open_outlined,
+              title: 'لا مشاريع بعد',
+              body: 'حين تستخدم قالبًا يُحفظ هنا تلقائيًا.',
+              action: 'تصفح المكتبة',
+              onAction: onBrowse,
+            ),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+            sliver: SliverList.separated(
+              itemCount: projects.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 10),
+              itemBuilder: (context, index) {
+                final project = projects[index];
+                return Material(
+                  color: scheme.surfaceContainerHigh,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(QawalibRadius.lg),
+                    side: BorderSide(color: scheme.outlineVariant),
+                  ),
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
                     ),
-                    child: ListTile(
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                      leading: SizedBox(
-                        width: 56,
-                        height: 56,
-                        child: Hero(
-                          tag: 'project-${project.id}',
-                          child: TemplateView(template: project.template, project: project, sample: true),
+                    leading: SizedBox(
+                      width: 56,
+                      height: 56,
+                      child: Hero(
+                        tag: 'project-${project.id}',
+                        child: TemplateView(
+                          template: project.template,
+                          project: project,
+                          sample: true,
                         ),
                       ),
-                      title: Text(project.heading, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      subtitle: Text('${project.entries.length} نسخة · ${project.template.category}'),
-                      onTap: () => _open(context, project),
-                      trailing: PopupMenuButton<String>(
-                        onSelected: (value) async {
-                          switch (value) {
-                            case 'rename':
-                              await _rename(context, project);
-                            case 'duplicate':
-                              HapticFeedback.selectionClick();
-                              await store.duplicate(project);
-                              await onRefresh();
-                            case 'delete':
-                              await _delete(context, project);
-                          }
-                        },
-                        itemBuilder: (_) => const [
-                          PopupMenuItem(value: 'rename', child: Text('إعادة تسمية')),
-                          PopupMenuItem(value: 'duplicate', child: Text('نسخ')),
-                          PopupMenuItem(value: 'delete', child: Text('حذف')),
-                        ],
-                      ),
                     ),
-                  );
-                },
-              ),
+                    title: Text(
+                      project.heading,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    subtitle: Text(
+                      '${project.entries.length} نسخة · ${project.template.category}',
+                    ),
+                    onTap: () => _open(context, project),
+                    trailing: PopupMenuButton<String>(
+                      onSelected: (value) async {
+                        switch (value) {
+                          case 'rename':
+                            await _rename(context, project);
+                          case 'duplicate':
+                            HapticFeedback.selectionClick();
+                            await store.duplicate(project);
+                            await onRefresh();
+                          case 'delete':
+                            await _delete(context, project);
+                        }
+                      },
+                      itemBuilder: (_) => const [
+                        PopupMenuItem(
+                          value: 'rename',
+                          child: Text('إعادة تسمية'),
+                        ),
+                        PopupMenuItem(value: 'duplicate', child: Text('نسخ')),
+                        PopupMenuItem(value: 'delete', child: Text('حذف')),
+                      ],
+                    ),
+                  ),
+                );
+              },
             ),
-        ],
+          ),
+      ],
     );
   }
 }

@@ -31,6 +31,10 @@ jobs:
     name: Unsigned device IPA
     runs-on: macos-latest
     needs: analyze
+    outputs:
+      version_name: ${{ steps.stamp.outputs.version_name }}
+      version_label: ${{ steps.stamp.outputs.version_label }}
+      ipa_name: ${{ steps.stamp.outputs.ipa_name }}
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -38,21 +42,33 @@ jobs:
           channel: stable
           flutter-version: "3.50.1"
           cache: true
+      - name: Stamp version from the CI run number
+        id: stamp
+        run: bash tool/stamp_version.sh
       - run: flutter pub get
       - name: Build unsigned iOS release
         run: flutter build ios --release --no-codesign
       - name: Package a signer-ready unsigned IPA
         run: |
           set -euo pipefail
-          ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' build/ios/iphoneos/Runner.app/Info.plist)"
-          NAME="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' build/ios/iphoneos/Runner.app/Info.plist)"
+          PLIST="build/ios/iphoneos/Runner.app/Info.plist"
+          ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$PLIST")"
+          NAME="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$PLIST")"
+          SHORT="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST")"
+          BUILD="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$PLIST")"
           test "$ID" = "app.qawalib.ios"
           test "$NAME" = "قوالب"
+          test "$SHORT" = "${{ steps.stamp.outputs.version_name }}"
+          test "$BUILD" = "${{ github.run_number }}"
+          mkdir -p build/ipa
           bash tool/package_ipa.sh build/ios/iphoneos/Runner.app "$GITHUB_WORKSPACE/build/ipa/qawalib-unsigned.ipa"
+          cp "$GITHUB_WORKSPACE/build/ipa/qawalib-unsigned.ipa" "$GITHUB_WORKSPACE/build/ipa/${{ steps.stamp.outputs.ipa_name }}"
+          python3 tool/check_ipa.py "$GITHUB_WORKSPACE/build/ipa/qawalib-unsigned.ipa"
+          python3 tool/check_ipa.py "$GITHUB_WORKSPACE/build/ipa/${{ steps.stamp.outputs.ipa_name }}"
       - uses: actions/upload-artifact@v4
         with:
           name: qawalib-unsigned-ipa
-          path: build/ipa/qawalib-unsigned.ipa
+          path: build/ipa/
           if-no-files-found: error
           retention-days: 14
 
@@ -70,22 +86,30 @@ jobs:
       - name: Attach IPA to the rolling prerelease
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION_LABEL: ${{ needs.ipa.outputs.version_label }}
+          IPA_NAME: ${{ needs.ipa.outputs.ipa_name }}
         run: |
           set -euo pipefail
           test -s dist/qawalib-unsigned.ipa
+          test -s "dist/${IPA_NAME}"
           gh release delete ios-preview --yes --cleanup-tag || true
-          gh release create ios-preview dist/qawalib-unsigned.ipa \
+          gh release create ios-preview "dist/${IPA_NAME}" dist/qawalib-unsigned.ipa \
             --prerelease \
             --target "${{ github.sha }}" \
-            --title "قوالب — IPA غير موقّع" \
-            --notes "$(cat <<'EOF'
+            --title "قوالب ${VERSION_LABEL} — IPA غير موقّع" \
+            --notes "$(cat <<EOF
+          الإصدار: ${VERSION_LABEL}
+
           نسخة جهاز غير موقّعة. وقّع الملف في gBox ثم ثبّته. التثبيت المباشر من سفاري لن ينجح لأن الملف بلا توقيع.
 
-          1. من الآيفون افتح صفحة الإصدار وحمّل qawalib-unsigned.ipa (مشاركة ثم حفظ في الملفات إن لزم).
+          حمّل \`${IPA_NAME}\` حتى لا يختلط مع النسخ الأقدم. \`qawalib-unsigned.ipa\` هو نفس الملف.
+
+          1. من الآيفون افتح صفحة الإصدار وحمّل ${IPA_NAME} (مشاركة ثم حفظ في الملفات إن لزم).
           2. افتح الملف داخل gBox.
           3. وقّعه بشهادتك ثم ثبّت التطبيق.
 
           المعرّف: app.qawalib.ios
           الاسم على الشاشة: قوالب
+          الإصدار الظاهر في الإعدادات: ${VERSION_LABEL}
           EOF
           )"

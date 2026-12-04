@@ -27,9 +27,13 @@ class EditorScreen extends StatefulWidget {
   State<EditorScreen> createState() => _EditorScreenState();
 }
 
-class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver {
+class _EditorScreenState extends State<EditorScreen>
+    with WidgetsBindingObserver {
   late Project project;
   final history = EditHistory();
+  final scroll = ScrollController();
+  final fieldKeys = <String, GlobalKey>{};
+  String? activeLabel;
   Timer? timer;
   int step = 0;
   int page = 0;
@@ -45,6 +49,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
   @override
   void dispose() {
     timer?.cancel();
+    scroll.dispose();
     store.save(project).catchError((_) {});
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -53,6 +58,33 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) unawaited(save());
+  }
+
+  int _revealTicket = 0;
+
+  void _scheduleReveal(double keyboard) {
+    final label = activeLabel;
+    if (keyboard <= 0 || label == null) return;
+    final ticket = ++_revealTicket;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ticket != _revealTicket || !mounted || !scroll.hasClients) return;
+      final current = fieldKeys[label]?.currentContext;
+      if (current == null || !current.mounted) return;
+      final box = current.findRenderObject();
+      if (box is! RenderBox || !box.hasSize) return;
+      final top = box.localToGlobal(Offset.zero).dy;
+      final bottom = top + box.size.height;
+      final limit = MediaQuery.sizeOf(context).height - keyboard - 12;
+      var delta = 0.0;
+      if (bottom > limit) delta = bottom - limit;
+      if (top - delta < 64) delta = top - 64;
+      if (delta <= 0.5) return;
+      final target = (scroll.offset + delta).clamp(
+        0.0,
+        scroll.position.maxScrollExtent,
+      );
+      scroll.jumpTo(target);
+    });
   }
 
   void discrete(VoidCallback action) {
@@ -76,7 +108,12 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       await store.save(project);
       if (mounted) setState(() => saveError = null);
     } catch (_) {
-      if (mounted) setState(() => saveError = 'تعذّر الحفظ. تأكد من مساحة الجهاز ثم أعد المحاولة.');
+      if (mounted) {
+        setState(
+          () =>
+              saveError = 'تعذّر الحفظ. تأكد من مساحة الجهاز ثم أعد المحاولة.',
+        );
+      }
     }
   }
 
@@ -103,7 +140,10 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
 
   Future<void> pickImages({int? replaceAt}) async {
     try {
-      final files = await ImagePicker().pickMultiImage(maxWidth: 2400, imageQuality: 90);
+      final files = await ImagePicker().pickMultiImage(
+        maxWidth: 2400,
+        imageQuality: 90,
+      );
       if (!mounted || files.isEmpty) return;
       final bytes = await Future.wait(files.map((file) => file.readAsBytes()));
       discrete(() {
@@ -112,7 +152,9 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
           project.entries[replaceAt].photoDirty = true;
           return;
         }
-        final empty = project.entries.where((entry) => entry.photoBytes == null).toList();
+        final empty = project.entries
+            .where((entry) => entry.photoBytes == null)
+            .toList();
         for (var i = 0; i < bytes.length; i++) {
           if (i < empty.length) {
             empty[i].photoBytes = bytes[i];
@@ -145,22 +187,36 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
           context: context,
           builder: (dialogContext) => AlertDialog(
             title: const Text('أي صفحة خلفية؟'),
-            content: TextField(
-              controller: controller,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'رقم الصفحة'),
+            content: SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              child: TextField(
+                controller: controller,
+                keyboardType: TextInputType.number,
+                scrollPadding: const EdgeInsets.only(bottom: 96),
+                onTapOutside: (_) =>
+                    FocusManager.instance.primaryFocus?.unfocus(),
+                decoration: const InputDecoration(labelText: 'رقم الصفحة'),
+              ),
             ),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('إلغاء')),
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: const Text('إلغاء'),
+              ),
               FilledButton(
-                onPressed: () => Navigator.pop(dialogContext, int.tryParse(controller.text)),
+                onPressed: () =>
+                    Navigator.pop(dialogContext, int.tryParse(controller.text)),
                 child: const Text('اختيار'),
               ),
             ],
           ),
         );
         if (pageNumber == null || pageNumber < 1) return;
-        selected = await (await Printing.raster(bytes, pages: [pageNumber - 1], dpi: 120).first).toPng();
+        selected = await (await Printing.raster(
+          bytes,
+          pages: [pageNumber - 1],
+          dpi: 120,
+        ).first).toPng();
       }
       if (!mounted) return;
       discrete(() {
@@ -178,30 +234,69 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       context: context,
       isScrollControlled: true,
       builder: (sheetContext) {
-        final inset = MediaQuery.viewInsetsOf(sheetContext).bottom;
-        return Padding(
-          padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + inset),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text('كل اسم في سطر', style: Theme.of(sheetContext).textTheme.titleLarge),
-              const SizedBox(height: 12),
-              TextField(
-                controller: controller,
-                minLines: 5,
-                maxLines: 8,
-                decoration: const InputDecoration(hintText: 'نورة محمد\nمريم جابر'),
+        final view = View.of(sheetContext);
+        final inset = view.viewInsets.bottom / view.devicePixelRatio;
+        final available = (MediaQuery.sizeOf(sheetContext).height - inset - 8)
+            .clamp(160.0, MediaQuery.sizeOf(sheetContext).height);
+        final column = Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'كل اسم في سطر',
+              style: Theme.of(sheetContext).textTheme.titleLarge?.copyWith(
+                color: Theme.of(sheetContext).colorScheme.onSurface,
               ),
-              const SizedBox(height: 12),
-              FilledButton(onPressed: () => Navigator.pop(sheetContext, controller.text), child: const Text('تطبيق')),
-            ],
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: controller,
+              minLines: inset > 0 ? 3 : 5,
+              maxLines: inset > 0 ? 5 : 8,
+              scrollPadding: const EdgeInsets.only(bottom: 24),
+              onTapOutside: (_) =>
+                  FocusManager.instance.primaryFocus?.unfocus(),
+              decoration: const InputDecoration(
+                hintText: 'نورة محمد\nمريم جابر',
+              ),
+            ),
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: () => Navigator.pop(sheetContext, controller.text),
+              child: const Text('تطبيق'),
+            ),
+          ],
+        );
+        return Padding(
+          padding: EdgeInsets.only(bottom: inset),
+          child: GestureDetector(
+            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+            behavior: HitTestBehavior.translucent,
+            child: inset > 0
+                ? SizedBox(
+                    height: available,
+                    child: SingleChildScrollView(
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                      child: column,
+                    ),
+                  )
+                : Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                    child: column,
+                  ),
           ),
         );
       },
     );
     if (text == null || text.trim().isEmpty) return;
-    final names = text.split('\n').map((line) => line.trim()).where((line) => line.isNotEmpty).toList();
+    final names = text
+        .split('\n')
+        .map((line) => line.trim())
+        .where((line) => line.isNotEmpty)
+        .toList();
     discrete(() {
       for (var i = 0; i < names.length; i++) {
         if (i >= project.entries.length) project.entries.add(Entry());
@@ -211,7 +306,9 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
   }
 
   Future<void> goExport() async {
-    final missing = project.entries.where((entry) => entry.name.trim().isEmpty).length;
+    final missing = project.entries
+        .where((entry) => entry.name.trim().isEmpty)
+        .length;
     if (missing > 0 && !project.blankNames) {
       final proceed = await showDialog<bool>(
         context: context,
@@ -219,8 +316,14 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
           title: const Text('أسماء ناقصة'),
           content: Text('عندك $missing نسخة بدون اسم. تكمل بخانات فارغة؟'),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('أراجع')),
-            FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('أكمل')),
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: const Text('أراجع'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: const Text('أكمل'),
+            ),
           ],
         ),
       );
@@ -228,7 +331,9 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     }
     await save();
     if (!mounted) return;
-    await Navigator.of(context).push(CupertinoPageRoute<void>(builder: (_) => ExportScreen(project: project)));
+    await Navigator.of(context).push(
+      CupertinoPageRoute<void>(builder: (_) => ExportScreen(project: project)),
+    );
   }
 
   @override
@@ -237,13 +342,26 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     final template = project.template;
     final plan = planSheet(template.width, template.height);
     final entry = project.entries.isEmpty ? null : project.entries.first;
+    // This context is above the scaffold, so the inset is still the keyboard.
+    // The scaffold then shortens the body by the same amount.
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
+    final typing = keyboard > 0;
+    _scheduleReveal(keyboard);
     return Scaffold(
-      resizeToAvoidBottomInset: true,
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         title: const Text('تعديل القالب'),
         actions: [
-          IconButton(tooltip: 'تراجع', onPressed: history.canUndo ? undo : null, icon: const Icon(Icons.undo)),
-          IconButton(tooltip: 'إعادة', onPressed: history.canRedo ? redo : null, icon: const Icon(Icons.redo)),
+          IconButton(
+            tooltip: 'تراجع',
+            onPressed: history.canUndo ? undo : null,
+            icon: const Icon(Icons.undo),
+          ),
+          IconButton(
+            tooltip: 'إعادة',
+            onPressed: history.canRedo ? redo : null,
+            icon: const Icon(Icons.redo),
+          ),
         ],
       ),
       body: Column(
@@ -252,64 +370,77 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
             MaterialBanner(
               content: Text(saveError!),
               backgroundColor: scheme.surfaceContainerHighest,
-              actions: [TextButton(onPressed: save, child: const Text('إعادة الحفظ'))],
+              actions: [
+                TextButton(onPressed: save, child: const Text('إعادة الحفظ')),
+              ],
             ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: scheme.surfaceContainerHighest.withValues(alpha: 0.45),
-                borderRadius: BorderRadius.circular(QawalibRadius.xl),
-              ),
-              child: SizedBox(
-                height: 210,
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Hero(
-                    tag: widget.heroTag,
-                    child: TemplateImageLayer(
-                      template: template,
-                      project: project,
-                      entry: entry,
-                      pageIndex: page,
-                      placeholders: true,
+          if (!typing)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainerHighest.withValues(alpha: 0.45),
+                  borderRadius: BorderRadius.circular(QawalibRadius.xl),
+                ),
+                child: SizedBox(
+                  height: 210,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Hero(
+                      tag: widget.heroTag,
+                      child: TemplateImageLayer(
+                        template: template,
+                        project: project,
+                        entry: entry,
+                        pageIndex: page,
+                        placeholders: true,
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-          if (template.pages.length > 1)
+          if (!typing && template.pages.length > 1)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: SegmentedButton<int>(
                 segments: [
                   for (var i = 0; i < template.pages.length; i++)
-                    ButtonSegment(value: i, label: Text(template.pages[i].name)),
+                    ButtonSegment(
+                      value: i,
+                      label: Text(template.pages[i].name),
+                    ),
                 ],
                 selected: {page},
-                onSelectionChanged: (value) => setState(() => page = value.first),
+                onSelectionChanged: (value) =>
+                    setState(() => page = value.first),
               ),
             ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: SegmentedButton<int>(
-              segments: const [
-                ButtonSegment(value: 0, label: Text('التصميم')),
-                ButtonSegment(value: 1, label: Text('الأسماء')),
-                ButtonSegment(value: 2, label: Text('المراجعة')),
-              ],
-              selected: {step},
-              onSelectionChanged: (value) {
-                HapticFeedback.selectionClick();
-                setState(() => step = value.first);
-              },
+          if (!typing)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: SegmentedButton<int>(
+                segments: const [
+                  ButtonSegment(value: 0, label: Text('التصميم')),
+                  ButtonSegment(value: 1, label: Text('الأسماء')),
+                  ButtonSegment(value: 2, label: Text('المراجعة')),
+                ],
+                selected: {step},
+                onSelectionChanged: (value) {
+                  HapticFeedback.selectionClick();
+                  setState(() => step = value.first);
+                },
+              ),
             ),
-          ),
           Expanded(
             child: ListView(
+              key: const ValueKey('editor-fields'),
+              controller: scroll,
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
+              physics: const AlwaysScrollableScrollPhysics(
+                parent: BouncingScrollPhysics(),
+              ),
+              padding: EdgeInsets.fromLTRB(20, 16, 20, 28 + keyboard),
               children: [
                 if (step == 0) ...designFields(),
                 if (step == 1) ...entryFields(),
@@ -317,44 +448,70 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
               ],
             ),
           ),
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 10),
-              child: SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: () {
-                    HapticFeedback.lightImpact();
-                    if (step < 2) {
-                      setState(() => step++);
-                    } else {
-                      goExport();
-                    }
-                  },
-                  child: Text(step < 2 ? 'متابعة' : 'معاينة وحفظ PDF'),
+          if (!typing)
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 10),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: () {
+                      HapticFeedback.lightImpact();
+                      if (step < 2) {
+                        setState(() => step++);
+                      } else {
+                        goExport();
+                      }
+                    },
+                    child: Text(step < 2 ? 'متابعة' : 'معاينة وحفظ PDF'),
+                  ),
                 ),
               ),
             ),
-          ),
         ],
       ),
     );
   }
 
   List<Widget> designFields() => [
-    field('عنوان القالب', project.heading, (value) => editText(() => project.heading = value)),
-    field('اسم الجهة', project.fixedText, (value) => editText(() => project.fixedText = value)),
-    field('النص الثابت', project.message, (value) => editText(() => project.message = value), lines: 3),
+    field(
+      'عنوان القالب',
+      project.heading,
+      (value) => editText(() => project.heading = value),
+    ),
+    field(
+      'اسم الجهة',
+      project.fixedText,
+      (value) => editText(() => project.fixedText = value),
+    ),
+    field(
+      'النص الثابت',
+      project.message,
+      (value) => editText(() => project.message = value),
+      lines: 3,
+    ),
     SwitchListTile(
       contentPadding: EdgeInsets.zero,
       title: const Text('خطوط فقط للتلوين باليد'),
-      subtitle: const Text('نطبع الحدود بدون تعبئة. التلوين على الورق، لا داخل التطبيق.'),
+      subtitle: const Text(
+        'نطبع الحدود بدون تعبئة. التلوين على الورق، لا داخل التطبيق.',
+      ),
       value: project.outline,
       onChanged: (value) => discrete(() => project.outline = value),
     ),
-    slider('حجم الاسم', project.nameScale, 0.7, 1.6, (value) => discrete(() => project.nameScale = value)),
-    OutlinedButton.icon(onPressed: pickBackground, icon: const Icon(Icons.image_outlined), label: const Text('خلفية من صورة أو PDF')),
+    slider(
+      'حجم الاسم',
+      project.nameScale,
+      0.7,
+      1.6,
+      (value) => discrete(() => project.nameScale = value),
+    ),
+    OutlinedButton.icon(
+      onPressed: pickBackground,
+      icon: const Icon(Icons.image_outlined),
+      label: const Text('خلفية من صورة أو PDF'),
+    ),
     if (project.backgroundBytes != null)
       TextButton(
         onPressed: () => discrete(() {
@@ -371,10 +528,22 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       spacing: 8,
       runSpacing: 8,
       children: [
-        OutlinedButton.icon(onPressed: pasteNames, icon: const Icon(Icons.paste), label: const Text('لصق الأسماء')),
+        OutlinedButton.icon(
+          onPressed: pasteNames,
+          icon: const Icon(Icons.paste),
+          label: const Text('لصق الأسماء'),
+        ),
         if (project.template.photo)
-          OutlinedButton.icon(onPressed: () => pickImages(), icon: const Icon(Icons.photo_library_outlined), label: const Text('إضافة صور')),
-        TextButton.icon(onPressed: () => discrete(() => project.entries.add(Entry())), icon: const Icon(Icons.add), label: const Text('نسخة')),
+          OutlinedButton.icon(
+            onPressed: () => pickImages(),
+            icon: const Icon(Icons.photo_library_outlined),
+            label: const Text('إضافة صور'),
+          ),
+        TextButton.icon(
+          onPressed: () => discrete(() => project.entries.add(Entry())),
+          icon: const Icon(Icons.add),
+          label: const Text('نسخة'),
+        ),
       ],
     ),
     const SizedBox(height: 12),
@@ -402,20 +571,35 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
                   padding: const EdgeInsetsDirectional.only(end: 10),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(10),
-                    child: Image.memory(entry.photoBytes!, width: 52, height: 64, fit: BoxFit.cover),
+                    child: Image.memory(
+                      entry.photoBytes!,
+                      width: 52,
+                      height: 64,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
               Expanded(
                 child: Column(
                   children: [
-                    field('الاسم ${index + 1}', entry.name, (value) => editText(() => entry.name = value)),
-                    field('التفاصيل ${index + 1}', entry.detail, (value) => editText(() => entry.detail = value)),
+                    field(
+                      'الاسم ${index + 1}',
+                      entry.name,
+                      (value) => editText(() => entry.name = value),
+                    ),
+                    field(
+                      'التفاصيل ${index + 1}',
+                      entry.detail,
+                      (value) => editText(() => entry.detail = value),
+                    ),
                   ],
                 ),
               ),
               IconButton(
                 tooltip: 'حذف النسخة',
-                onPressed: project.entries.length < 2 ? null : () => discrete(() => project.entries.removeAt(index)),
+                onPressed: project.entries.length < 2
+                    ? null
+                    : () => discrete(() => project.entries.removeAt(index)),
                 icon: const Icon(Icons.remove_circle_outline),
               ),
             ],
@@ -426,13 +610,33 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
               child: TextButton.icon(
                 onPressed: () => pickImages(replaceAt: index),
                 icon: const Icon(Icons.photo_camera_outlined),
-                label: Text(entry.photoBytes == null ? 'أضف صورة' : 'استبدل الصورة'),
+                label: Text(
+                  entry.photoBytes == null ? 'أضف صورة' : 'استبدل الصورة',
+                ),
               ),
             ),
           if (entry.photoBytes != null) ...[
-            slider('تكبير القص', entry.zoom, 1, 3, (value) => discrete(() => entry.zoom = value)),
-            slider('إزاحة أفقية', entry.dx, -1, 1, (value) => discrete(() => entry.dx = value)),
-            slider('إزاحة رأسية', entry.dy, -1, 1, (value) => discrete(() => entry.dy = value)),
+            slider(
+              'تكبير القص',
+              entry.zoom,
+              1,
+              3,
+              (value) => discrete(() => entry.zoom = value),
+            ),
+            slider(
+              'إزاحة أفقية',
+              entry.dx,
+              -1,
+              1,
+              (value) => discrete(() => entry.dx = value),
+            ),
+            slider(
+              'إزاحة رأسية',
+              entry.dy,
+              -1,
+              1,
+              (value) => discrete(() => entry.dy = value),
+            ),
           ],
         ],
       ),
@@ -443,7 +647,12 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     final warnings = <String>[];
     for (var i = 0; i < project.entries.length; i++) {
       for (var side = 0; side < project.template.pages.length; side++) {
-        final result = compose(template: project.template, project: project, pageIndex: side, entry: project.entries[i]);
+        final result = compose(
+          template: project.template,
+          project: project,
+          pageIndex: side,
+          entry: project.entries[i],
+        );
         for (final op in result.overflows) {
           warnings.add('النسخة ${i + 1}: ${_roleLabel(op.role)} يتجاوز الإطار');
         }
@@ -454,9 +663,15 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     }
     final scheme = Theme.of(context).colorScheme;
     return [
-      Text('${project.entries.length} نسخة · ${project.template.sizeLabel}', style: Theme.of(context).textTheme.titleMedium),
+      Text(
+        '${project.entries.length} نسخة · ${project.template.sizeLabel}',
+        style: Theme.of(context).textTheme.titleMedium,
+      ),
       const SizedBox(height: 6),
-      Text('في الورقة ${plan.cols} × ${plan.rows}.', style: Theme.of(context).textTheme.bodyMedium),
+      Text(
+        'في الورقة ${plan.cols} × ${plan.rows}.',
+        style: Theme.of(context).textTheme.bodyMedium,
+      ),
       const SizedBox(height: 8),
       if (warnings.isEmpty)
         ListTile(
@@ -487,9 +702,21 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         children: [
           const Text('تكرار كل نسخة'),
           const Spacer(),
-          IconButton(tooltip: 'تقليل', onPressed: project.copies > 1 ? () => discrete(() => project.copies--) : null, icon: const Icon(Icons.remove)),
+          IconButton(
+            tooltip: 'تقليل',
+            onPressed: project.copies > 1
+                ? () => discrete(() => project.copies--)
+                : null,
+            icon: const Icon(Icons.remove),
+          ),
           Text('${project.copies}'),
-          IconButton(tooltip: 'زيادة', onPressed: project.copies < 20 ? () => discrete(() => project.copies++) : null, icon: const Icon(Icons.add)),
+          IconButton(
+            tooltip: 'زيادة',
+            onPressed: project.copies < 20
+                ? () => discrete(() => project.copies++)
+                : null,
+            icon: const Icon(Icons.add),
+          ),
         ],
       ),
       const SizedBox(height: 8),
@@ -505,26 +732,53 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     ];
   }
 
-  Widget field(String label, String value, ValueChanged<String> onChanged, {int lines = 1}) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: TextFormField(
-        key: ValueKey('$label-${history.generation}'),
-        initialValue: value,
-        maxLines: lines,
-        textInputAction: lines == 1 ? TextInputAction.next : TextInputAction.newline,
-        decoration: InputDecoration(labelText: label),
-        onChanged: onChanged,
+  Widget field(
+    String label,
+    String value,
+    ValueChanged<String> onChanged, {
+    int lines = 1,
+  }) {
+    final anchor = fieldKeys.putIfAbsent(label, GlobalKey.new);
+    return KeyedSubtree(
+      key: anchor,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Builder(
+          builder: (fieldContext) => TextFormField(
+            key: ValueKey('$label-${history.generation}'),
+            initialValue: value,
+            maxLines: lines,
+            textInputAction: lines == 1
+                ? TextInputAction.next
+                : TextInputAction.newline,
+            decoration: InputDecoration(labelText: label),
+            scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 96),
+            onTap: () => activeLabel = label,
+            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+            onChanged: onChanged,
+          ),
+        ),
       ),
     );
   }
 
-  Widget slider(String label, double value, double min, double max, ValueChanged<double> onChanged) {
+  Widget slider(
+    String label,
+    double value,
+    double min,
+    double max,
+    ValueChanged<double> onChanged,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('$label  ${value.toStringAsFixed(1)}'),
-        Slider(value: value.clamp(min, max), min: min, max: max, onChanged: onChanged),
+        Slider(
+          value: value.clamp(min, max),
+          min: min,
+          max: max,
+          onChanged: onChanged,
+        ),
       ],
     );
   }
