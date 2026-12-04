@@ -39,10 +39,8 @@ app.*.symbols
 # Obfuscation related
 app.*.map.json
 
-# Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
-/android/app/release
+# Android is out of scope. Qawalib ships for iPhone and iPad only.
+/android/
 
 # Widget Preview related
 .widget_preview/

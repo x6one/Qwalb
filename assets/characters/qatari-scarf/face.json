@@ -1,0 +1,20 @@
+{
+  "id": "qatari-scarf",
+  "pixelWidth": 296,
+  "pixelHeight": 442,
+  "faceBounds": [
+    85,
+    77,
+    198,
+    180
+  ],
+  "faceBoundsNormalized": [
+    0.28716216216216217,
+    0.17420814479638008,
+    0.38175675675675674,
+    0.2330316742081448
+  ],
+  "line": "assets/characters/qatari-scarf/line.png",
+  "color": "assets/characters/qatari-scarf/color.png",
+  "mask": "assets/characters/qatari-scarf/mask.png"
+}

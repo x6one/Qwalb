@@ -1,0 +1,256 @@
+{
+  "origin": "Original AI-generated drawings for Qawalib; no copied third-party artwork.",
+  "sources": [
+    "assets/characters/source/line-sheet.png",
+    "assets/characters/source/color-sheet.png"
+  ],
+  "method": "Color regions registered to the original line sheet; face flood-fill mask and bounds per asset.",
+  "assets": [
+    {
+      "id": "qatari-braids",
+      "pixelWidth": 296,
+      "pixelHeight": 442,
+      "faceBounds": [
+        97,
+        65,
+        215,
+        179
+      ],
+      "faceBoundsNormalized": [
+        0.3277027027027027,
+        0.14705882352941177,
+        0.39864864864864863,
+        0.2579185520361991
+      ],
+      "line": "assets/characters/qatari-braids/line.png",
+      "color": "assets/characters/qatari-braids/color.png",
+      "mask": "assets/characters/qatari-braids/mask.png"
+    },
+    {
+      "id": "qatari-ponytail",
+      "pixelWidth": 296,
+      "pixelHeight": 442,
+      "faceBounds": [
+        84,
+        72,
+        197,
+        180
+      ],
+      "faceBoundsNormalized": [
+        0.28378378378378377,
+        0.16289592760180996,
+        0.38175675675675674,
+        0.24434389140271492
+      ],
+      "line": "assets/characters/qatari-ponytail/line.png",
+      "color": "assets/characters/qatari-ponytail/color.png",
+      "mask": "assets/characters/qatari-ponytail/mask.png"
+    },
+    {
+      "id": "qatari-curly",
+      "pixelWidth": 296,
+      "pixelHeight": 442,
+      "faceBounds": [
+        89,
+        62,
+        206,
+        179
+      ],
+      "faceBoundsNormalized": [
+        0.30067567567567566,
+        0.14027149321266968,
+        0.3952702702702703,
+        0.2647058823529412
+      ],
+      "line": "assets/characters/qatari-curly/line.png",
+      "color": "assets/characters/qatari-curly/color.png",
+      "mask": "assets/characters/qatari-curly/mask.png"
+    },
+    {
+      "id": "qatari-scarf",
+      "pixelWidth": 296,
+      "pixelHeight": 442,
+      "faceBounds": [
+        85,
+        77,
+        198,
+        180
+      ],
+      "faceBoundsNormalized": [
+        0.28716216216216217,
+        0.17420814479638008,
+        0.38175675675675674,
+        0.2330316742081448
+      ],
+      "line": "assets/characters/qatari-scarf/line.png",
+      "color": "assets/characters/qatari-scarf/color.png",
+      "mask": "assets/characters/qatari-scarf/mask.png"
+    },
+    {
+      "id": "graduation-braids",
+      "pixelWidth": 296,
+      "pixelHeight": 443,
+      "faceBounds": [
+        97,
+        105,
+        198,
+        203
+      ],
+      "faceBoundsNormalized": [
+        0.3277027027027027,
+        0.23702031602708803,
+        0.34121621621621623,
+        0.22121896162528218
+      ],
+      "line": "assets/characters/graduation-braids/line.png",
+      "color": "assets/characters/graduation-braids/color.png",
+      "mask": "assets/characters/graduation-braids/mask.png"
+    },
+    {
+      "id": "graduation-ponytail",
+      "pixelWidth": 296,
+      "pixelHeight": 443,
+      "faceBounds": [
+        87,
+        107,
+        189,
+        202
+      ],
+      "faceBoundsNormalized": [
+        0.2939189189189189,
+        0.24153498871331827,
+        0.34459459459459457,
+        0.2144469525959368
+      ],
+      "line": "assets/characters/graduation-ponytail/line.png",
+      "color": "assets/characters/graduation-ponytail/color.png",
+      "mask": "assets/characters/graduation-ponytail/mask.png"
+    },
+    {
+      "id": "graduation-curly",
+      "pixelWidth": 296,
+      "pixelHeight": 443,
+      "faceBounds": [
+        91,
+        105,
+        197,
+        204
+      ],
+      "faceBoundsNormalized": [
+        0.30743243243243246,
+        0.23702031602708803,
+        0.3581081081081081,
+        0.2234762979683973
+      ],
+      "line": "assets/characters/graduation-curly/line.png",
+      "color": "assets/characters/graduation-curly/color.png",
+      "mask": "assets/characters/graduation-curly/mask.png"
+    },
+    {
+      "id": "graduation-scarf",
+      "pixelWidth": 296,
+      "pixelHeight": 443,
+      "faceBounds": [
+        84,
+        114,
+        186,
+        204
+      ],
+      "faceBoundsNormalized": [
+        0.28378378378378377,
+        0.25733634311512416,
+        0.34459459459459457,
+        0.20316027088036118
+      ],
+      "line": "assets/characters/graduation-scarf/line.png",
+      "color": "assets/characters/graduation-scarf/color.png",
+      "mask": "assets/characters/graduation-scarf/mask.png"
+    },
+    {
+      "id": "eid-braids",
+      "pixelWidth": 296,
+      "pixelHeight": 443,
+      "faceBounds": [
+        97,
+        68,
+        207,
+        171
+      ],
+      "faceBoundsNormalized": [
+        0.3277027027027027,
+        0.15349887133182843,
+        0.3716216216216216,
+        0.2325056433408578
+      ],
+      "line": "assets/characters/eid-braids/line.png",
+      "color": "assets/characters/eid-braids/color.png",
+      "mask": "assets/characters/eid-braids/mask.png"
+    },
+    {
+      "id": "eid-ponytail",
+      "pixelWidth": 296,
+      "pixelHeight": 443,
+      "faceBounds": [
+        85,
+        76,
+        191,
+        172
+      ],
+      "faceBoundsNormalized": [
+        0.28716216216216217,
+        0.17155756207674944,
+        0.3581081081081081,
+        0.21670428893905191
+      ],
+      "line": "assets/characters/eid-ponytail/line.png",
+      "color": "assets/characters/eid-ponytail/color.png",
+      "mask": "assets/characters/eid-ponytail/mask.png"
+    },
+    {
+      "id": "eid-curly",
+      "pixelWidth": 296,
+      "pixelHeight": 443,
+      "faceBounds": [
+        92,
+        69,
+        203,
+        174
+      ],
+      "faceBoundsNormalized": [
+        0.3108108108108108,
+        0.15575620767494355,
+        0.375,
+        0.23702031602708803
+      ],
+      "line": "assets/characters/eid-curly/line.png",
+      "color": "assets/characters/eid-curly/color.png",
+      "mask": "assets/characters/eid-curly/mask.png"
+    },
+    {
+      "id": "eid-scarf",
+      "pixelWidth": 296,
+      "pixelHeight": 443,
+      "faceBounds": [
+        88,
+        79,
+        193,
+        171
+      ],
+      "faceBoundsNormalized": [
+        0.2972972972972973,
+        0.17832957110609482,
+        0.3547297297297297,
+        0.2076749435665914
+      ],
+      "line": "assets/characters/eid-scarf/line.png",
+      "color": "assets/characters/eid-scarf/color.png",
+      "mask": "assets/characters/eid-scarf/mask.png"
+    }
+  ],
+  "testFixtures": [
+    {
+      "path": "test/fixtures/generated-child.png",
+      "origin": "Original AI-generated fictional testing portrait"
+    }
+  ]
+}

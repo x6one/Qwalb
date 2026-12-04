@@ -1,0 +1,20 @@
+{
+  "id": "graduation-ponytail",
+  "pixelWidth": 296,
+  "pixelHeight": 443,
+  "faceBounds": [
+    87,
+    107,
+    189,
+    202
+  ],
+  "faceBoundsNormalized": [
+    0.2939189189189189,
+    0.24153498871331827,
+    0.34459459459459457,
+    0.2144469525959368
+  ],
+  "line": "assets/characters/graduation-ponytail/line.png",
+  "color": "assets/characters/graduation-ponytail/color.png",
+  "mask": "assets/characters/graduation-ponytail/mask.png"
+}

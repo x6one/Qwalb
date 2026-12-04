@@ -1,0 +1,20 @@
+{
+  "id": "eid-curly",
+  "pixelWidth": 296,
+  "pixelHeight": 443,
+  "faceBounds": [
+    92,
+    69,
+    203,
+    174
+  ],
+  "faceBoundsNormalized": [
+    0.3108108108108108,
+    0.15575620767494355,
+    0.375,
+    0.23702031602708803
+  ],
+  "line": "assets/characters/eid-curly/line.png",
+  "color": "assets/characters/eid-curly/color.png",
+  "mask": "assets/characters/eid-curly/mask.png"
+}

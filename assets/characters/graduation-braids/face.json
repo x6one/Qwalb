@@ -1,0 +1,20 @@
+{
+  "id": "graduation-braids",
+  "pixelWidth": 296,
+  "pixelHeight": 443,
+  "faceBounds": [
+    97,
+    105,
+    198,
+    203
+  ],
+  "faceBoundsNormalized": [
+    0.3277027027027027,
+    0.23702031602708803,
+    0.34121621621621623,
+    0.22121896162528218
+  ],
+  "line": "assets/characters/graduation-braids/line.png",
+  "color": "assets/characters/graduation-braids/color.png",
+  "mask": "assets/characters/graduation-braids/mask.png"
+}

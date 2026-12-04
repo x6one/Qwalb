@@ -1,20 +1,126 @@
-name: Flutter validation
-on: [push, pull_request]
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test:
-    runs-on: macos-latest
+  analyze:
+    name: Analyze and test
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: '3.50.1'
+          flutter-version: "3.50.1"
           cache: true
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build ios --simulator --no-codesign
+
+  ipa:
+    name: Unsigned device IPA
+    runs-on: macos-latest
+    needs: analyze
+    outputs:
+      version_name: ${{ steps.stamp.outputs.version_name }}
+      version_label: ${{ steps.stamp.outputs.version_label }}
+      ipa_name: ${{ steps.stamp.outputs.ipa_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.50.1"
+          cache: true
+      - name: Stamp version from the CI run number
+        id: stamp
+        run: bash tool/stamp_version.sh
+      - run: flutter pub get
+      - name: Check native Vision face placement on generated fixture
+        run: |
+          swiftc ios/Runner/FaceCrop.swift tool/vision_smoke/main.swift -o /tmp/qawalib-face-check
+          /tmp/qawalib-face-check test/fixtures/generated-child.png
+      - name: Capture previews from the native automatic alignment
+        env:
+          UPDATE_PREVIEWS: '1'
+          QAWALIB_PREPARED_FACE: build/auto-fit-proof/character-qatari-braids.png
+        run: flutter test test/previews_test.dart
+      - name: Build unsigned iOS release
+        run: flutter build ios --release --no-codesign
+      - name: Package a signer-ready unsigned IPA
+        run: |
+          set -euo pipefail
+          PLIST="build/ios/iphoneos/Runner.app/Info.plist"
+          ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$PLIST")"
+          NAME="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$PLIST")"
+          SHORT="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST")"
+          BUILD="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$PLIST")"
+          test "$ID" = "app.qawalib.ios"
+          test "$NAME" = "قوالب"
+          test "$SHORT" = "${{ steps.stamp.outputs.version_name }}"
+          test "$BUILD" = "${{ github.run_number }}"
+          mkdir -p build/ipa
+          bash tool/package_ipa.sh build/ios/iphoneos/Runner.app "$GITHUB_WORKSPACE/build/ipa/qawalib-unsigned.ipa"
+          cp "$GITHUB_WORKSPACE/build/ipa/qawalib-unsigned.ipa" "$GITHUB_WORKSPACE/build/ipa/${{ steps.stamp.outputs.ipa_name }}"
+          python3 tool/check_ipa.py "$GITHUB_WORKSPACE/build/ipa/qawalib-unsigned.ipa"
+          python3 tool/check_ipa.py "$GITHUB_WORKSPACE/build/ipa/${{ steps.stamp.outputs.ipa_name }}"
+          cp docs/previews/character-qatari-braids-photo-color.png "build/ipa/qawalib-${{ steps.stamp.outputs.version_name }}-auto-color.png"
+          cp docs/previews/character-qatari-braids-photo-line.png "build/ipa/qawalib-${{ steps.stamp.outputs.version_name }}-auto-line.png"
       - uses: actions/upload-artifact@v4
         with:
-          name: qawalib-ios-simulator
-          path: build/ios/iphonesimulator/Runner.app
+          name: qawalib-unsigned-ipa
+          path: build/ipa/
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Rolling iOS prerelease
+    runs-on: ubuntu-latest
+    needs: ipa
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: qawalib-unsigned-ipa
+          path: dist
+      - name: Attach IPA to the rolling prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION_LABEL: ${{ needs.ipa.outputs.version_label }}
+          IPA_NAME: ${{ needs.ipa.outputs.ipa_name }}
+        run: |
+          set -euo pipefail
+          test -s dist/qawalib-unsigned.ipa
+          test -s "dist/${IPA_NAME}"
+          gh release delete ios-preview --yes --cleanup-tag || true
+          gh release create ios-preview "dist/${IPA_NAME}" dist/qawalib-unsigned.ipa "dist/${IPA_NAME%.ipa}-auto-color.png" "dist/${IPA_NAME%.ipa}-auto-line.png" \
+            --prerelease \
+            --target "${{ github.sha }}" \
+            --title "قوالب ${VERSION_LABEL} — IPA غير موقّع" \
+            --notes "$(cat <<EOF
+          الإصدار: ${VERSION_LABEL}
+
+          نسخة جهاز غير موقّعة. وقّع الملف في gBox ثم ثبّته. التثبيت المباشر من سفاري لن ينجح لأن الملف بلا توقيع.
+
+          حمّل \`${IPA_NAME}\` حتى لا يختلط مع النسخ الأقدم. \`qawalib-unsigned.ipa\` هو نفس الملف.
+
+          1. من الآيفون افتح صفحة الإصدار وحمّل ${IPA_NAME} (مشاركة ثم حفظ في الملفات إن لزم).
+          2. افتح الملف داخل gBox.
+          3. وقّعه بشهادتك ثم ثبّت التطبيق.
+
+          المعرّف: app.qawalib.ios
+          الاسم على الشاشة: قوالب
+          الإصدار الظاهر في الإعدادات: ${VERSION_LABEL}
+          EOF
+          )"

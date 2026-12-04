@@ -1,0 +1,20 @@
+{
+  "id": "graduation-scarf",
+  "pixelWidth": 296,
+  "pixelHeight": 443,
+  "faceBounds": [
+    84,
+    114,
+    186,
+    204
+  ],
+  "faceBoundsNormalized": [
+    0.28378378378378377,
+    0.25733634311512416,
+    0.34459459459459457,
+    0.20316027088036118
+  ],
+  "line": "assets/characters/graduation-scarf/line.png",
+  "color": "assets/characters/graduation-scarf/color.png",
+  "mask": "assets/characters/graduation-scarf/mask.png"
+}

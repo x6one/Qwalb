@@ -1,482 +1,1171 @@
-[
-  {
-    "id": "0001",
-    "title": "بطاقة مكتب",
-    "category": "بطاقات الأسماء",
-    "occasion": "عام",
-    "width": 85,
-    "height": 55,
-    "style": 0,
-    "color": 4287390792,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0002",
-    "title": "بطاقة زائر",
-    "category": "بطاقات الأسماء",
-    "occasion": "عام",
-    "width": 85,
-    "height": 55,
-    "style": 1,
-    "color": 4283000924,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0003",
-    "title": "بطاقة طالبة",
-    "category": "بطاقات الأسماء",
-    "occasion": "عام",
-    "width": 85,
-    "height": 55,
-    "style": 2,
-    "color": 4287324017,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0004",
-    "title": "تعريف فريق",
-    "category": "بطاقات الأسماء",
-    "occasion": "عام",
-    "width": 85,
-    "height": 55,
-    "style": 3,
-    "color": 4283653004,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0005",
-    "title": "بطاقة معرض",
-    "category": "بطاقات الأسماء",
-    "occasion": "عام",
-    "width": 85,
-    "height": 55,
-    "style": 4,
-    "color": 4288367424,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0006",
-    "title": "شهادة تقدير",
-    "category": "الشهادات",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 0,
-    "color": 4287390792,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0007",
-    "title": "شهادة تفوّق",
-    "category": "الشهادات",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 1,
-    "color": 4283000924,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0008",
-    "title": "شهادة مشاركة",
-    "category": "الشهادات",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 2,
-    "color": 4287324017,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0009",
-    "title": "شهادة إتمام",
-    "category": "الشهادات",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 3,
-    "color": 4283653004,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0010",
-    "title": "شكر وتقدير",
-    "category": "الشهادات",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 4,
-    "color": 4288367424,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0011",
-    "title": "ملصق دفتر",
-    "category": "الملصقات",
-    "occasion": "عام",
-    "width": 60,
-    "height": 40,
-    "style": 0,
-    "color": 4287390792,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0012",
-    "title": "ملصق أدوات",
-    "category": "الملصقات",
-    "occasion": "عام",
-    "width": 60,
-    "height": 40,
-    "style": 1,
-    "color": 4283000924,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0013",
-    "title": "ملصق علبة",
-    "category": "الملصقات",
-    "occasion": "عام",
-    "width": 60,
-    "height": 40,
-    "style": 2,
-    "color": 4287324017,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0014",
-    "title": "تصنيف مكتبة",
-    "category": "الملصقات",
-    "occasion": "عام",
-    "width": 60,
-    "height": 40,
-    "style": 3,
-    "color": 4283653004,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0015",
-    "title": "ملصق هدية",
-    "category": "الملصقات",
-    "occasion": "عام",
-    "width": 60,
-    "height": 40,
-    "style": 4,
-    "color": 4288367424,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0016",
-    "title": "توزيعة العيد",
-    "category": "التوزيعات",
-    "occasion": "العيد",
-    "width": 70,
-    "height": 100,
-    "style": 0,
-    "color": 4287390792,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0017",
-    "title": "توزيعة تخرّج",
-    "category": "التوزيعات",
-    "occasion": "عام",
-    "width": 70,
-    "height": 100,
-    "style": 1,
-    "color": 4283000924,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0018",
-    "title": "توزيعة مولود",
-    "category": "التوزيعات",
-    "occasion": "عام",
-    "width": 70,
-    "height": 100,
-    "style": 2,
-    "color": 4287324017,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0019",
-    "title": "شكر ضيف",
-    "category": "التوزيعات",
-    "occasion": "عام",
-    "width": 70,
-    "height": 100,
-    "style": 3,
-    "color": 4283653004,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0020",
-    "title": "توزيعة رمضان",
-    "category": "التوزيعات",
-    "occasion": "عام",
-    "width": 70,
-    "height": 100,
-    "style": 4,
-    "color": 4288367424,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0021",
-    "title": "دعوة حفل",
-    "category": "الدعوات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 0,
-    "color": 4287390792,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0022",
-    "title": "دعوة معرض",
-    "category": "الدعوات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 1,
-    "color": 4283000924,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0023",
-    "title": "دعوة افتتاح",
-    "category": "الدعوات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 2,
-    "color": 4287324017,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0024",
-    "title": "دعوة تخرّج",
-    "category": "الدعوات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 3,
-    "color": 4283653004,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0025",
-    "title": "دعوة لقاء",
-    "category": "الدعوات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 4,
-    "color": 4288367424,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0026",
-    "title": "جواز القراءة",
-    "category": "جوازات الأنشطة",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 0,
-    "color": 4287390792,
-    "photo": true,
-    "duplex": true
-  },
-  {
-    "id": "0027",
-    "title": "جواز الرحلة",
-    "category": "جوازات الأنشطة",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 1,
-    "color": 4283000924,
-    "photo": true,
-    "duplex": true
-  },
-  {
-    "id": "0028",
-    "title": "جواز المحطات",
-    "category": "جوازات الأنشطة",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 2,
-    "color": 4287324017,
-    "photo": true,
-    "duplex": true
-  },
-  {
-    "id": "0029",
-    "title": "جواز الإنجاز",
-    "category": "جوازات الأنشطة",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 3,
-    "color": 4283653004,
-    "photo": true,
-    "duplex": true
-  },
-  {
-    "id": "0030",
-    "title": "جواز المعرفة",
-    "category": "جوازات الأنشطة",
-    "occasion": "المدرسة",
-    "width": 297,
-    "height": 210,
-    "style": 4,
-    "color": 4288367424,
-    "photo": true,
-    "duplex": true
-  },
-  {
-    "id": "0031",
-    "title": "بطاقات الكلمات",
-    "category": "أوراق الأنشطة",
-    "occasion": "المدرسة",
-    "width": 210,
-    "height": 297,
-    "style": 0,
-    "color": 4287390792,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0032",
-    "title": "لوحة الإنجاز",
-    "category": "أوراق الأنشطة",
-    "occasion": "المدرسة",
-    "width": 210,
-    "height": 297,
-    "style": 1,
-    "color": 4283000924,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0033",
-    "title": "مطابقة الصور",
-    "category": "أوراق الأنشطة",
-    "occasion": "المدرسة",
-    "width": 210,
-    "height": 297,
-    "style": 2,
-    "color": 4287324017,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0034",
-    "title": "خطوات النشاط",
-    "category": "أوراق الأنشطة",
-    "occasion": "المدرسة",
-    "width": 210,
-    "height": 297,
-    "style": 3,
-    "color": 4283653004,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0035",
-    "title": "بطاقة التعلّم",
-    "category": "أوراق الأنشطة",
-    "occasion": "المدرسة",
-    "width": 210,
-    "height": 297,
-    "style": 4,
-    "color": 4288367424,
-    "photo": true,
-    "duplex": false
-  },
-  {
-    "id": "0036",
-    "title": "مبارك التخرّج",
-    "category": "بطاقات المناسبات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 0,
-    "color": 4287390792,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0037",
-    "title": "عيدكم مبارك",
-    "category": "بطاقات المناسبات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 1,
-    "color": 4283000924,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0038",
-    "title": "أهلًا بكم",
-    "category": "بطاقات المناسبات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 2,
-    "color": 4287324017,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0039",
-    "title": "شكرًا لك",
-    "category": "بطاقات المناسبات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 3,
-    "color": 4283653004,
-    "photo": false,
-    "duplex": false
-  },
-  {
-    "id": "0040",
-    "title": "مبروك المولود",
-    "category": "بطاقات المناسبات",
-    "occasion": "عام",
-    "width": 105,
-    "height": 148,
-    "style": 4,
-    "color": 4288367424,
-    "photo": false,
-    "duplex": false
-  }
-]
+{
+  "schema": 2,
+  "templates": [
+    {
+      "id": "character-qatari-braids",
+      "title": "بالزي القطري • جدائل",
+      "category": "شخصيات الأطفال",
+      "occasion": "المدرسة",
+      "tags": [
+        "شخصيات الأطفال",
+        "بالزي القطري • جدائل"
+      ],
+      "license": "original-generated",
+      "width": 210,
+      "height": 297,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "role": "paper",
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "face",
+              "x": 77.43243243243242,
+              "y": 47.294117647058826,
+              "w": 63.78378378378378,
+              "h": 61.90045248868779
+            },
+            {
+              "type": "character",
+              "x": 25,
+              "y": 12,
+              "w": 160,
+              "h": 240,
+              "path": "assets/characters/qatari-braids/color.png",
+              "ornament": "assets/characters/qatari-braids/line.png"
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 260,
+              "w": 170,
+              "h": 14,
+              "role": "name",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 278,
+              "w": 170,
+              "h": 14,
+              "role": "fixed",
+              "text": "",
+              "size": 12,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "character-qatari-ponytail",
+      "title": "بالزي القطري • ذيل حصان",
+      "category": "شخصيات الأطفال",
+      "occasion": "المدرسة",
+      "tags": [
+        "شخصيات الأطفال",
+        "بالزي القطري • ذيل حصان"
+      ],
+      "license": "original-generated",
+      "width": 210,
+      "height": 297,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "role": "paper",
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "face",
+              "x": 70.4054054054054,
+              "y": 51.09502262443439,
+              "w": 61.08108108108108,
+              "h": 58.64253393665158
+            },
+            {
+              "type": "character",
+              "x": 25,
+              "y": 12,
+              "w": 160,
+              "h": 240,
+              "path": "assets/characters/qatari-ponytail/color.png",
+              "ornament": "assets/characters/qatari-ponytail/line.png"
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 260,
+              "w": 170,
+              "h": 14,
+              "role": "name",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 278,
+              "w": 170,
+              "h": 14,
+              "role": "fixed",
+              "text": "",
+              "size": 12,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "character-qatari-curly",
+      "title": "بالزي القطري • شعر مجعد",
+      "category": "شخصيات الأطفال",
+      "occasion": "المدرسة",
+      "tags": [
+        "شخصيات الأطفال",
+        "بالزي القطري • شعر مجعد"
+      ],
+      "license": "original-generated",
+      "width": 210,
+      "height": 297,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "role": "paper",
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "face",
+              "x": 73.1081081081081,
+              "y": 45.665158371040725,
+              "w": 63.24324324324324,
+              "h": 63.529411764705884
+            },
+            {
+              "type": "character",
+              "x": 25,
+              "y": 12,
+              "w": 160,
+              "h": 240,
+              "path": "assets/characters/qatari-curly/color.png",
+              "ornament": "assets/characters/qatari-curly/line.png"
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 260,
+              "w": 170,
+              "h": 14,
+              "role": "name",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 278,
+              "w": 170,
+              "h": 14,
+              "role": "fixed",
+              "text": "",
+              "size": 12,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "character-qatari-scarf",
+      "title": "بالزي القطري • حجاب ناعم",
+      "category": "شخصيات الأطفال",
+      "occasion": "المدرسة",
+      "tags": [
+        "شخصيات الأطفال",
+        "بالزي القطري • حجاب ناعم"
+      ],
+      "license": "original-generated",
+      "width": 210,
+      "height": 297,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "role": "paper",
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "face",
+              "x": 70.94594594594595,
+              "y": 53.80995475113122,
+              "w": 61.08108108108108,
+              "h": 55.92760180995475
+            },
+            {
+              "type": "character",
+              "x": 25,
+              "y": 12,
+              "w": 160,
+              "h": 240,
+              "path": "assets/characters/qatari-scarf/color.png",
+              "ornament": "assets/characters/qatari-scarf/line.png"
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 260,
+              "w": 170,
+              "h": 14,
+              "role": "name",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 278,
+              "w": 170,
+              "h": 14,
+              "role": "fixed",
+              "text": "",
+              "size": 12,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "character-graduation-braids",
+      "title": "يوم التخرج • جدائل",
+      "category": "شخصيات الأطفال",
+      "occasion": "المدرسة",
+      "tags": [
+        "شخصيات الأطفال",
+        "يوم التخرج • جدائل"
+      ],
+      "license": "original-generated",
+      "width": 210,
+      "height": 297,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "role": "paper",
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "face",
+              "x": 77.43243243243242,
+              "y": 68.88487584650113,
+              "w": 54.5945945945946,
+              "h": 53.092550790067726
+            },
+            {
+              "type": "character",
+              "x": 25,
+              "y": 12,
+              "w": 160,
+              "h": 240,
+              "path": "assets/characters/graduation-braids/color.png",
+              "ornament": "assets/characters/graduation-braids/line.png"
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 260,
+              "w": 170,
+              "h": 14,
+              "role": "name",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 278,
+              "w": 170,
+              "h": 14,
+              "role": "fixed",
+              "text": "",
+              "size": 12,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "character-graduation-ponytail",
+      "title": "يوم التخرج • ذيل حصان",
+      "category": "شخصيات الأطفال",
+      "occasion": "المدرسة",
+      "tags": [
+        "شخصيات الأطفال",
+        "يوم التخرج • ذيل حصان"
+      ],
+      "license": "original-generated",
+      "width": 210,
+      "height": 297,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "role": "paper",
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "face",
+              "x": 72.02702702702703,
+              "y": 69.96839729119638,
+              "w": 55.13513513513513,
+              "h": 51.46726862302483
+            },
+            {
+              "type": "character",
+              "x": 25,
+              "y": 12,
+              "w": 160,
+              "h": 240,
+              "path": "assets/characters/graduation-ponytail/color.png",
+              "ornament": "assets/characters/graduation-ponytail/line.png"
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 260,
+              "w": 170,
+              "h": 14,
+              "role": "name",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 278,
+              "w": 170,
+              "h": 14,
+              "role": "fixed",
+              "text": "",
+              "size": 12,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "character-graduation-curly",
+      "title": "يوم التخرج • شعر مجعد",
+      "category": "شخصيات الأطفال",
+      "occasion": "المدرسة",
+      "tags": [
+        "شخصيات الأطفال",
+        "يوم التخرج • شعر مجعد"
+      ],
+      "license": "original-generated",
+      "width": 210,
+      "height": 297,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "role": "paper",
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "face",
+              "x": 74.1891891891892,
+              "y": 68.88487584650113,
+              "w": 57.2972972972973,
+              "h": 53.63431151241535
+            },
+            {
+              "type": "character",
+              "x": 25,
+              "y": 12,
+              "w": 160,
+              "h": 240,
+              "path": "assets/characters/graduation-curly/color.png",
+              "ornament": "assets/characters/graduation-curly/line.png"
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 260,
+              "w": 170,
+              "h": 14,
+              "role": "name",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 278,
+              "w": 170,
+              "h": 14,
+              "role": "fixed",
+              "text": "",
+              "size": 12,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "character-graduation-scarf",
+      "title": "يوم التخرج • حجاب ناعم",
+      "category": "شخصيات الأطفال",
+      "occasion": "المدرسة",
+      "tags": [
+        "شخصيات الأطفال",
+        "يوم التخرج • حجاب ناعم"
+      ],
+      "license": "original-generated",
+      "width": 210,
+      "height": 297,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "role": "paper",
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "face",
+              "x": 70.4054054054054,
+              "y": 73.7607223476298,
+              "w": 55.13513513513513,
+              "h": 48.75846501128668
+            },
+            {
+              "type": "character",
+              "x": 25,
+              "y": 12,
+              "w": 160,
+              "h": 240,
+              "path": "assets/characters/graduation-scarf/color.png",
+              "ornament": "assets/characters/graduation-scarf/line.png"
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 260,
+              "w": 170,
+              "h": 14,
+              "role": "name",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 278,
+              "w": 170,
+              "h": 14,
+              "role": "fixed",
+              "text": "",
+              "size": 12,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "character-eid-braids",
+      "title": "فرحة العيد • جدائل",
+      "category": "شخصيات الأطفال",
+      "occasion": "المدرسة",
+      "tags": [
+        "شخصيات الأطفال",
+        "فرحة العيد • جدائل"
+      ],
+      "license": "original-generated",
+      "width": 210,
+      "height": 297,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "role": "paper",
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "face",
+              "x": 77.43243243243242,
+              "y": 48.839729119638825,
+              "w": 59.45945945945945,
+              "h": 55.801354401805874
+            },
+            {
+              "type": "character",
+              "x": 25,
+              "y": 12,
+              "w": 160,
+              "h": 240,
+              "path": "assets/characters/eid-braids/color.png",
+              "ornament": "assets/characters/eid-braids/line.png"
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 260,
+              "w": 170,
+              "h": 14,
+              "role": "name",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 278,
+              "w": 170,
+              "h": 14,
+              "role": "fixed",
+              "text": "",
+              "size": 12,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "character-eid-ponytail",
+      "title": "فرحة العيد • ذيل حصان",
+      "category": "شخصيات الأطفال",
+      "occasion": "المدرسة",
+      "tags": [
+        "شخصيات الأطفال",
+        "فرحة العيد • ذيل حصان"
+      ],
+      "license": "original-generated",
+      "width": 210,
+      "height": 297,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "role": "paper",
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "face",
+              "x": 70.94594594594595,
+              "y": 53.17381489841986,
+              "w": 57.2972972972973,
+              "h": 52.00902934537246
+            },
+            {
+              "type": "character",
+              "x": 25,
+              "y": 12,
+              "w": 160,
+              "h": 240,
+              "path": "assets/characters/eid-ponytail/color.png",
+              "ornament": "assets/characters/eid-ponytail/line.png"
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 260,
+              "w": 170,
+              "h": 14,
+              "role": "name",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 278,
+              "w": 170,
+              "h": 14,
+              "role": "fixed",
+              "text": "",
+              "size": 12,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "character-eid-curly",
+      "title": "فرحة العيد • شعر مجعد",
+      "category": "شخصيات الأطفال",
+      "occasion": "المدرسة",
+      "tags": [
+        "شخصيات الأطفال",
+        "فرحة العيد • شعر مجعد"
+      ],
+      "license": "original-generated",
+      "width": 210,
+      "height": 297,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "role": "paper",
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "face",
+              "x": 74.72972972972973,
+              "y": 49.38148984198645,
+              "w": 60.0,
+              "h": 56.88487584650113
+            },
+            {
+              "type": "character",
+              "x": 25,
+              "y": 12,
+              "w": 160,
+              "h": 240,
+              "path": "assets/characters/eid-curly/color.png",
+              "ornament": "assets/characters/eid-curly/line.png"
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 260,
+              "w": 170,
+              "h": 14,
+              "role": "name",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 278,
+              "w": 170,
+              "h": 14,
+              "role": "fixed",
+              "text": "",
+              "size": 12,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "character-eid-scarf",
+      "title": "فرحة العيد • حجاب ناعم",
+      "category": "شخصيات الأطفال",
+      "occasion": "المدرسة",
+      "tags": [
+        "شخصيات الأطفال",
+        "فرحة العيد • حجاب ناعم"
+      ],
+      "license": "original-generated",
+      "width": 210,
+      "height": 297,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "role": "paper",
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "face",
+              "x": 72.56756756756758,
+              "y": 54.79909706546276,
+              "w": 56.75675675675676,
+              "h": 49.84198645598194
+            },
+            {
+              "type": "character",
+              "x": 25,
+              "y": 12,
+              "w": 160,
+              "h": 240,
+              "path": "assets/characters/eid-scarf/color.png",
+              "ornament": "assets/characters/eid-scarf/line.png"
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 260,
+              "w": 170,
+              "h": 14,
+              "role": "name",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 278,
+              "w": 170,
+              "h": 14,
+              "role": "fixed",
+              "text": "",
+              "size": 12,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school-passport",
+      "title": "جوازي المدرسي",
+      "category": "الجواز المدرسي",
+      "occasion": "المدرسة",
+      "tags": [
+        "الجواز المدرسي",
+        "جوازي المدرسي"
+      ],
+      "license": "original-generated",
+      "width": 210,
+      "height": 297,
+      "photo": true,
+      "duplex": true,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الغلاف",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "role": "paper",
+              "fill": "#651D32"
+            },
+            {
+              "type": "rect",
+              "x": 12,
+              "y": 12,
+              "w": 186,
+              "h": 273,
+              "stroke": "#CFAC60",
+              "strokeWidth": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 62,
+              "w": 170,
+              "h": 25,
+              "role": "heading",
+              "text": "جواز رحلتي المدرسية",
+              "font": "Kufi",
+              "size": 25,
+              "color": "#CFAC60"
+            },
+            {
+              "type": "ornament",
+              "x": 80,
+              "y": 114,
+              "w": 50,
+              "h": 45,
+              "ornament": "book",
+              "fill": "#CFAC60"
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 208,
+              "w": 170,
+              "h": 18,
+              "role": "name",
+              "size": 22,
+              "color": "#CFAC60"
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 251,
+              "w": 170,
+              "h": 16,
+              "role": "static",
+              "text": "نشاط تعليمي",
+              "size": 14,
+              "color": "#CFAC60"
+            }
+          ]
+        },
+        {
+          "name": "البيانات",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "role": "paper",
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 22,
+              "w": 170,
+              "h": 14,
+              "role": "heading",
+              "text": "بيانات الطالب",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "photo",
+              "x": 85,
+              "y": 52,
+              "w": 40,
+              "h": 50
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 128,
+              "w": 170,
+              "h": 14,
+              "role": "name",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 154,
+              "w": 170,
+              "h": 14,
+              "role": "detail",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 180,
+              "w": 170,
+              "h": 14,
+              "role": "fixed",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 212,
+              "w": 170,
+              "h": 14,
+              "role": "handwritten",
+              "text": "الصف: ........................",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 237,
+              "w": 170,
+              "h": 14,
+              "role": "handwritten",
+              "text": "التاريخ: ........................",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "official-frame",
+      "title": "إطار الصورة الرسمي",
+      "category": "إطار رسمي",
+      "occasion": "المدرسة",
+      "tags": [
+        "إطار رسمي",
+        "إطار الصورة الرسمي"
+      ],
+      "license": "original-generated",
+      "width": 210,
+      "height": 297,
+      "photo": true,
+      "duplex": false,
+      "lineArt": false,
+      "pages": [
+        {
+          "name": "الأمام",
+          "layers": [
+            {
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 210,
+              "h": 297,
+              "role": "paper",
+              "fill": "#FFFFFF"
+            },
+            {
+              "type": "rect",
+              "x": 12,
+              "y": 12,
+              "w": 186,
+              "h": 273,
+              "stroke": "#8B6E43",
+              "strokeWidth": 0.8
+            },
+            {
+              "type": "ornament",
+              "x": 87,
+              "y": 20,
+              "w": 36,
+              "h": 25,
+              "ornament": "star8",
+              "stroke": "#8B6E43"
+            },
+            {
+              "type": "photo",
+              "x": 50,
+              "y": 65,
+              "w": 110,
+              "h": 135
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 219,
+              "w": 170,
+              "h": 14,
+              "role": "name",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 244,
+              "w": 170,
+              "h": 14,
+              "role": "detail",
+              "text": "",
+              "size": 18,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "x": 20,
+              "y": 270,
+              "w": 170,
+              "h": 14,
+              "role": "fixed",
+              "text": "",
+              "size": 13,
+              "font": "Naskh",
+              "color": "#29263F",
+              "maxLines": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
