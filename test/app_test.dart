@@ -47,6 +47,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     }
     expect(find.text('المكتبة'), findsWidgets);
+    await tester.enterText(find.byType(TextField), 'المكتب');
+    await tester.pumpAndSettle();
     expect(find.text('بطاقة المكتب'), findsWidgets);
     await tester.tap(find.text('بطاقة المكتب').first);
     await tester.pumpAndSettle();

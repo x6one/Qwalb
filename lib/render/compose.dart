@@ -28,6 +28,7 @@ class DrawOp {
   final int maxLines;
   final bool overflow;
   final String role;
+  final String? pathData;
   final Uint8List? bytes;
   final double zoom;
   final double dx;
@@ -53,6 +54,7 @@ class DrawOp {
     this.maxLines = 2,
     this.overflow = false,
     this.role = '',
+    this.pathData,
     this.bytes,
     this.zoom = 1,
     this.dx = 0,
@@ -106,8 +108,19 @@ ComposeResult compose({
         ops.add(_shape(layer, outline));
       case 'ornament':
         ops.add(_ornament(layer, outline));
+      case 'path':
+        ops.add(_path(layer, outline));
+      case 'face':
+        ops.add(_face(layer, outline, entry));
       case 'text':
-        final resolved = _resolveText(layer, template, project, entry, sample, placeholders);
+        final resolved = _resolveText(
+          layer,
+          template,
+          project,
+          entry,
+          sample,
+          placeholders,
+        );
         final size = layer.role == 'name'
             ? layer.size * (project?.nameScale ?? 1)
             : layer.size;
@@ -177,11 +190,54 @@ ComposeResult compose({
   return ComposeResult(ops, overflows);
 }
 
+DrawOp _path(TemplateLayer layer, bool outline) {
+  return DrawOp(
+    kind: 'path',
+    x: layer.x,
+    y: layer.y,
+    w: layer.w,
+    h: layer.h,
+    pathData: layer.path,
+    fill: outline ? null : _color(layer.fill),
+    stroke: outline ? const Color(0xFF1A1A1A) : _color(layer.stroke),
+    strokeWidth: outline ? mathMax(layer.strokeWidth, 0.55) : layer.strokeWidth,
+    role: layer.role ?? 'drawing',
+  );
+}
+
+DrawOp _face(TemplateLayer layer, bool outline, Entry? entry) {
+  final bytes = entry?.photoBytes;
+  if (!outline && bytes != null) {
+    return DrawOp(
+      kind: 'image',
+      x: layer.x,
+      y: layer.y,
+      w: layer.w,
+      h: layer.h,
+      bytes: bytes,
+      zoom: entry!.zoom,
+      dx: entry.dx,
+      dy: entry.dy,
+      radius: mathMin(layer.w, layer.h) / 2,
+      role: 'face',
+    );
+  }
+  return DrawOp(
+    kind: 'ellipse',
+    x: layer.x,
+    y: layer.y,
+    w: layer.w,
+    h: layer.h,
+    fill: null,
+    stroke: const Color(0xFF1A1A1A),
+    strokeWidth: outline ? 0.7 : 0.45,
+    role: 'face',
+  );
+}
+
 DrawOp _shape(TemplateLayer layer, bool outline) {
   final fill = outline ? null : _color(layer.fill);
-  final stroke = outline
-      ? const Color(0xFF1A1A1A)
-      : _color(layer.stroke);
+  final stroke = outline ? const Color(0xFF1A1A1A) : _color(layer.stroke);
   return DrawOp(
     kind: layer.type,
     x: layer.x,
@@ -200,7 +256,9 @@ DrawOp _shape(TemplateLayer layer, bool outline) {
 
 DrawOp _ornament(TemplateLayer layer, bool outline) {
   final spec = ornaments[layer.ornament ?? ''];
-  final hasOpen = spec?.paths.any((path) => !path.contains('Z') && !path.contains('z')) ?? false;
+  final hasOpen =
+      spec?.paths.any((path) => !path.contains('Z') && !path.contains('z')) ??
+      false;
   final fill = outline ? null : _color(layer.fill);
   var stroke = outline ? const Color(0xFF1A1A1A) : _color(layer.stroke);
   if (stroke == null && hasOpen) stroke = fill ?? const Color(0xFF29263F);
@@ -247,12 +305,16 @@ String _resolveText(
     case 'fixed':
       final value = project?.fixedText ?? '';
       if (value.trim().isNotEmpty) return value;
-      if (sample) return layer.text.isNotEmpty ? layer.text : sampleCopy['fixed']!;
+      if (sample) {
+        return layer.text.isNotEmpty ? layer.text : sampleCopy['fixed']!;
+      }
       return layer.text;
     case 'message':
       final value = project?.message ?? '';
       if (value.trim().isNotEmpty) return value;
-      if (sample) return layer.text.isNotEmpty ? layer.text : sampleCopy['message']!;
+      if (sample) {
+        return layer.text.isNotEmpty ? layer.text : sampleCopy['message']!;
+      }
       return layer.text;
     case 'handwritten':
       return layer.text;
@@ -318,3 +380,4 @@ Color? _color(String? hex) {
 }
 
 double mathMax(double a, double b) => a > b ? a : b;
+double mathMin(double a, double b) => a < b ? a : b;

@@ -46,26 +46,42 @@ void main() {
   test('Catalog templates are distinct layouts, including line art', () async {
     final templates = await loadCatalog();
     expect(templates.length, greaterThanOrEqualTo(40));
-    expect(templates.map((template) => template.id).toSet().length, templates.length);
-    final signatures = templates.map((template) => template.structureSignature).toSet();
+    expect(
+      templates.map((template) => template.id).toSet().length,
+      templates.length,
+    );
+    final signatures = templates
+        .map((template) => template.structureSignature)
+        .toSet();
     expect(signatures.length, templates.length);
     expect(
-      templates.where((template) => template.category == 'أوراق التلوين').length,
+      templates.where((template) => template.category == 'تلوين').length,
       greaterThanOrEqualTo(6),
     );
-    expect(templates.where((template) => template.lineArt).length, greaterThanOrEqualTo(6));
-    expect(templates.every((template) => template.license == 'CC0-1.0'), isTrue);
+    expect(
+      templates.where((template) => template.lineArt).length,
+      greaterThanOrEqualTo(6),
+    );
+    expect(
+      templates.every((template) => template.license == 'CC0-1.0'),
+      isTrue,
+    );
     final plan = {
-      'بطاقات الأسماء',
       'الشهادات',
-      'الملصقات',
-      'بطاقات التوزيعات',
+      'بطاقات الأسماء',
       'الدعوات',
+      'توزيعات',
       'جوازات الأنشطة',
-      'أوراق الأنشطة',
-      'بطاقات المناسبات',
+      'تلوين',
+      'مناسبات ثقافية',
     };
-    expect(plan.every((category) => templates.any((template) => template.category == category)), isTrue);
+    expect(
+      plan.every(
+        (category) =>
+            templates.any((template) => template.category == category),
+      ),
+      isTrue,
+    );
   });
 
   test('Photos are stored as files, not base64 JSON', () async {
@@ -84,7 +100,10 @@ void main() {
     await local.save(project);
     final raw = File('${folder.path}/${project.id}.json').readAsStringSync();
     expect(raw.contains('photoBytes'), isFalse);
-    expect(RegExp(r'"photo"\s*:\s*"[A-Za-z0-9+/=]{40,}"').hasMatch(raw), isFalse);
+    expect(
+      RegExp(r'"photo"\s*:\s*"[A-Za-z0-9+/=]{40,}"').hasMatch(raw),
+      isFalse,
+    );
     expect(raw.contains('media/'), isTrue);
     final restored = Project.fromJson(jsonDecode(raw) as Map<String, dynamic>);
     expect(restored.outline, isTrue);
@@ -111,7 +130,9 @@ void main() {
   });
 
   test('Long names are flagged before export', () async {
-    final template = (await loadCatalog()).firstWhere((item) => item.id == 'name-desk');
+    final template = (await loadCatalog()).firstWhere(
+      (item) => item.id == 'name-desk',
+    );
     final project = Project.create(template);
     project.entries = [Entry(name: 'نورة محمد أحمد إبراهيم الخاطر الكواري')];
     final result = compose(
@@ -146,7 +167,11 @@ void main() {
       for (final outline in [false, true]) {
         project.outline = outline;
         final bytes = await Documents.build(project);
-        expect(ascii.decode(bytes.take(4).toList()), '%PDF', reason: template.id);
+        expect(
+          ascii.decode(bytes.take(4).toList()),
+          '%PDF',
+          reason: template.id,
+        );
         File(
           '${out.path}/${template.id}-${outline ? 'line' : 'color'}.pdf',
         ).writeAsBytesSync(bytes);

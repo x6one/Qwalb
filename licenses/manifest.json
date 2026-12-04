@@ -1,0 +1,54 @@
+{
+  "app": "قوالب",
+  "note": "Every drawing in the three character templates was made for this app. Nothing is traced from Pinterest or another published illustration.",
+  "assets": [
+    {
+      "id": "fonts-ibm-plex-sans-arabic",
+      "path": "assets/fonts/IBMPlexSansArabic-*.ttf",
+      "source": "IBM Plex Sans Arabic, github.com/IBM/plex",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "fonts-readex-pro",
+      "path": "assets/fonts/ReadexPro-*.ttf",
+      "source": "Readex Pro, github.com/ThomasJockin/readexpro",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "fonts-noto-kufi",
+      "path": "assets/fonts/NotoKufiArabic-*.ttf",
+      "source": "Noto Kufi Arabic, notofonts",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "fonts-noto-naskh",
+      "path": "assets/fonts/NotoNaskhArabic-*.ttf",
+      "source": "Noto Naskh Arabic, notofonts",
+      "license": "OFL-1.1"
+    },
+    {
+      "id": "character-thobe",
+      "path": "assets/templates/catalog.json#character-thobe",
+      "source": "Original geometric figure drawn for قوالب",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "character-grad",
+      "path": "assets/templates/catalog.json#character-grad",
+      "source": "Original geometric figure drawn for قوالب",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "character-eid",
+      "path": "assets/templates/catalog.json#character-eid",
+      "source": "Original geometric figure drawn for قوالب",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "catalog-ornaments",
+      "path": "lib/render/ornaments.dart",
+      "source": "Original vector ornaments drawn for قوالب",
+      "license": "CC0-1.0"
+    }
+  ]
+}

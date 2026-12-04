@@ -11,6 +11,7 @@ class TemplateLayer {
   final String? stroke;
   final double strokeWidth;
   final String? ornament;
+  final String? path;
   final String? role;
   final String text;
   final String font;
@@ -32,6 +33,7 @@ class TemplateLayer {
     this.stroke,
     this.strokeWidth = 0.4,
     this.ornament,
+    this.path,
     this.role,
     this.text = '',
     this.font = 'Naskh',
@@ -54,6 +56,7 @@ class TemplateLayer {
     stroke: json['stroke'] as String?,
     strokeWidth: (json['strokeWidth'] as num?)?.toDouble() ?? 0.4,
     ornament: json['ornament'] as String?,
+    path: json['path'] as String?,
     role: json['role'] as String?,
     text: json['text'] as String? ?? '',
     font: json['font'] as String? ?? 'Naskh',
@@ -76,6 +79,7 @@ class TemplateLayer {
     'stroke': stroke,
     'strokeWidth': strokeWidth,
     'ornament': ornament,
+    'path': path,
     'role': role,
     'text': text,
     'font': font,
@@ -138,7 +142,8 @@ class Template {
     title: json['title'] as String,
     category: json['category'] as String,
     occasion: json['occasion'] as String? ?? 'عام',
-    tags: (json['tags'] as List?)?.map((e) => e.toString()).toList() ?? const [],
+    tags:
+        (json['tags'] as List?)?.map((e) => e.toString()).toList() ?? const [],
     license: json['license'] as String? ?? 'CC0-1.0',
     width: (json['width'] as num).toDouble(),
     height: (json['height'] as num).toDouble(),
@@ -222,13 +227,7 @@ class Template {
             strokeWidth: 0.5,
             radius: 2,
           ),
-          TemplateLayer(
-            type: 'photo',
-            x: 12,
-            y: 16,
-            w: 36,
-            h: 44,
-          ),
+          TemplateLayer(type: 'photo', x: 12, y: 16, w: 36, h: 44),
           TemplateLayer(
             type: 'text',
             role: 'heading',

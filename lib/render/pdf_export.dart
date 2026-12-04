@@ -14,7 +14,10 @@ class Documents {
     final doc = pw.Document();
     final template = project.template;
     final plan = planSheet(template.width, template.height);
-    final format = PdfPageFormat(plan.pageWidth * mmToPt, plan.pageHeight * mmToPt);
+    final format = PdfPageFormat(
+      plan.pageWidth * mmToPt,
+      plan.pageHeight * mmToPt,
+    );
     final entries = [
       for (final entry in project.entries)
         for (var copy = 0; copy < project.copies; copy++) entry,
@@ -33,7 +36,10 @@ class Documents {
           pw.Page(
             pageFormat: format,
             margin: pw.EdgeInsets.zero,
-            theme: pw.ThemeData.withFont(base: fonts.naskh, bold: fonts.naskhBold),
+            theme: pw.ThemeData.withFont(
+              base: fonts.naskh,
+              bold: fonts.naskhBold,
+            ),
             build: (_) => pw.Stack(
               children: [
                 for (var i = 0; i < chunk.length; i++)
@@ -77,9 +83,7 @@ class Documents {
         width: project.template.width * mmToPt,
         height: project.template.height * mmToPt,
         child: pw.Stack(
-          children: [
-            for (final op in result.ops) _op(op, fonts),
-          ],
+          children: [for (final op in result.ops) _op(op, fonts)],
         ),
       ),
     );
@@ -99,21 +103,32 @@ class Documents {
               color: op.fill == null ? null : _pdf(op.fill!),
               borderRadius: op.kind == 'ellipse'
                   ? pw.BorderRadius.all(
-                      pw.Radius.elliptical(op.w * mmToPt / 2, op.h * mmToPt / 2),
+                      pw.Radius.elliptical(
+                        op.w * mmToPt / 2,
+                        op.h * mmToPt / 2,
+                      ),
                     )
                   : pw.BorderRadius.circular(op.radius * mmToPt),
               border: op.stroke == null
                   ? null
-                  : pw.Border.all(color: _pdf(op.stroke!), width: op.strokeWidth * mmToPt),
+                  : pw.Border.all(
+                      color: _pdf(op.stroke!),
+                      width: op.strokeWidth * mmToPt,
+                    ),
             ),
           ),
         );
       case 'line':
         final horizontal = (op.y2 - op.y).abs() <= (op.x2 - op.x).abs();
-        final left = (horizontal ? (op.x < op.x2 ? op.x : op.x2) : op.x) * mmToPt;
-        final top = (horizontal ? op.y : (op.y < op.y2 ? op.y : op.y2)) * mmToPt;
-        final length = (horizontal ? (op.x2 - op.x).abs() : (op.y2 - op.y).abs()) * mmToPt;
-        final thickness = op.strokeWidth * mmToPt < 0.3 ? 0.3 : op.strokeWidth * mmToPt;
+        final left =
+            (horizontal ? (op.x < op.x2 ? op.x : op.x2) : op.x) * mmToPt;
+        final top =
+            (horizontal ? op.y : (op.y < op.y2 ? op.y : op.y2)) * mmToPt;
+        final length =
+            (horizontal ? (op.x2 - op.x).abs() : (op.y2 - op.y).abs()) * mmToPt;
+        final thickness = op.strokeWidth * mmToPt < 0.3
+            ? 0.3
+            : op.strokeWidth * mmToPt;
         return pw.Positioned(
           left: left,
           top: top - (horizontal ? thickness / 2 : 0),
@@ -121,6 +136,22 @@ class Documents {
             width: horizontal ? length : thickness,
             height: horizontal ? thickness : length,
             color: _pdf(op.stroke ?? const Color(0xFF29263F)),
+          ),
+        );
+      case 'path':
+        final svg =
+            '''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="${op.pathData ?? ''}" fill="${op.fill == null ? 'none' : _hex(op.fill!)}" stroke="${op.stroke == null ? 'none' : _hex(op.stroke!)}" stroke-width="${op.w <= 0 ? 1 : op.strokeWidth / op.w * 100}" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+''';
+        return pw.Positioned(
+          left: op.x * mmToPt,
+          top: op.y * mmToPt,
+          child: pw.SvgImage(
+            svg: svg,
+            width: op.w * mmToPt,
+            height: op.h * mmToPt,
           ),
         );
       case 'ornament':
@@ -135,7 +166,11 @@ class Documents {
         return pw.Positioned(
           left: op.x * mmToPt,
           top: op.y * mmToPt,
-          child: pw.SvgImage(svg: svg, width: op.w * mmToPt, height: op.h * mmToPt),
+          child: pw.SvgImage(
+            svg: svg,
+            width: op.w * mmToPt,
+            height: op.h * mmToPt,
+          ),
         );
       case 'text':
         if (op.text.isEmpty) return pw.SizedBox();

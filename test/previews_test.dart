@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:qawalib/model/project.dart';
 import 'package:qawalib/model/template.dart';
 import 'package:qawalib/theme/app_theme.dart';
 import 'package:qawalib/theme/tokens.dart';
@@ -33,6 +34,9 @@ void main() {
         'invite-party',
         'pass-reading',
         'color-cat',
+        'character-thobe',
+        'character-grad',
+        'character-eid',
       ];
       for (final id in featured) {
         final template = templates.firstWhere((item) => item.id == id);
@@ -42,18 +46,36 @@ void main() {
           _SinglePreview(template: template),
           const Size(900, 760),
         );
+        if (id.startsWith('character-')) {
+          await _capture(
+            tester,
+            'docs/previews/$id-outline.png',
+            _SinglePreview(template: template, outline: true),
+            const Size(900, 760),
+          );
+        }
       }
       await _capture(
         tester,
         'docs/previews/library-contact-sheet.png',
         _ContactSheet(templates: templates),
-        const Size(980, 2500),
+        const Size(980, 2900),
       );
     }
     final sheet = File('docs/previews/library-contact-sheet.png');
     expect(sheet.existsSync(), isTrue, reason: 'run with UPDATE_PREVIEWS=1');
     expect(sheet.lengthSync(), greaterThan(20000));
-    for (final name in ['cert-thanks', 'name-desk', 'color-cat']) {
+    for (final name in [
+      'cert-thanks',
+      'name-desk',
+      'color-cat',
+      'character-thobe',
+      'character-thobe-outline',
+      'character-grad',
+      'character-grad-outline',
+      'character-eid',
+      'character-eid-outline',
+    ]) {
       final file = File('docs/previews/$name.png');
       expect(file.existsSync(), isTrue);
       expect(file.lengthSync(), greaterThan(8000));
@@ -81,6 +103,11 @@ Future<void> _loadFonts() async {
   await family('Plex', [
     'assets/fonts/IBMPlexSansArabic-Regular.ttf',
     'assets/fonts/IBMPlexSansArabic-Bold.ttf',
+  ]);
+  await family('Readex', [
+    'assets/fonts/ReadexPro-Regular.ttf',
+    'assets/fonts/ReadexPro-Medium.ttf',
+    'assets/fonts/ReadexPro-SemiBold.ttf',
   ]);
 }
 
@@ -181,7 +208,8 @@ class _ContactSheet extends StatelessWidget {
 
 class _SinglePreview extends StatelessWidget {
   final Template template;
-  const _SinglePreview({required this.template});
+  final bool outline;
+  const _SinglePreview({required this.template, this.outline = false});
 
   @override
   Widget build(BuildContext context) {
@@ -205,7 +233,11 @@ class _SinglePreview extends StatelessWidget {
               color: QawalibColors.lilac,
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: TemplateView(template: template, sample: true),
+                child: TemplateView(
+                  template: template,
+                  sample: true,
+                  project: outline ? (Project.create(template)..outline = true) : null,
+                ),
               ),
             ),
           ),

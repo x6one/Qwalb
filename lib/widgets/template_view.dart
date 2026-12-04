@@ -98,7 +98,9 @@ class TemplateView extends StatelessWidget {
                           ),
                         ),
                       ),
-                    for (final op in result.ops.where((op) => op.kind == 'text'))
+                    for (final op in result.ops.where(
+                      (op) => op.kind == 'text',
+                    ))
                       if (op.text.isNotEmpty)
                         Positioned(
                           left: op.x * mmToPt * scale,
@@ -192,6 +194,8 @@ class _ScenePainter extends CustomPainter {
           );
         case 'ornament':
           _paintOrnament(canvas, op);
+        case 'path':
+          _paintPath(canvas, op);
         case 'image':
           break;
       }
@@ -213,7 +217,10 @@ class _ScenePainter extends CustomPainter {
             bottomLeft: Radius.elliptical(rect.width / 2, rect.height / 2),
             bottomRight: Radius.elliptical(rect.width / 2, rect.height / 2),
           )
-        : RRect.fromRectAndRadius(rect, Radius.circular(op.radius * mmToPt * scale));
+        : RRect.fromRectAndRadius(
+            rect,
+            Radius.circular(op.radius * mmToPt * scale),
+          );
     if (op.fill != null) {
       canvas.drawRRect(rrect, Paint()..color = op.fill!);
     }
@@ -228,6 +235,57 @@ class _ScenePainter extends CustomPainter {
     }
   }
 
+  void _paintPath(Canvas canvas, DrawOp op) {
+    final data = op.pathData;
+    if (data == null || data.isEmpty || op.w <= 0 || op.h <= 0) return;
+    canvas.save();
+    canvas.translate(op.x * mmToPt * scale, op.y * mmToPt * scale);
+    canvas.scale(op.w * mmToPt * scale / 100, op.h * mmToPt * scale / 100);
+    final path = Path();
+    for (final command in parseSvgPath(data)) {
+      switch (command.op) {
+        case 'M':
+          path.moveTo(command.n[0], command.n[1]);
+        case 'L':
+          path.lineTo(command.n[0], command.n[1]);
+        case 'C':
+          path.cubicTo(
+            command.n[0],
+            command.n[1],
+            command.n[2],
+            command.n[3],
+            command.n[4],
+            command.n[5],
+          );
+        case 'Q':
+          path.quadraticBezierTo(
+            command.n[0],
+            command.n[1],
+            command.n[2],
+            command.n[3],
+          );
+        case 'Z':
+          path.close();
+      }
+    }
+    final userStroke = op.strokeWidth / op.w * 100;
+    if (op.fill != null) {
+      canvas.drawPath(path, Paint()..color = op.fill!);
+    }
+    if (op.stroke != null && op.strokeWidth > 0) {
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = op.stroke!
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = userStroke
+          ..strokeJoin = StrokeJoin.round
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+    canvas.restore();
+  }
+
   void _paintOrnament(Canvas canvas, DrawOp op) {
     final spec = ornaments[op.ornament] ?? ornaments['star8']!;
     canvas.save();
@@ -235,7 +293,8 @@ class _ScenePainter extends CustomPainter {
     canvas.scale(op.w * mmToPt * scale / 100, op.h * mmToPt * scale / 100);
     final userStroke = op.w <= 0 ? 1.0 : op.strokeWidth / op.w * 100;
     for (final data in spec.paths) {
-      final path = Path()..fillType = spec.evenOdd ? PathFillType.evenOdd : PathFillType.nonZero;
+      final path = Path()
+        ..fillType = spec.evenOdd ? PathFillType.evenOdd : PathFillType.nonZero;
       for (final command in parseSvgPath(data)) {
         switch (command.op) {
           case 'M':

@@ -388,12 +388,16 @@ class _EditorScreenState extends State<EditorScreen>
                     padding: const EdgeInsets.all(16),
                     child: Hero(
                       tag: widget.heroTag,
-                      child: TemplateImageLayer(
-                        template: template,
-                        project: project,
-                        entry: entry,
-                        pageIndex: page,
-                        placeholders: true,
+                      child: AnimatedSwitcher(
+                        duration: QawalibMotion.of(context, QawalibMotion.fast),
+                        child: TemplateImageLayer(
+                          key: ValueKey(project.outline),
+                          template: template,
+                          project: project,
+                          entry: entry,
+                          pageIndex: page,
+                          placeholders: true,
+                        ),
                       ),
                     ),
                   ),
