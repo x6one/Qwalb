@@ -1,14 +1,9 @@
 import Flutter
 import UIKit
-import Vision
-import CoreImage
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
-  override func application(
-    _ application: UIApplication,
-    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
-  ) -> Bool {
+  override func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -17,42 +12,25 @@ import CoreImage
     let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "QawalibFace")
     let channel = FlutterMethodChannel(name: "qawalib/face", binaryMessenger: registrar!.messenger())
     channel.setMethodCallHandler { call, result in
-      guard call.method == "prepare", let data = call.arguments as? FlutterStandardTypedData else {
-        result(FlutterMethodNotImplemented); return
+      guard call.method == "prepare" else { result(FlutterMethodNotImplemented); return }
+      guard let args = call.arguments as? [String: Any], let data = args["bytes"] as? FlutterStandardTypedData else {
+        result(FlutterError(code: "invalid_photo", message: "Missing photo data", details: nil)); return
       }
+      let aspect = (args["aspect"] as? NSNumber)?.doubleValue ?? 1
+      let character = args["character"] as? Bool ?? true
       DispatchQueue.global(qos: .userInitiated).async {
         do {
-          guard let source = UIImage(data: data.data) else { throw FaceError.image }
-          // UIKit normalizes EXIF orientation when drawing the UIImage.
-          let format = UIGraphicsImageRendererFormat()
-          format.scale = 1
-          let upright = UIGraphicsImageRenderer(size: source.size, format: format).image { _ in
-            source.draw(in: CGRect(origin: .zero, size: source.size))
-          }
-          guard let image = upright.cgImage else { throw FaceError.image }
-          let request = VNDetectFaceRectanglesRequest()
-          try VNImageRequestHandler(cgImage: image).perform([request])
-          let preparation = qawalibFaceCrop((request.results ?? []).map { $0.boundingBox }, width: CGFloat(image.width), height: CGFloat(image.height))
-          let crop = preparation.rect
-          guard let clipped = image.cropping(to: crop),
-                let output = Self.paperPhoto(clipped) else { throw FaceError.image }
+          guard let image = qawalibDecodeImage(data.data) else { throw QawalibFaceError.decode }
+          let prepared = try qawalibPrepareFace(image, aspect: CGFloat(aspect), character: character)
+          guard let output = qawalibEncode(prepared.image) else { throw QawalibFaceError.render }
           DispatchQueue.main.async {
-            result(["bytes":FlutterStandardTypedData(bytes:output),"detected":preparation.detected])
+            result(["bytes": FlutterStandardTypedData(bytes: output), "detected": prepared.detected,
+                    "aligned": prepared.landmarksAligned, "warning": prepared.warning ?? ""])
           }
         } catch {
-          DispatchQueue.main.async { result(FlutterError(code:"face_processing",message:"Could not prepare this photo",details:nil)) }
+          DispatchQueue.main.async { result(FlutterError(code: "face_processing", message: "Could not read this image", details: nil)) }
         }
       }
     }
   }
 }
-
-private extension AppDelegate {
-  static func paperPhoto(_ image: CGImage) -> Data? {
-    let input=CIImage(cgImage:image)
-    let adjusted=input.applyingFilter("CIColorControls",parameters:[kCIInputSaturationKey:0.96,kCIInputBrightnessKey:0.025,kCIInputContrastKey:0.98])
-    guard let result=CIContext().createCGImage(adjusted,from:input.extent) else { return nil }
-    return UIImage(cgImage:result).jpegData(compressionQuality:0.95)
-  }
-}
-private enum FaceError: Error { case image }

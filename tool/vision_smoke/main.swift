@@ -1,23 +1,72 @@
 import Foundation
-import Vision
+import CoreImage
+import CoreGraphics
 import ImageIO
 
-let url = URL(fileURLWithPath: CommandLine.arguments[1])
-guard let source = CGImageSourceCreateWithURL(url as CFURL, nil), let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else { fatalError("fixture missing") }
-let request = VNDetectFaceRectanglesRequest()
-try VNImageRequestHandler(cgImage: image).perform([request])
-let boxes = (request.results ?? []).map { $0.boundingBox }
-let width = CGFloat(image.width), height = CGFloat(image.height)
-let result = qawalibFaceCrop(boxes, width: width, height: height)
-precondition(result.detected, "Vision must detect the generated fixture")
-let face = boxes.max { $0.width*$0.height < $1.width*$1.height }!
-precondition(face.width*width/result.rect.width > 0.8, "Face must fill the aperture, not include a shoulder portrait")
-precondition(face.height*height/result.rect.height > 0.8)
-let x = face.midX*width-result.rect.minX
-let y = (1-face.midY)*height-result.rect.minY
-precondition(abs(x/result.rect.width-0.5)<0.1 && abs(y/result.rect.height-0.5)<0.1)
-let multiple=qawalibFaceCrop([CGRect(x:0.1,y:0.1,width:0.1,height:0.1),face],width:width,height:height)
-precondition(multiple.rect == result.rect)
-let empty=qawalibFaceCrop([],width:width,height:height)
-precondition(!empty.detected && empty.rect.midX == width/2 && empty.rect.midY == height/2)
-print("Vision generated fixture: largest face, tight centered crop and missing-face fallback passed")
+let fixtureURL=URL(fileURLWithPath:CommandLine.arguments[1])
+guard let original=qawalibDecodeImage(try Data(contentsOf:fixtureURL)) else { fatalError("fixture missing") }
+let context=CIContext(options:[.cacheIntermediates:false])
+let proof=URL(fileURLWithPath:"build/auto-fit-proof",isDirectory:true)
+try FileManager.default.createDirectory(at:proof,withIntermediateDirectories:true)
+
+func pixels(_ image:CIImage)->CGImage { context.createCGImage(image,from:image.extent)! }
+func check(_ image:CGImage,aspect:CGFloat,name:String,expectFace:Bool=true) throws -> QawalibPreparedFace {
+  let result=try qawalibPrepareFace(image,aspect:aspect,character:true)
+  precondition(result.image.width==800)
+  precondition(abs(CGFloat(result.image.width)/CGFloat(result.image.height)-aspect)<0.005)
+  if expectFace {
+    precondition(result.detected,"No face detected: \(name)")
+    precondition(result.landmarksAligned,"No eye landmarks: \(name)")
+    guard let eyes=result.eyeCenter,let mouth=result.mouthCenter else { fatalError(name) }
+    precondition(abs(eyes.x/CGFloat(result.image.width)-0.5)<0.01,name)
+    precondition(abs(eyes.y/CGFloat(result.image.height)-0.62)<0.01,name)
+    precondition(mouth.y>0 && mouth.y<eyes.y,"Mouth must remain below eyes and inside opening: \(name)")
+  }else {
+    precondition(!result.detected && result.warning != nil)
+  }
+  try qawalibEncode(result.image,type:"public.png")!.write(to:proof.appendingPathComponent(name+".png"))
+  print("Automatic alignment passed: \(name), aspect \(aspect), landmarks \(result.landmarksAligned)")
+  return result
+}
+
+let indexData=try Data(contentsOf:URL(fileURLWithPath:"assets/characters/index.json"))
+let index=try JSONSerialization.jsonObject(with:indexData) as! [[String:Any]]
+for character in index {
+  let bounds=character["faceBoundsNormalized"] as! [Double]
+  _=try check(original,aspect:CGFloat(bounds[2]/bounds[3]),name:"character-"+(character["id"] as! String))
+}
+let base=CIImage(cgImage:original)
+for (name,angle) in [("tilt-left",-0.25),("tilt-right",0.25)] {
+  let turned=base.transformed(by:CGAffineTransform(rotationAngle:CGFloat(angle)))
+  _=try check(pixels(turned),aspect:1,name:name)
+}
+for (name,orientation) in [("sideways",CGImagePropertyOrientation.right),("upside-down",.down)] {
+  _=try check(pixels(base.oriented(orientation)),aspect:1,name:name)
+}
+let dim=base.applyingFilter("CIExposureAdjust",parameters:[kCIInputEVKey:-0.5])
+_=try check(pixels(dim),aspect:1,name:"dim-light")
+
+// Two copies at different sizes: the right-hand face must win.
+let canvas=CGRect(x:0,y:0,width:1800,height:1000)
+let backdrop=CIImage(color:CIColor.white).cropped(to:canvas)
+let large=base.transformed(by:CGAffineTransform(scaleX:0.6,y:0.6))
+  .transformed(by:CGAffineTransform(translationX:900,y:100))
+let small=base.transformed(by:CGAffineTransform(scaleX:0.25,y:0.25))
+  .transformed(by:CGAffineTransform(translationX:100,y:300))
+let group=pixels(large.composited(over:small.composited(over:backdrop)).cropped(to:canvas))
+let groupResult=try check(group,aspect:1,name:"multiple-faces")
+precondition(groupResult.selectedFaceBounds!.midX>0.5,"The larger right-hand face must be selected")
+precondition(groupResult.warning != nil,"Multiple-face selection must be disclosed")
+let blank=pixels(CIImage(color:CIColor(red:0.2,green:0.5,blue:0.7)).cropped(to:CGRect(x:0,y:0,width:900,height:500)))
+_=try check(blank,aspect:0.8,name:"no-face",expectFace:false)
+
+// Raw pixels are rotated left, with EXIF requiring a right rotation.
+let raw=pixels(base.oriented(.left))
+let encoded=NSMutableData()
+let destination=CGImageDestinationCreateWithData(encoded as CFMutableData,"public.jpeg" as CFString,1,nil)!
+CGImageDestinationAddImage(destination,raw,[kCGImagePropertyOrientation:6] as CFDictionary)
+precondition(CGImageDestinationFinalize(destination))
+let decoded=qawalibDecodeImage(encoded as Data)!
+precondition(decoded.width==original.width && decoded.height==original.height,"EXIF dimensions")
+_=try check(decoded,aspect:1,name:"exif-right")
+print("Native automatic fit: all openings, tilt, sideways, EXIF, lighting, multiple and absent faces passed")

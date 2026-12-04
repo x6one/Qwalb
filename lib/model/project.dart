@@ -3,12 +3,21 @@ import 'dart:typed_data';
 
 import 'template.dart';
 
+int _entrySequence = 0;
+String _newEntryId() =>
+    '${DateTime.now().microsecondsSinceEpoch}-${_entrySequence++}';
+
 class Entry {
   final String id;
   String name;
   String detail;
   String? photoPath;
   String? thumbPath;
+  String? sourcePath;
+  Uint8List? sourceBytes;
+  bool sourceDirty;
+  String? fitWarning;
+  bool automaticFaceFit;
   Uint8List? photoBytes;
   bool photoDirty;
   bool faceOutline;
@@ -22,13 +31,18 @@ class Entry {
     this.detail = '',
     this.photoPath,
     this.thumbPath,
+    this.sourcePath,
+    this.sourceBytes,
+    this.sourceDirty = false,
+    this.fitWarning,
+    this.automaticFaceFit = false,
     this.photoBytes,
     this.photoDirty = false,
     this.faceOutline = false,
     this.zoom = 1,
     this.dx = 0,
     this.dy = 0,
-  }) : id = id ?? DateTime.now().microsecondsSinceEpoch.toString();
+  }) : id = id ?? _newEntryId();
 
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -37,20 +51,24 @@ class Entry {
     'photo': photoPath,
     'faceOutline': faceOutline,
     'thumb': thumbPath,
+    'source': sourcePath,
+    'fitWarning': fitWarning,
+    'automaticFaceFit': automaticFaceFit,
     'zoom': zoom,
     'dx': dx,
     'dy': dy,
   };
 
   factory Entry.fromJson(Map<String, dynamic> json) => Entry(
-    id:
-        json['id'] as String? ??
-        DateTime.now().microsecondsSinceEpoch.toString(),
+    id: json['id'] as String? ?? _newEntryId(),
     name: json['name'] as String? ?? '',
     detail: json['detail'] as String? ?? '',
     photoPath: json['photo'] as String?,
     faceOutline: json['faceOutline'] as bool? ?? false,
     thumbPath: json['thumb'] as String?,
+    sourcePath: json['source'] as String?,
+    fitWarning: json['fitWarning'] as String?,
+    automaticFaceFit: json['automaticFaceFit'] as bool? ?? false,
     zoom: (json['zoom'] as num?)?.toDouble() ?? 1,
     dx: (json['dx'] as num?)?.toDouble() ?? 0,
     dy: (json['dy'] as num?)?.toDouble() ?? 0,
@@ -142,6 +160,8 @@ class Project {
     for (var i = 0; i < entries.length && i < copy.entries.length; i++) {
       copy.entries[i].photoBytes = entries[i].photoBytes;
       copy.entries[i].photoDirty = entries[i].photoDirty;
+      copy.entries[i].sourceBytes = entries[i].sourceBytes;
+      copy.entries[i].sourceDirty = entries[i].sourceDirty;
     }
     copy.backgroundBytes = backgroundBytes;
     copy.backgroundDirty = backgroundDirty;

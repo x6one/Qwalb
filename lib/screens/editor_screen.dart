@@ -41,6 +41,7 @@ class _EditorScreenState extends State<EditorScreen>
   int step = 0;
   int page = 0;
   String? saveError;
+  bool importingPhotos = false;
 
   @override
   void initState() {
@@ -142,46 +143,96 @@ class _EditorScreenState extends State<EditorScreen>
   }
 
   Future<void> pickImages({int? replaceAt}) async {
+    if (importingPhotos) return;
+    importingPhotos = true;
+    DialogRoute<void>? progressRoute;
+    final progress = ValueNotifier<String>('نجهّز الصور تلقائيًا…');
     try {
-      final files = await ImagePicker().pickMultiImage(
-        maxWidth: 2400,
-        imageQuality: 90,
-      );
-      if (!mounted || files.isEmpty) return;
-      final bytes = <Uint8List>[];
-      var misses = 0;
-      for (final file in files) {
-        final prepared = await prepareFace(await file.readAsBytes());
-        bytes.add(prepared.bytes);
-        if (!prepared.detected) misses++;
-      }
-      if (!mounted) return;
-      if (misses > 0) {
-        message(
-          'لم يُكتشف وجه في $misses صورة. استُخدم الوسط؛ راجع القص يدويًا.',
+      final picker = ImagePicker();
+      final List<XFile> files;
+      if (replaceAt != null) {
+        final file = await picker.pickImage(
+          source: ImageSource.gallery,
+          maxWidth: 2400,
+          maxHeight: 2400,
+          imageQuality: 95,
+        );
+        files = file == null ? [] : [file];
+      } else {
+        files = await picker.pickMultiImage(
+          maxWidth: 2400,
+          maxHeight: 2400,
+          imageQuality: 95,
         );
       }
-
-      discrete(() {
-        if (replaceAt != null) {
-          project.entries[replaceAt].photoBytes = bytes.first;
-          project.entries[replaceAt].photoDirty = true;
-          return;
+      if (!mounted || files.isEmpty) return;
+      final navigator = Navigator.of(context);
+      progressRoute = DialogRoute<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => PopScope(
+          canPop: false,
+          child: AlertDialog(
+            content: ValueListenableBuilder<String>(
+              valueListenable: progress,
+              builder: (_, value, child) => Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const CircularProgressIndicator(),
+                  const SizedBox(height: 20),
+                  Text(value),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      unawaited(navigator.push(progressRoute));
+      final target = photoTarget(project.template);
+      final prepared =
+          <({Uint8List bytes, Uint8List source, String? warning})?>[];
+      for (var i = 0; i < files.length; i++) {
+        progress.value = 'نضبط الصورة ${i + 1} من ${files.length}';
+        try {
+          final source = await files[i].readAsBytes();
+          final fit = await prepareFace(
+            source,
+            aspect: target.aspect,
+            character: target.character,
+          );
+          prepared.add((
+            bytes: fit.bytes,
+            source: source,
+            warning: fit.warning,
+          ));
+        } catch (_) {
+          prepared.add(null);
         }
-        final empty = project.entries
-            .where((entry) => entry.photoBytes == null)
-            .toList();
-        for (var i = 0; i < bytes.length; i++) {
-          if (i < empty.length) {
-            empty[i].photoBytes = bytes[i];
-            empty[i].photoDirty = true;
-          } else {
-            project.entries.add(Entry(photoBytes: bytes[i], photoDirty: true));
-          }
-        }
-      });
+        if (!mounted) return;
+      }
+      discrete(
+        () => assignImportedPhotos(project, prepared, replaceAt: replaceAt),
+      );
+      final failed = prepared.where((e) => e == null).length;
+      final warnings = prepared.where((e) => e?.warning != null).length;
+      if (failed > 0) {
+        message(
+          'تعذّر قراءة $failed صورة. احتفظنا بترتيب الأسماء؛ أعد اختيار الصور الناقصة.',
+        );
+      } else if (warnings > 0) {
+        message(
+          'تم التركيب تلقائيًا، وتوجد $warnings صورة عليها ملاحظة في المعاينة.',
+        );
+      }
     } catch (_) {
       message('تعذّر فتح الصور. حاول مرة أخرى.');
+    } finally {
+      final route = progressRoute;
+      if (route != null && route.isActive) {
+        route.navigator?.removeRoute(route);
+      }
+      progress.dispose();
+      importingPhotos = false;
     }
   }
 
@@ -676,6 +727,14 @@ class _EditorScreenState extends State<EditorScreen>
               ),
             ],
           ),
+          if (entry.fitWarning != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Text(
+                entry.fitWarning!,
+                style: TextStyle(color: scheme.onSurface),
+              ),
+            ),
           if (project.template.photo)
             Align(
               alignment: AlignmentDirectional.centerStart,
@@ -693,32 +752,38 @@ class _EditorScreenState extends State<EditorScreen>
               value: entry.faceOutline,
               onChanged: (value) => discrete(() => entry.faceOutline = value),
             ),
-            TextButton.icon(
-              onPressed: () => adjustFace(entry),
-              icon: const Icon(Icons.pinch),
-              label: const Text('ضبط الوجه بإصبعين'),
-            ),
+            ExpansionTile(
+              title: const Text('تعديل اختياري'),
+              initiallyExpanded: !entry.automaticFaceFit,
+              children: [
+                TextButton.icon(
+                  onPressed: () => adjustFace(entry),
+                  icon: const Icon(Icons.pinch),
+                  label: const Text('ضبط الوجه بإصبعين'),
+                ),
 
-            slider(
-              'تكبير القص',
-              entry.zoom,
-              1,
-              3,
-              (value) => discrete(() => entry.zoom = value),
-            ),
-            slider(
-              'إزاحة أفقية',
-              entry.dx,
-              -1,
-              1,
-              (value) => discrete(() => entry.dx = value),
-            ),
-            slider(
-              'إزاحة رأسية',
-              entry.dy,
-              -1,
-              1,
-              (value) => discrete(() => entry.dy = value),
+                slider(
+                  'تكبير القص',
+                  entry.zoom,
+                  1,
+                  3,
+                  (value) => discrete(() => entry.zoom = value),
+                ),
+                slider(
+                  'إزاحة أفقية',
+                  entry.dx,
+                  -1,
+                  1,
+                  (value) => discrete(() => entry.dx = value),
+                ),
+                slider(
+                  'إزاحة رأسية',
+                  entry.dy,
+                  -1,
+                  1,
+                  (value) => discrete(() => entry.dy = value),
+                ),
+              ],
             ),
           ],
         ],

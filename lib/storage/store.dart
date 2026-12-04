@@ -27,10 +27,7 @@ class ProjectStore {
       await _writeMedia(dir, project);
       final target = File('${dir.path}/${project.id}.json');
       final temp = File('${target.path}.tmp');
-      await temp.writeAsString(
-        jsonEncode(project.toJson()),
-        flush: true,
-      );
+      await temp.writeAsString(jsonEncode(project.toJson()), flush: true);
       await temp.rename(target.path);
     });
     _queue = result;
@@ -48,19 +45,27 @@ class ProjectStore {
       project.backgroundDirty = false;
     }
     for (final entry in project.entries) {
+      if (entry.sourceDirty && entry.sourceBytes != null) {
+        await media.create(recursive: true);
+        final name =
+            '${entry.id}-${DateTime.now().microsecondsSinceEpoch}.source';
+        await File(
+          '${media.path}/$name',
+        ).writeAsBytes(entry.sourceBytes!, flush: true);
+        entry.sourcePath = 'media/${project.id}/$name';
+        entry.sourceDirty = false;
+      }
       if (!entry.photoDirty || entry.photoBytes == null) continue;
       await media.create(recursive: true);
       final stamp = DateTime.now().microsecondsSinceEpoch;
       final photoName = '${entry.id}-$stamp.jpg';
       final thumbName = '${entry.id}-$stamp.thumb.jpg';
-      await File('${media.path}/$photoName').writeAsBytes(
-        _jpeg(entry.photoBytes!),
-        flush: true,
-      );
-      await File('${media.path}/$thumbName').writeAsBytes(
-        _thumb(entry.photoBytes!),
-        flush: true,
-      );
+      await File(
+        '${media.path}/$photoName',
+      ).writeAsBytes(_jpeg(entry.photoBytes!), flush: true);
+      await File(
+        '${media.path}/$thumbName',
+      ).writeAsBytes(_thumb(entry.photoBytes!), flush: true);
       entry.photoPath = 'media/${project.id}/$photoName';
       entry.thumbPath = 'media/${project.id}/$thumbName';
       entry.photoDirty = false;
@@ -100,6 +105,7 @@ class ProjectStore {
     project.backgroundBytes ??= await read(project.backgroundPath);
     for (final entry in project.entries) {
       entry.photoBytes ??= await read(entry.photoPath);
+      entry.sourceBytes ??= await read(entry.sourcePath);
     }
   }
 
@@ -132,7 +138,9 @@ class ProjectStore {
     final copy = Project(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       template: source.template,
-      heading: source.heading.trim().isEmpty ? 'نسخة' : '${source.heading} — نسخة',
+      heading: source.heading.trim().isEmpty
+          ? 'نسخة'
+          : '${source.heading} — نسخة',
       fixedText: source.fixedText,
       message: source.message,
       outline: source.outline,
@@ -147,6 +155,11 @@ class ProjectStore {
             detail: entry.detail,
             photoBytes: entry.photoBytes,
             photoDirty: entry.photoBytes != null,
+            sourceBytes: entry.sourceBytes,
+            sourceDirty: entry.sourceBytes != null,
+            fitWarning: entry.fitWarning,
+            automaticFaceFit: entry.automaticFaceFit,
+            faceOutline: entry.faceOutline,
             zoom: entry.zoom,
             dx: entry.dx,
             dy: entry.dy,

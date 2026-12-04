@@ -276,6 +276,9 @@ class _SinglePreview extends StatelessWidget {
 }
 
 Uint8List preparedFixture() {
+  final native = Platform.environment['QAWALIB_PREPARED_FACE'];
+  if (native != null) return File(native).readAsBytesSync();
+
   final image = img.decodePng(
     File('test/fixtures/generated-child.png').readAsBytesSync(),
   )!;
