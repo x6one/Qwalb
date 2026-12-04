@@ -70,20 +70,18 @@ func qawalibPrepareFace(_ sourceImage: CGImage, aspect: CGFloat, character: Bool
         let center = CGPoint(x: (first.x+last.x)/2, y: (first.y+last.y)/2)
         let angle = atan2(last.y-first.y, last.x-first.x)
         let targetSpan = outputWidth * (character ? 0.42 : 0.34)
-        let scaleX = targetSpan / span
-        var scaleY = scaleX
-        if character, let mouth = mouth {
+        var scale = targetSpan / span
+        if let mouth = mouth {
           let rotatedMouth = mouth.applying(CGAffineTransform(translationX: -center.x, y: -center.y)
             .concatenating(CGAffineTransform(rotationAngle: -angle)))
           if -rotatedMouth.y > span*0.15 {
-            let fitted = outputHeight*0.36 / -rotatedMouth.y
-            // Limit facial proportion correction to 12%; never invent facial detail.
-            scaleY = min(scaleX*1.12, max(scaleX*0.88, fitted))
+            // Preserve proportions while keeping mouth and chin below the eye line.
+            scale = min(scale, outputHeight*0.34 / -rotatedMouth.y)
           }
         }
         transform = CGAffineTransform(translationX: -center.x, y: -center.y)
           .concatenating(CGAffineTransform(rotationAngle: -angle))
-          .concatenating(CGAffineTransform(scaleX: scaleX, y: scaleY))
+          .concatenating(CGAffineTransform(scaleX: scale, y: scale))
           .concatenating(CGAffineTransform(translationX: outputWidth*0.5, y: outputHeight*0.62))
         eye = center.applying(transform)
         mouth = mouth?.applying(transform)

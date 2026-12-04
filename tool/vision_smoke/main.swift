@@ -29,11 +29,18 @@ func check(_ image:CGImage,aspect:CGFloat,name:String,expectFace:Bool=true) thro
   return result
 }
 
-let indexData=try Data(contentsOf:URL(fileURLWithPath:"assets/characters/index.json"))
-let index=try JSONSerialization.jsonObject(with:indexData) as! [[String:Any]]
-for character in index {
-  let bounds=character["faceBoundsNormalized"] as! [Double]
-  _=try check(original,aspect:CGFloat(bounds[2]/bounds[3]),name:"character-"+(character["id"] as! String))
+let catalogData=try Data(contentsOf:URL(fileURLWithPath:"assets/templates/catalog.json"))
+let catalog=try JSONSerialization.jsonObject(with:catalogData) as! [String:Any]
+let templates=catalog["templates"] as! [[String:Any]]
+for template in templates {
+  let pages=template["pages"] as! [[String:Any]]
+  for page in pages {
+    let layers=page["layers"] as! [[String:Any]]
+    for layer in layers where (layer["type"] as? String)=="face" {
+      let width=layer["w"] as! Double, height=layer["h"] as! Double
+      _=try check(original,aspect:CGFloat(width/height),name:(template["id"] as! String))
+    }
+  }
 }
 let base=CIImage(cgImage:original)
 for (name,angle) in [("tilt-left",-0.25),("tilt-right",0.25)] {
