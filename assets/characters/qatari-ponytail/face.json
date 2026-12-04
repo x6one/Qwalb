@@ -1,0 +1,20 @@
+{
+  "id": "qatari-ponytail",
+  "pixelWidth": 296,
+  "pixelHeight": 442,
+  "faceBounds": [
+    84,
+    72,
+    197,
+    180
+  ],
+  "faceBoundsNormalized": [
+    0.28378378378378377,
+    0.16289592760180996,
+    0.38175675675675674,
+    0.24434389140271492
+  ],
+  "line": "assets/characters/qatari-ponytail/line.png",
+  "color": "assets/characters/qatari-ponytail/color.png",
+  "mask": "assets/characters/qatari-ponytail/mask.png"
+}

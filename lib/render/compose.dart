@@ -3,6 +3,8 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import '../model/project.dart';
+import '../data/character_assets.dart';
+import '../services/face_photo.dart';
 import '../model/template.dart';
 import '../theme/tokens.dart';
 import 'ornaments.dart';
@@ -110,6 +112,21 @@ ComposeResult compose({
         ops.add(_ornament(layer, outline));
       case 'path':
         ops.add(_path(layer, outline));
+      case 'character':
+        final path = outline ? layer.ornament : layer.path;
+        if (path != null && characterAssets[path] != null) {
+          ops.add(
+            DrawOp(
+              kind: 'image',
+              x: layer.x,
+              y: layer.y,
+              w: layer.w,
+              h: layer.h,
+              bytes: characterAssets[path],
+              role: 'character',
+            ),
+          );
+        }
       case 'face':
         ops.add(_face(layer, outline, entry));
       case 'text':
@@ -207,18 +224,18 @@ DrawOp _path(TemplateLayer layer, bool outline) {
 
 DrawOp _face(TemplateLayer layer, bool outline, Entry? entry) {
   final bytes = entry?.photoBytes;
-  if (!outline && bytes != null) {
+  if (bytes != null) {
     return DrawOp(
       kind: 'image',
       x: layer.x,
       y: layer.y,
       w: layer.w,
       h: layer.h,
-      bytes: bytes,
-      zoom: entry!.zoom,
+      bytes: entry!.faceOutline ? coloringFace(bytes) : bytes,
+      zoom: entry.zoom,
       dx: entry.dx,
       dy: entry.dy,
-      radius: mathMin(layer.w, layer.h) / 2,
+      radius: 0,
       role: 'face',
     );
   }
@@ -229,8 +246,8 @@ DrawOp _face(TemplateLayer layer, bool outline, Entry? entry) {
     w: layer.w,
     h: layer.h,
     fill: null,
-    stroke: const Color(0xFF1A1A1A),
-    strokeWidth: outline ? 0.7 : 0.45,
+    stroke: null,
+    strokeWidth: 0,
     role: 'face',
   );
 }

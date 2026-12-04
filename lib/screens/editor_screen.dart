@@ -6,6 +6,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+
+import '../services/face_photo.dart';
+
 import 'package:printing/printing.dart';
 
 import '../model/project.dart';
@@ -145,7 +148,20 @@ class _EditorScreenState extends State<EditorScreen>
         imageQuality: 90,
       );
       if (!mounted || files.isEmpty) return;
-      final bytes = await Future.wait(files.map((file) => file.readAsBytes()));
+      final bytes = <Uint8List>[];
+      var misses = 0;
+      for (final file in files) {
+        final prepared = await prepareFace(await file.readAsBytes());
+        bytes.add(prepared.bytes);
+        if (!prepared.detected) misses++;
+      }
+      if (!mounted) return;
+      if (misses > 0) {
+        message(
+          'لم يُكتشف وجه في $misses صورة. استُخدم الوسط؛ راجع القص يدويًا.',
+        );
+      }
+
       discrete(() {
         if (replaceAt != null) {
           project.entries[replaceAt].photoBytes = bytes.first;
@@ -554,6 +570,58 @@ class _EditorScreenState extends State<EditorScreen>
     for (var i = 0; i < project.entries.length; i++) entryCard(i),
   ];
 
+  Future<void> adjustFace(Entry entry) async {
+    var zoom = entry.zoom, dx = entry.dx, dy = entry.dy;
+    await showDialog<void>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, refresh) => AlertDialog(
+          title: const Text('كبّر بإصبعين واسحب لضبط الوجه'),
+          content: SizedBox(
+            width: 280,
+            height: 380,
+            child: GestureDetector(
+              onScaleStart: (_) {
+                discrete(() {});
+                zoom = entry.zoom;
+                dx = entry.dx;
+                dy = entry.dy;
+              },
+              onScaleUpdate: (details) {
+                refresh(() {
+                  entry.zoom = (zoom * details.scale).clamp(1.0, 3.0);
+                  entry.dx = (dx - details.focalPointDelta.dx / 70).clamp(
+                    -1.0,
+                    1.0,
+                  );
+                  entry.dy = (dy - details.focalPointDelta.dy / 70).clamp(
+                    -1.0,
+                    1.0,
+                  );
+                  dx = entry.dx;
+                  dy = entry.dy;
+                });
+              },
+              child: TemplateView(
+                template: project.template,
+                project: project,
+                entry: entry,
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('تم'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (mounted) setState(() {});
+    await save();
+  }
+
   Widget entryCard(int index) {
     final entry = project.entries[index];
     final scheme = Theme.of(context).colorScheme;
@@ -620,6 +688,17 @@ class _EditorScreenState extends State<EditorScreen>
               ),
             ),
           if (entry.photoBytes != null) ...[
+            SwitchListTile(
+              title: const Text('الوجه خطوط للتلوين'),
+              value: entry.faceOutline,
+              onChanged: (value) => discrete(() => entry.faceOutline = value),
+            ),
+            TextButton.icon(
+              onPressed: () => adjustFace(entry),
+              icon: const Icon(Icons.pinch),
+              label: const Text('ضبط الوجه بإصبعين'),
+            ),
+
             slider(
               'تكبير القص',
               entry.zoom,

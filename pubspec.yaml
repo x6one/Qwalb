@@ -1,7 +1,7 @@
 name: qawalib
 description: Offline Arabic batch design and print studio.
 publish_to: none
-version: 0.4.0+4
+version: 0.5.0+5
 environment:
   sdk: '>=3.8.0 <4.0.0'
 dependencies:
@@ -23,6 +23,19 @@ flutter:
   uses-material-design: true
   assets:
     - assets/templates/catalog.json
+    - assets/characters/qatari-braids/
+    - assets/characters/qatari-ponytail/
+    - assets/characters/qatari-curly/
+    - assets/characters/qatari-scarf/
+    - assets/characters/graduation-braids/
+    - assets/characters/graduation-ponytail/
+    - assets/characters/graduation-curly/
+    - assets/characters/graduation-scarf/
+    - assets/characters/eid-braids/
+    - assets/characters/eid-ponytail/
+    - assets/characters/eid-curly/
+    - assets/characters/eid-scarf/
+
   fonts:
     - family: Readex
       fonts:

@@ -1,0 +1,20 @@
+{
+  "id": "eid-ponytail",
+  "pixelWidth": 296,
+  "pixelHeight": 443,
+  "faceBounds": [
+    85,
+    76,
+    191,
+    172
+  ],
+  "faceBoundsNormalized": [
+    0.28716216216216217,
+    0.17155756207674944,
+    0.3581081081081081,
+    0.21670428893905191
+  ],
+  "line": "assets/characters/eid-ponytail/line.png",
+  "color": "assets/characters/eid-ponytail/color.png",
+  "mask": "assets/characters/eid-ponytail/mask.png"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "qatari-curly",
+  "pixelWidth": 296,
+  "pixelHeight": 442,
+  "faceBounds": [
+    89,
+    62,
+    206,
+    179
+  ],
+  "faceBoundsNormalized": [
+    0.30067567567567566,
+    0.14027149321266968,
+    0.3952702702702703,
+    0.2647058823529412
+  ],
+  "line": "assets/characters/qatari-curly/line.png",
+  "color": "assets/characters/qatari-curly/color.png",
+  "mask": "assets/characters/qatari-curly/mask.png"
+}

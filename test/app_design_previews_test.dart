@@ -44,7 +44,9 @@ void main() {
       await _loadFonts();
       await tester.pump();
       final templates = (await tester.runAsync(loadCatalog))!;
-      final sample = templates.firstWhere((item) => item.id == 'cert-thanks');
+      final sample = templates.firstWhere(
+        (item) => item.id == 'official-frame',
+      );
       final project = Project.create(sample)..heading = 'شهادة ليلى';
       dir.createSync(recursive: true);
       for (final brightness in [Brightness.light, Brightness.dark]) {

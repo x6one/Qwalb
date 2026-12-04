@@ -19,7 +19,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     (
       icon: Icons.grid_view_rounded,
       title: 'اختر قالبًا',
-      body: 'شهادات وبطاقات ودعوات وأوراق تلوين، كلها على جهازك.',
+      body: 'شخصيات بصورة طفلك، جواز مدرسي وإطار رسمي، كلها على جهازك.',
     ),
     (
       icon: Icons.people_alt_outlined,

@@ -148,7 +148,7 @@ void main() {
       await _openKeyboard(tester, size, 300);
       _expectFieldAboveKeyboard(
         tester,
-        'ابحث عن شهادة، بطاقة، دعوة…',
+        'ابحث عن شخصية، جواز، إطار…',
         size,
         300,
       );
@@ -232,7 +232,10 @@ Future<void> _focusThenShowKeyboard(
   tester.view.viewInsets = FakeViewPadding.zero;
   await tester.pumpAndSettle();
   if (field.evaluate().isEmpty) {
-    final seen = tester.widgetList<Text>(find.byType(Text, skipOffstage: false)).map((widget) => widget.data).toList();
+    final seen = tester
+        .widgetList<Text>(find.byType(Text, skipOffstage: false))
+        .map((widget) => widget.data)
+        .toList();
     fail('missing field. saw $seen');
   }
   await tester.ensureVisible(field);
@@ -261,7 +264,11 @@ void _expectFieldAboveKeyboard(
   }
   final rect = tester.getRect(finder.first);
   final keyboardTop = size.height - keyboard;
-  expect(rect.top, greaterThanOrEqualTo(0), reason: '$label top on ${size.width.toInt()}x${size.height.toInt()}');
+  expect(
+    rect.top,
+    greaterThanOrEqualTo(0),
+    reason: '$label top on ${size.width.toInt()}x${size.height.toInt()}',
+  );
   expect(
     rect.bottom,
     lessThanOrEqualTo(keyboardTop + 1),

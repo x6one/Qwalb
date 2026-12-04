@@ -38,7 +38,8 @@ void main() {
           theme: buildQawalibTheme(Brightness.light),
           darkTheme: buildQawalibTheme(Brightness.dark),
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(scale)),
             child: child!,
           ),
           home: Scaffold(body: home),
@@ -46,7 +47,11 @@ void main() {
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
-      expect(tester.takeException(), isNull, reason: '${home.runtimeType} ${size.width}x$scale');
+      expect(
+        tester.takeException(),
+        isNull,
+        reason: '${home.runtimeType} ${size.width}x$scale',
+      );
     }
 
     final screens = <Widget>[
@@ -70,11 +75,26 @@ void main() {
         onOpen: (_) {},
         onFavorite: (_) {},
       ),
-      ProjectsPage(projects: [project], loading: false, onRefresh: () async {}, onBrowse: () {}),
-      ProjectsPage(projects: const [], loading: false, onRefresh: () async {}, onBrowse: () {}),
+      ProjectsPage(
+        projects: [project],
+        loading: false,
+        onRefresh: () async {},
+        onBrowse: () {},
+      ),
+      ProjectsPage(
+        projects: const [],
+        loading: false,
+        onRefresh: () async {},
+        onBrowse: () {},
+      ),
       const SettingsScreen(),
       OnboardingScreen(onDone: () async {}),
-      TemplateDetailScreen(template: sample, heroTag: 'layout-detail', favorite: false, onFavorite: () {}),
+      TemplateDetailScreen(
+        template: sample,
+        heroTag: 'layout-detail',
+        favorite: false,
+        onFavorite: () {},
+      ),
       EditorScreen(project: project, heroTag: 'layout-editor'),
       ExportSuccess(onSave: () {}, onShare: () {}),
     ];

@@ -11,6 +11,7 @@ class Entry {
   String? thumbPath;
   Uint8List? photoBytes;
   bool photoDirty;
+  bool faceOutline;
   double zoom;
   double dx;
   double dy;
@@ -23,6 +24,7 @@ class Entry {
     this.thumbPath,
     this.photoBytes,
     this.photoDirty = false,
+    this.faceOutline = false,
     this.zoom = 1,
     this.dx = 0,
     this.dy = 0,
@@ -33,6 +35,7 @@ class Entry {
     'name': name,
     'detail': detail,
     'photo': photoPath,
+    'faceOutline': faceOutline,
     'thumb': thumbPath,
     'zoom': zoom,
     'dx': dx,
@@ -40,10 +43,13 @@ class Entry {
   };
 
   factory Entry.fromJson(Map<String, dynamic> json) => Entry(
-    id: json['id'] as String? ?? DateTime.now().microsecondsSinceEpoch.toString(),
+    id:
+        json['id'] as String? ??
+        DateTime.now().microsecondsSinceEpoch.toString(),
     name: json['name'] as String? ?? '',
     detail: json['detail'] as String? ?? '',
     photoPath: json['photo'] as String?,
+    faceOutline: json['faceOutline'] as bool? ?? false,
     thumbPath: json['thumb'] as String?,
     zoom: (json['zoom'] as num?)?.toDouble() ?? 1,
     dx: (json['dx'] as num?)?.toDouble() ?? 0,
@@ -130,7 +136,9 @@ class Project {
   );
 
   Project clone() {
-    final copy = Project.fromJson(jsonDecode(jsonEncode(toJson())) as Map<String, dynamic>);
+    final copy = Project.fromJson(
+      jsonDecode(jsonEncode(toJson())) as Map<String, dynamic>,
+    );
     for (var i = 0; i < entries.length && i < copy.entries.length; i++) {
       copy.entries[i].photoBytes = entries[i].photoBytes;
       copy.entries[i].photoDirty = entries[i].photoDirty;

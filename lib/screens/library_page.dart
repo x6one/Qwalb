@@ -237,7 +237,7 @@ class _SearchHeader extends SliverPersistentHeaderDelegate {
           scrollPadding: const EdgeInsets.only(bottom: 96),
           onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
           decoration: const InputDecoration(
-            hintText: 'ابحث عن شهادة، بطاقة، دعوة…',
+            hintText: 'ابحث عن شخصية، جواز، إطار…',
             prefixIcon: Icon(Icons.search),
             isDense: true,
           ),

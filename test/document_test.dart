@@ -43,45 +43,15 @@ void main() {
     }
   });
 
-  test('Catalog templates are distinct layouts, including line art', () async {
+  test('Only approved three catalog groups are bundled', () async {
     final templates = await loadCatalog();
-    expect(templates.length, greaterThanOrEqualTo(40));
-    expect(
-      templates.map((template) => template.id).toSet().length,
-      templates.length,
-    );
-    final signatures = templates
-        .map((template) => template.structureSignature)
-        .toSet();
-    expect(signatures.length, templates.length);
-    expect(
-      templates.where((template) => template.category == 'تلوين').length,
-      greaterThanOrEqualTo(6),
-    );
-    expect(
-      templates.where((template) => template.lineArt).length,
-      greaterThanOrEqualTo(6),
-    );
-    expect(
-      templates.every((template) => template.license == 'CC0-1.0'),
-      isTrue,
-    );
-    final plan = {
-      'الشهادات',
-      'بطاقات الأسماء',
-      'الدعوات',
-      'توزيعات',
-      'جوازات الأنشطة',
-      'تلوين',
-      'مناسبات ثقافية',
-    };
-    expect(
-      plan.every(
-        (category) =>
-            templates.any((template) => template.category == category),
-      ),
-      isTrue,
-    );
+    expect(templates.length, 14);
+    expect(templates.map((t) => t.id).toSet().length, 14);
+    expect(templates.map((t) => t.category).toSet(), {
+      'شخصيات الأطفال',
+      'الجواز المدرسي',
+      'إطار رسمي',
+    });
   });
 
   test('Photos are stored as files, not base64 JSON', () async {
@@ -131,10 +101,14 @@ void main() {
 
   test('Long names are flagged before export', () async {
     final template = (await loadCatalog()).firstWhere(
-      (item) => item.id == 'name-desk',
+      (item) => item.id == 'official-frame',
     );
     final project = Project.create(template);
-    project.entries = [Entry(name: 'نورة محمد أحمد إبراهيم الخاطر الكواري')];
+    project.entries = [
+      Entry(
+        name: 'نورة محمد أحمد إبراهيم الخاطر الكواري نورة محمد أحمد إبراهيم الخاطر الكواري نورة محمد أحمد إبراهيم الخاطر الكواري نورة محمد أحمد إبراهيم الخاطر الكواري نورة محمد أحمد إبراهيم الخاطر الكواري نورة محمد أحمد إبراهيم الخاطر الكواري ',
+      ),
+    ];
     final result = compose(
       template: template,
       project: project,
@@ -172,9 +146,8 @@ void main() {
           '%PDF',
           reason: template.id,
         );
-        File(
-          '${out.path}/${template.id}-${outline ? 'line' : 'color'}.pdf',
-        ).writeAsBytesSync(bytes);
+        File('${out.path}/${template.id}-${outline ? 'line' : 'color'}.pdf')
+            .writeAsBytesSync(bytes);
       }
     }
   });

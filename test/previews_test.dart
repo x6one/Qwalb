@@ -7,6 +7,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qawalib/model/project.dart';
+import 'package:qawalib/data/character_assets.dart';
 import 'package:qawalib/model/template.dart';
 import 'package:qawalib/theme/app_theme.dart';
 import 'package:qawalib/theme/tokens.dart';
@@ -21,23 +22,15 @@ void main() {
     if (update) {
       await _loadFonts();
       await tester.pump();
-      final raw = jsonDecode(File('assets/templates/catalog.json').readAsStringSync())
-          as Map<String, dynamic>;
+      final raw = jsonDecode(
+        File('assets/templates/catalog.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
       final templates = (raw['templates'] as List)
           .map((item) => Template.fromJson(item as Map<String, dynamic>))
           .toList();
+      await tester.runAsync(()=>loadCharacterAssets(templates));
       dir.createSync(recursive: true);
-      const featured = [
-        'cert-thanks',
-        'name-desk',
-        'favor-eid',
-        'invite-party',
-        'pass-reading',
-        'color-cat',
-        'character-thobe',
-        'character-grad',
-        'character-eid',
-      ];
+      final featured = templates.map((t) => t.id).toList();
       for (final id in featured) {
         final template = templates.firstWhere((item) => item.id == id);
         await _capture(
@@ -47,6 +40,11 @@ void main() {
           const Size(900, 760),
         );
         if (id.startsWith('character-')) {
+          if(id=='character-qatari-braids') {
+            for(final lines in [false,true]){
+              await _capture(tester,'docs/previews/$id-photo-${lines?'line':'color'}.png',_SinglePreview(template:template,outline:lines,withPhoto:true),const Size(900,760));
+            }
+          }
           await _capture(
             tester,
             'docs/previews/$id-outline.png',
@@ -66,15 +64,10 @@ void main() {
     expect(sheet.existsSync(), isTrue, reason: 'run with UPDATE_PREVIEWS=1');
     expect(sheet.lengthSync(), greaterThan(20000));
     for (final name in [
-      'cert-thanks',
-      'name-desk',
-      'color-cat',
-      'character-thobe',
-      'character-thobe-outline',
-      'character-grad',
-      'character-grad-outline',
-      'character-eid',
-      'character-eid-outline',
+      'official-frame',
+      'school-passport',
+      'character-qatari-braids',
+      'character-qatari-braids-outline',
     ]) {
       final file = File('docs/previews/$name.png');
       expect(file.existsSync(), isTrue);
@@ -111,7 +104,12 @@ Future<void> _loadFonts() async {
   ]);
 }
 
-Future<void> _capture(WidgetTester tester, String path, Widget child, Size size) async {
+Future<void> _capture(
+  WidgetTester tester,
+  String path,
+  Widget child,
+  Size size,
+) async {
   await tester.binding.setSurfaceSize(size);
   await tester.pumpWidget(
     MediaQuery(
@@ -130,13 +128,17 @@ Future<void> _capture(WidgetTester tester, String path, Widget child, Size size)
     ),
   );
   await tester.pump();
+  await tester.runAsync(()=>Future<void>.delayed(const Duration(milliseconds:100)));
+  await tester.pump();
   final boundary = tester.renderObject<RenderRepaintBoundary>(
     find.byType(RepaintBoundary).first,
   );
   final image = await tester.runAsync(
     () => boundary.toImage(pixelRatio: size.height > 2000 ? 1 : 2),
   );
-  final bytes = await tester.runAsync(() => image!.toByteData(format: ui.ImageByteFormat.png));
+  final bytes = await tester.runAsync(
+    () => image!.toByteData(format: ui.ImageByteFormat.png),
+  );
   File(path).writeAsBytesSync(bytes!.buffer.asUint8List());
   await tester.binding.setSurfaceSize(null);
 }
@@ -209,7 +211,8 @@ class _ContactSheet extends StatelessWidget {
 class _SinglePreview extends StatelessWidget {
   final Template template;
   final bool outline;
-  const _SinglePreview({required this.template, this.outline = false});
+  final bool withPhoto;
+  const _SinglePreview({required this.template, this.outline = false,this.withPhoto=false});
 
   @override
   Widget build(BuildContext context) {
@@ -236,7 +239,10 @@ class _SinglePreview extends StatelessWidget {
                 child: TemplateView(
                   template: template,
                   sample: true,
-                  project: outline ? (Project.create(template)..outline = true) : null,
+                  entry:withPhoto?Entry(name:"صورة تجريبية مولّدة",photoBytes:File("test/fixtures/generated-child.png").readAsBytesSync(),faceOutline:outline):null,
+                  project: outline
+                      ? (Project.create(template)..outline = true)
+                      : null,
                 ),
               ),
             ),
