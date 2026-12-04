@@ -253,8 +253,13 @@ DrawOp _face(TemplateLayer layer, bool outline, Entry? entry) {
 }
 
 DrawOp _shape(TemplateLayer layer, bool outline) {
-  final fill = outline ? null : _color(layer.fill);
-  final stroke = outline ? const Color(0xFF1A1A1A) : _color(layer.stroke);
+  final paper = layer.role == 'paper';
+  final fill = paper
+      ? const Color(0xFFFFFFFF)
+      : (outline ? null : _color(layer.fill));
+  final stroke = paper
+      ? null
+      : (outline ? const Color(0xFF1A1A1A) : _color(layer.stroke));
   return DrawOp(
     kind: layer.type,
     x: layer.x,

@@ -12,7 +12,7 @@ void main() {
     ).firstMatch(pubspec);
     expect(match, isNotNull);
     expect(kAppVersionLabel, match!.group(1));
-    expect(kAppVersionName, '0.6.0');
+    expect(kAppVersionName, '0.6.1');
     expect(kAppVersionLabel.startsWith('$kAppVersionName+'), isTrue);
   });
 }
